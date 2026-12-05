@@ -34,6 +34,7 @@ extension PointNormalPlane: Equatable where Vector: Equatable { }
 extension PointNormalPlane: Hashable where Vector: Hashable { }
 extension PointNormalPlane: Encodable where Vector: Encodable { }
 extension PointNormalPlane: Decodable where Vector: Decodable { }
+extension PointNormalPlane: BitwiseCopyable where Vector: BitwiseCopyable { }
 
 public extension PointNormalPlane {
     /// Returns a ``PointNormal`` value initialized with this plane's parameters.

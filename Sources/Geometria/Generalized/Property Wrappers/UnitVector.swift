@@ -60,3 +60,4 @@ extension UnitVector: Equatable where Vector: Equatable { }
 extension UnitVector: Hashable where Vector: Hashable { }
 extension UnitVector: Encodable where Vector: Encodable { }
 extension UnitVector: Decodable where Vector: Decodable { }
+extension UnitVector: BitwiseCopyable where Vector: BitwiseCopyable { }

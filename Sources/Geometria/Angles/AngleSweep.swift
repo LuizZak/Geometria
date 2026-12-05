@@ -195,3 +195,4 @@ public struct AngleSweep<Scalar: FloatingPoint & ElementaryFunctions>: Hashable 
 }
 
 extension AngleSweep: Sendable where Scalar: Sendable { }
+extension AngleSweep: BitwiseCopyable where Scalar: BitwiseCopyable { }

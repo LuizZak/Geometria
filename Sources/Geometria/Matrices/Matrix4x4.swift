@@ -737,6 +737,7 @@ public struct Matrix4x4<Scalar: Real & DivisibleArithmetic>: SquareMatrixType, C
 }
 
 extension Matrix4x4: Sendable where Scalar: Sendable { }
+extension Matrix4x4: BitwiseCopyable where Scalar: BitwiseCopyable { }
 
 /// Performs an equality check over a tuple of ``Matrix4x4`` values.
 @_transparent

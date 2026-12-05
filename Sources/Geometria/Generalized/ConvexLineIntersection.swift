@@ -100,7 +100,7 @@ public enum ConvexLineIntersection<Vector: VectorFloatingPoint> {
     /// Parameter passed along point normals in ``mappingPointNormals(_:)`` and
     /// ``replacingPointNormals(_:)`` to specify to the closure which kind of point
     /// normal was provided.
-    public enum LineIntersectionPointNormalKind: Sendable {
+    public enum LineIntersectionPointNormalKind: Sendable, BitwiseCopyable {
         case singlePoint
         case enter
         case exit
@@ -110,3 +110,4 @@ public enum ConvexLineIntersection<Vector: VectorFloatingPoint> {
 extension ConvexLineIntersection: Sendable where Vector: Sendable, Vector.Scalar: Sendable { }
 extension ConvexLineIntersection: Equatable where Vector: Equatable { }
 extension ConvexLineIntersection: Hashable where Vector: Hashable { }
+extension ConvexLineIntersection: BitwiseCopyable where Vector: BitwiseCopyable, Vector.Scalar: BitwiseCopyable { }

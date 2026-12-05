@@ -130,7 +130,7 @@ public enum ClosedShape2Intersection<Vector: Vector2FloatingPoint> {
     /// Parameter passed along point normals in ``mappingPointNormals(_:)`` and
     /// ``replacingPointNormals(_:)`` to specify to the closure which kind of point
     /// normal was provided.
-    public enum LineIntersectionPointNormalKind {
+    public enum LineIntersectionPointNormalKind: Hashable, Sendable, BitwiseCopyable {
         case singlePoint
         case twoPointsFirst
         case twoPointsSecond
@@ -143,6 +143,7 @@ public enum ClosedShape2Intersection<Vector: Vector2FloatingPoint> {
 extension ClosedShape2Intersection.Pair: Sendable where Vector: Sendable { }
 extension ClosedShape2Intersection.Pair: Equatable where Vector: Equatable { }
 extension ClosedShape2Intersection.Pair: Hashable where Vector: Hashable { }
+extension ClosedShape2Intersection.Pair: BitwiseCopyable where Vector: BitwiseCopyable { }
 
 extension ClosedShape2Intersection: Sendable where Vector: Sendable { }
 extension ClosedShape2Intersection: Equatable where Vector: Equatable { }

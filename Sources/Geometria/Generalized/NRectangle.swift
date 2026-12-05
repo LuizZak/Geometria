@@ -45,6 +45,7 @@ extension NRectangle: Equatable where Vector: Equatable { }
 extension NRectangle: Hashable where Vector: Hashable { }
 extension NRectangle: Encodable where Vector: Encodable { }
 extension NRectangle: Decodable where Vector: Decodable { }
+extension NRectangle: BitwiseCopyable where Vector: BitwiseCopyable { }
 
 extension NRectangle: AdditiveRectangleType where Vector: VectorAdditive {
     /// Returns an empty rectangle

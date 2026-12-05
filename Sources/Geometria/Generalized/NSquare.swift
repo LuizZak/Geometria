@@ -29,6 +29,7 @@ extension NSquare: Equatable where Vector: Equatable, Scalar: Equatable { }
 extension NSquare: Hashable where Vector: Hashable, Scalar: Hashable { }
 extension NSquare: Encodable where Vector: Encodable, Scalar: Encodable { }
 extension NSquare: Decodable where Vector: Decodable, Scalar: Decodable { }
+extension NSquare: BitwiseCopyable where Vector: BitwiseCopyable, Scalar: BitwiseCopyable { }
 
 extension NSquare: RectangleType & BoundableType where Vector: VectorAdditive {
     /// Returns the span of this ``NSquare``.

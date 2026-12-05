@@ -44,6 +44,7 @@ extension LineSegment: Equatable where Vector: Equatable { }
 extension LineSegment: Hashable where Vector: Hashable { }
 extension LineSegment: Encodable where Vector: Encodable { }
 extension LineSegment: Decodable where Vector: Decodable { }
+extension LineSegment: BitwiseCopyable where Vector: BitwiseCopyable { }
 
 public extension LineSegment {
     /// Returns a ``Line`` representation of this line segment, where the

@@ -27,6 +27,7 @@ public struct Disk3<Vector: Vector3FloatingPoint>: GeometricType {
 extension Disk3: Sendable where Vector: Sendable, Vector.Scalar: Sendable { }
 extension Disk3: Equatable where Vector: Equatable { }
 extension Disk3: Hashable where Vector: Hashable { }
+extension Disk3: BitwiseCopyable where Vector: BitwiseCopyable, Scalar: BitwiseCopyable { }
 
 public extension Disk3 {
     /// Returns a ``PointNormalPlane3`` with the same point and normal vectors

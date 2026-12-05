@@ -31,6 +31,7 @@ extension AABB: Equatable where Vector: Equatable { }
 extension AABB: Hashable where Vector: Hashable { }
 extension AABB: Encodable where Vector: Encodable { }
 extension AABB: Decodable where Vector: Decodable { }
+extension AABB: BitwiseCopyable where Vector: BitwiseCopyable { }
 
 extension AABB: BoundableType {
     /// Returns `self`.

@@ -726,6 +726,7 @@ public struct Matrix3x2<Scalar: FloatingPoint & ElementaryFunctions>: Hashable, 
 extension Matrix3x2: Sendable where Scalar: Sendable { }
 extension Matrix3x2: Encodable where Scalar: Encodable { }
 extension Matrix3x2: Decodable where Scalar: Decodable { }
+extension Matrix3x2: BitwiseCopyable where Scalar: BitwiseCopyable { }
 
 // MARK: Geometry transformation
 

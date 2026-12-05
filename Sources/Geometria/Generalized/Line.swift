@@ -30,6 +30,7 @@ extension Line: Equatable where Vector: Equatable { }
 extension Line: Hashable where Vector: Hashable { }
 extension Line: Encodable where Vector: Encodable { }
 extension Line: Decodable where Vector: Decodable { }
+extension Line: BitwiseCopyable where Vector: BitwiseCopyable { }
 
 extension Line: LineAdditive where Vector: VectorAdditive {
     @_transparent

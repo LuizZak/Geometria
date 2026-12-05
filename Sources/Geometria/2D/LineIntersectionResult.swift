@@ -33,3 +33,4 @@ public struct LineIntersectionResult<Vector: VectorFloatingPoint> {
 extension LineIntersectionResult: Sendable where Vector: Sendable, Vector.Scalar: Sendable { }
 extension LineIntersectionResult: Equatable where Vector: Equatable { }
 extension LineIntersectionResult: Hashable where Vector: Hashable { }
+extension LineIntersectionResult: BitwiseCopyable where Vector: BitwiseCopyable, Scalar: BitwiseCopyable { }

@@ -28,6 +28,7 @@ extension Ray: Equatable where Vector: Equatable { }
 extension Ray: Hashable where Vector: Hashable { }
 extension Ray: Encodable where Vector: Encodable { }
 extension Ray: Decodable where Vector: Decodable { }
+extension Ray: BitwiseCopyable where Vector: BitwiseCopyable { }
 
 public extension Ray {
     /// Returns a `Line` representation of this ray, where `line.a` matches

@@ -31,6 +31,7 @@ public struct NCapsule<Vector: VectorType>: GeometricType {
 extension NCapsule: Sendable where Vector: Sendable, Vector.Scalar: Sendable { }
 extension NCapsule: Equatable where Vector: Equatable, Scalar: Equatable { }
 extension NCapsule: Hashable where Vector: Hashable, Scalar: Hashable { }
+extension NCapsule: BitwiseCopyable where Vector: BitwiseCopyable, Vector.Scalar: BitwiseCopyable { }
 
 public extension NCapsule {
     /// Returns a line segment with the same ``LineSegment/start`` and

@@ -46,6 +46,7 @@ extension Vector2: Equatable where Scalar: Equatable { }
 extension Vector2: Hashable where Scalar: Hashable { }
 extension Vector2: Encodable where Scalar: Encodable { }
 extension Vector2: Decodable where Scalar: Decodable { }
+extension Vector2: BitwiseCopyable where Scalar: BitwiseCopyable { }
 
 // swiftlint:disable shorthand_operator
 extension Vector2: VectorComparable where Scalar: Comparable {

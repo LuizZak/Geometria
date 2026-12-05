@@ -29,6 +29,7 @@ extension PointNormal: Equatable where Vector: Equatable { }
 extension PointNormal: Hashable where Vector: Hashable { }
 extension PointNormal: Encodable where Vector: Encodable { }
 extension PointNormal: Decodable where Vector: Decodable { }
+extension PointNormal: BitwiseCopyable where Vector: BitwiseCopyable { }
 
 extension PointNormal: PlaneType where Vector: VectorFloatingPoint {
     @_transparent

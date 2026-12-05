@@ -74,6 +74,7 @@ public struct ProjectivePointNormalPlane3<Vector: Vector3FloatingPoint>: PointPr
 extension ProjectivePointNormalPlane3: Sendable where Vector: Sendable { }
 extension ProjectivePointNormalPlane3: Equatable where Vector: Equatable { }
 extension ProjectivePointNormalPlane3: Hashable where Vector: Hashable { }
+extension ProjectivePointNormalPlane3: BitwiseCopyable where Vector: BitwiseCopyable { }
 
 public extension ProjectivePointNormalPlane3 {
     /// Creates a new ``ProjectivePointNormalPlane3`` by computing ``rightAxis``

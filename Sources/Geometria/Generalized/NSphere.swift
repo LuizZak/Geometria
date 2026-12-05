@@ -27,6 +27,7 @@ extension NSphere: Equatable where Vector: Equatable, Scalar: Equatable { }
 extension NSphere: Hashable where Vector: Hashable, Scalar: Hashable { }
 extension NSphere: Encodable where Vector: Encodable, Scalar: Encodable { }
 extension NSphere: Decodable where Vector: Decodable, Scalar: Decodable { }
+extension NSphere: BitwiseCopyable where Vector: BitwiseCopyable, Scalar: BitwiseCopyable { }
 
 public extension NSphere {
     /// Returns an ellipsoid with the same center point and radius parameters as

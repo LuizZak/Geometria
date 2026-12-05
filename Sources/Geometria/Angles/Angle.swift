@@ -115,6 +115,7 @@ public struct Angle<Scalar: FloatingPoint & ElementaryFunctions>: Hashable, Cust
 extension Angle: Sendable where Scalar: Sendable { }
 extension Angle: Encodable where Scalar: Encodable { }
 extension Angle: Decodable where Scalar: Decodable { }
+extension Angle: BitwiseCopyable where Scalar: BitwiseCopyable { }
 
 public extension Angle {
     /// Returns the cosine of this angle.

@@ -790,7 +790,7 @@ public struct SpatialTree<Element: BoundableType>: SpatialTreeType where Element
 
 extension SpatialTree {
     @usableFromInline
-    enum ElementPath: Comparable, CustomStringConvertible {
+    enum ElementPath: Comparable, CustomStringConvertible, Sendable {
         case element(Int)
         indirect case subdivision(Int, Self)
 
@@ -844,7 +844,7 @@ extension SpatialTree {
 
 extension SpatialTree: Collection {
     /// An index into a spatial tree, down to an element within the spatial tree.
-    public struct Index: Comparable {
+    public struct Index: Comparable, Sendable {
         @usableFromInline
         var path: ElementPath
 

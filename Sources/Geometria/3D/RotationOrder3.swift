@@ -1,6 +1,6 @@
 /// Specifies configurations for the order of rotations when creating a
 /// ``RotationMatrix3`` from a set of axial rotations.
-public enum RotationOrder3: Hashable, Sendable {
+public enum RotationOrder3: Hashable, Sendable, BitwiseCopyable {
     // MARK: Tait–Bryan angles
 
     /// Rotation is created by rotating around the X-axis, Y-axis, and finally

@@ -22,6 +22,7 @@ public extension Triangle where Scalar: Equatable {
 }
 
 extension Triangle.Coordinates: Sendable where Vector.Scalar: Sendable { }
+extension Triangle.Coordinates: BitwiseCopyable where Vector.Scalar: BitwiseCopyable { }
 
 public extension Triangle.Coordinates where Vector.Scalar: AdditiveArithmetic {
     /// Returns zeroed-out barycentric coordinates.

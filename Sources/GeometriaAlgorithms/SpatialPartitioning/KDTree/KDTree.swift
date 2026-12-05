@@ -156,7 +156,7 @@ public struct KDTree<Element: KDTreeLocatable> where Element.Vector: VectorCompa
     }
 
     /// Encodes a path to a specific subdivision within a k-d tree.
-    public enum SubdivisionPath: Hashable, CustomStringConvertible {
+    public enum SubdivisionPath: Hashable, CustomStringConvertible, Sendable {
         /// Specifies the root element.
         case root
 

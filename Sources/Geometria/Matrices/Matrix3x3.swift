@@ -557,6 +557,7 @@ public struct Matrix3x3<Scalar: Real & DivisibleArithmetic>: SquareMatrixType, C
 }
 
 extension Matrix3x3: Sendable where Scalar: Sendable { }
+extension Matrix3x3: BitwiseCopyable where Scalar: BitwiseCopyable { }
 
 /// Performs an equality check over a tuple of ``Matrix3x3`` values.
 @_transparent

@@ -19,6 +19,7 @@ extension RoundNRectangle: Equatable where Vector: Equatable { }
 extension RoundNRectangle: Hashable where Vector: Hashable { }
 extension RoundNRectangle: Encodable where Vector: Encodable { }
 extension RoundNRectangle: Decodable where Vector: Decodable { }
+extension RoundNRectangle: BitwiseCopyable where Vector: BitwiseCopyable { }
 
 extension RoundNRectangle: BoundableType where Vector: VectorAdditive {
     /// Returns the minimal ``AABB`` capable of containing this round rectangle's

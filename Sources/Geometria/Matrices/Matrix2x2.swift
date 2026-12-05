@@ -355,6 +355,7 @@ public struct Matrix2x2<Scalar: Real & DivisibleArithmetic>: SquareMatrixType, C
 }
 
 extension Matrix2x2: Sendable where Scalar: Sendable { }
+extension Matrix2x2: BitwiseCopyable where Scalar: BitwiseCopyable { }
 
 /// Performs an equality check over a tuple of ``Matrix2x2`` values.
 @_transparent

@@ -49,6 +49,7 @@ public struct Torus3<Vector: Vector3FloatingPoint>: GeometricType {
 extension Torus3: Sendable where Vector: Sendable, Scalar: Sendable { }
 extension Torus3: Equatable where Vector: Equatable, Scalar: Equatable { }
 extension Torus3: Hashable where Vector: Hashable, Scalar: Hashable { }
+extension Torus3: BitwiseCopyable where Vector: BitwiseCopyable, Scalar: BitwiseCopyable { }
 
 extension Torus3: BoundableType {
     /// Gets the minimal bounding box capable of fully containing all the points

@@ -23,6 +23,7 @@ extension Ellipsoid: Equatable where Vector: Equatable { }
 extension Ellipsoid: Hashable where Vector: Hashable { }
 extension Ellipsoid: Encodable where Vector: Encodable { }
 extension Ellipsoid: Decodable where Vector: Decodable { }
+extension Ellipsoid: BitwiseCopyable where Vector: BitwiseCopyable { }
 
 extension Ellipsoid: BoundableType where Vector: VectorAdditive {
     /// Returns the minimal ``AABB`` capable of containing this ellipsoid.

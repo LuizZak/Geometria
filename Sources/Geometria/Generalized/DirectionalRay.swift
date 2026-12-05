@@ -54,6 +54,7 @@ extension DirectionalRay: Equatable where Vector: Equatable { }
 extension DirectionalRay: Hashable where Vector: Hashable { }
 extension DirectionalRay: Encodable where Vector: Encodable { }
 extension DirectionalRay: Decodable where Vector: Decodable { }
+extension DirectionalRay: BitwiseCopyable where Vector: BitwiseCopyable { }
 
 extension DirectionalRay: LineType {
     /// Equivalent to ``start``.

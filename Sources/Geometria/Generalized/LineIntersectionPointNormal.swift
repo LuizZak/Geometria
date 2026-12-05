@@ -29,6 +29,7 @@ public struct LineIntersectionPointNormal<Vector: VectorFloatingPoint>: Geometri
 extension LineIntersectionPointNormal: Sendable where Vector: Sendable, Vector.Scalar: Sendable { }
 extension LineIntersectionPointNormal: Equatable where Vector: Equatable { }
 extension LineIntersectionPointNormal: Hashable where Vector: Hashable { }
+extension LineIntersectionPointNormal: BitwiseCopyable where Vector: BitwiseCopyable, Vector.Scalar: BitwiseCopyable { }
 
 extension LineIntersectionPointNormal: PlaneType where Vector: VectorFloatingPoint {
     public var point: Vector {

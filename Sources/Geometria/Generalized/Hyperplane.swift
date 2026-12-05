@@ -38,6 +38,7 @@ public struct Hyperplane<Vector: VectorFloatingPoint>: GeometricType, CustomStri
 extension Hyperplane: Sendable where Vector: Sendable { }
 extension Hyperplane: Equatable where Vector: Equatable { }
 extension Hyperplane: Hashable where Vector: Hashable { }
+extension Hyperplane: BitwiseCopyable where Vector: BitwiseCopyable { }
 
 public extension Hyperplane {
     /// Returns a ``PointNormal`` value initialized with this plane's parameters.
