@@ -151,8 +151,9 @@ public struct CircleArc2<Vector: Vector2Real>: GeometricType, CustomStringConver
 }
 
 extension CircleArc2: Sendable where Vector: Sendable, Scalar: Sendable { }
-extension CircleArc2: Equatable where Vector: Equatable { }
-extension CircleArc2: Hashable where Vector: Hashable { }
+extension CircleArc2: Equatable where Vector: Equatable, Scalar: Equatable { }
+extension CircleArc2: Hashable where Vector: Hashable, Scalar: Hashable { }
+extension CircleArc2: BitwiseCopyable where Vector: BitwiseCopyable, Scalar: BitwiseCopyable { }
 
 public extension CircleArc2 {
     /// Constructs a circle with the same center + radius as this circle arc.
