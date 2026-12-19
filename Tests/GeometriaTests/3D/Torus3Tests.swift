@@ -112,7 +112,7 @@ struct Torus3Tests {
                 minorRadius: 8
             ))
     }
-    
+
     @Test
     func hashable() {
         let diff = 9.0
@@ -256,7 +256,7 @@ extension Torus3Tests {
                 maximum: .init(x: 26, y: 27, z: 8)
             ))
     }
-    
+
     @Test
     func bounds_tiltedTorus() {
         let sut = Torus(

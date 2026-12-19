@@ -18,5 +18,5 @@ public extension Cube3 {
 }
 
 extension Cube3: Convex3Type where Vector: Vector3FloatingPoint {
-    
+
 }

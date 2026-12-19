@@ -10,15 +10,15 @@ extension SIMD4: VectorTakeable where Scalar == Double {
 }
 
 extension SIMD4: GeometricType, VectorType, Vector4Type where Scalar == Double {
-    
+
 }
 
 extension SIMD4: AdditiveArithmetic, VectorAdditive where Scalar == Double {
-    
+
 }
 
 extension SIMD4: Vector4Additive where Scalar == Double {
-    
+
 }
 
 extension SIMD4: VectorMultiplicative where Scalar == Double {
@@ -28,26 +28,26 @@ extension SIMD4: VectorMultiplicative where Scalar == Double {
 }
 
 extension SIMD4: VectorComparable where Scalar == Double {
-    
+
 }
 
 extension SIMD4: VectorSigned where Scalar == Double {
-    
+
 }
 
 extension SIMD4: VectorDivisible where Scalar == Double {
-    
+
 }
 
 extension SIMD4: VectorFloatingPoint where Scalar == Double {
     public var absolute: Self {
         simd.abs(self)
     }
-    
+
     public var sign: Self {
         simd.sign(self)
     }
-    
+
     public static func % (lhs: Self, rhs: Self) -> Self {
         Self(
             x: lhs.x.truncatingRemainder(dividingBy: rhs.x),
@@ -56,7 +56,7 @@ extension SIMD4: VectorFloatingPoint where Scalar == Double {
             w: lhs.w.truncatingRemainder(dividingBy: rhs.w)
         )
     }
-    
+
     public static func % (lhs: Self, rhs: Double) -> Self {
         Self(
             x: lhs.x.truncatingRemainder(dividingBy: rhs),
@@ -65,11 +65,11 @@ extension SIMD4: VectorFloatingPoint where Scalar == Double {
             w: lhs.w.truncatingRemainder(dividingBy: rhs)
         )
     }
-    
+
     public static func pointwiseMin(_ lhs: Self, _ rhs: Self) -> Self {
         simd.min(lhs, rhs)
     }
-    
+
     public static func pointwiseMax(_ lhs: Self, _ rhs: Self) -> Self {
         simd.max(lhs, rhs)
     }
@@ -102,7 +102,7 @@ extension SIMD4: VectorReal where Scalar == Double {
             w: Scalar.pow(vec.w, exponent)
         )
     }
-    
+
     @_transparent
     public static func pow(_ vec: Self, _ exponent: Self) -> Self {
         Self(

@@ -17,7 +17,7 @@ public typealias Ray3<V: Vector3Type> = Ray<V>
 
 extension Ray3: Line3Type where Vector: VectorAdditive {
     public typealias SubLine2 = Ray2<Vector.SubVector2>
-    
+
     /// Initializes a new Ray with two 3D vectors representing the starting
     /// point of the ray and a secondary point the ray crosses before projecting
     /// towards infinity.
@@ -26,7 +26,7 @@ extension Ray3: Line3Type where Vector: VectorAdditive {
         start = Vector(x: x1, y: y1, z: z1)
         b = Vector(x: x2, y: y2, z: z2)
     }
-    
+
     /// Initializes a new Ray with a 3D vector for its position and another
     /// describing the direction of the ray relative to the position.
     @_transparent
@@ -34,18 +34,18 @@ extension Ray3: Line3Type where Vector: VectorAdditive {
         start = Vector(x: x, y: y, z: z)
         b = start + Vector(x: dx, y: dy, z: dz)
     }
-    
+
     /// Creates a 2D line of the same underlying type as this line.
     @_transparent
     public static func make2DLine(
         _ a: Vector.SubVector2,
         _ b: Vector.SubVector2
     ) -> SubLine2 {
-        
+
         SubLine2(start: a, b: b)
     }
 }
 
 extension Ray3: Line3FloatingPoint where Vector: Vector3Type & VectorFloatingPoint, Vector.SubVector2: Vector2FloatingPoint {
-    
+
 }

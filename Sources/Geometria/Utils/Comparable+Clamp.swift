@@ -32,7 +32,7 @@ extension Comparable {
         if self > max {
             return max
         }
-        
+
         return self
     }
 }

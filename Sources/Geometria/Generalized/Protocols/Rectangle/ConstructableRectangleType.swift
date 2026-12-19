@@ -9,7 +9,7 @@ public protocol ConstructableRectangleType: RectangleType {
     /// Initializes a new instance of a `ConstructableRectangleType` with the
     /// given location and size vectors.
     init(location: Vector, size: Vector)
-    
+
     /// Returns a new rectangle that matches this rectangles's size with a new
     /// location.
     ///
@@ -21,7 +21,7 @@ public protocol ConstructableRectangleType: RectangleType {
     /// print(result) // Prints "(location: (x: 5, y: 10), size: (width: 50, height: 50))"
     /// ```
     func withLocation(_ location: Vector) -> Self
-    
+
     /// Returns a new rectangle that matches this rectangles's location with a
     /// new size.
     ///
@@ -40,7 +40,7 @@ public extension ConstructableRectangleType {
     func withLocation(_ location: Vector) -> Self {
         Self(location: location, size: size)
     }
-    
+
     @inlinable
     func withSize(_ size: Vector) -> Self {
         Self(location: location, size: size)

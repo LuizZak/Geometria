@@ -4,7 +4,7 @@ import TestCommons
 
 struct RoundRectangle2Tests {
     typealias RoundRectangle = RoundRectangle2D
-    
+
     @Test
     func initWithRadiusXY() {
         let sut = RoundRectangle(
@@ -12,7 +12,7 @@ struct RoundRectangle2Tests {
             radiusX: 7,
             radiusY: 11
         )
-        
+
         #expect(sut.bounds.x == 1)
         #expect(sut.bounds.y == 2)
         #expect(sut.bounds.width == 3)

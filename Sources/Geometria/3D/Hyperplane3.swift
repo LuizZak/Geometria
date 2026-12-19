@@ -19,9 +19,9 @@ public typealias Hyperplane3F = Hyperplane3<Vector3F>
 public typealias Hyperplane3<V: Vector3FloatingPoint> = Hyperplane<V>
 
 extension Hyperplane3: PlaneIntersectablePlane3Type {
-    
+
 }
 
 extension Hyperplane3: Convex3Type {
-    
+
 }

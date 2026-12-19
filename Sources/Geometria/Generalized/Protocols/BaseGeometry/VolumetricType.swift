@@ -3,7 +3,7 @@
 public protocol VolumetricType: GeometricType {
     /// The comparable vector type associated with this `VolumetricType`.
     associatedtype Vector: VectorComparable
-    
+
     /// Returns `true` iff `vector` lies within the 'inside' area of this
     /// volumetric shape.
     ///

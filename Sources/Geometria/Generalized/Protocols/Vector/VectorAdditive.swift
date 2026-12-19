@@ -11,21 +11,21 @@ public protocol VectorAdditive: VectorType, AdditiveArithmetic where Scalar: Add
     /// print(Vector2i()) // Prints "(x: 0, y: 0)"
     /// ```
     init()
-    
+
     static func + (lhs: Self, rhs: Self) -> Self
-    
+
     static func - (lhs: Self, rhs: Self) -> Self
-    
+
     static func + (lhs: Self, rhs: Scalar) -> Self
-    
+
     static func - (lhs: Self, rhs: Scalar) -> Self
-    
+
     static func += (lhs: inout Self, rhs: Self)
-    
+
     static func -= (lhs: inout Self, rhs: Self)
-    
+
     static func += (lhs: inout Self, rhs: Scalar)
-    
+
     static func -= (lhs: inout Self, rhs: Scalar)
 }
 
@@ -53,17 +53,17 @@ public extension VectorAdditive {
     static func += (lhs: inout Self, rhs: Self) {
         lhs = lhs + rhs
     }
-    
+
     @inlinable
     static func -= (lhs: inout Self, rhs: Self) {
         lhs = lhs - rhs
     }
-    
+
     @inlinable
     static func += (lhs: inout Self, rhs: Scalar) {
         lhs = lhs + rhs
     }
-    
+
     @inlinable
     static func -= (lhs: inout Self, rhs: Scalar) {
         lhs = lhs - rhs

@@ -6,7 +6,7 @@ import RealModule
 import simd
 
 extension SIMD3: VectorType {
-    
+
 }
 
 extension SIMD3: VectorTakeable where Scalar == Double {
@@ -15,7 +15,7 @@ extension SIMD3: VectorTakeable where Scalar == Double {
 }
 
 extension SIMD3: Vector3Type where Scalar == Double {
-    
+
 }
 
 extension SIMD3: VectorComparable where Scalar == Double {
@@ -25,14 +25,14 @@ extension SIMD3: VectorComparable where Scalar == Double {
     public static func pointwiseMin(_ lhs: Self, _ rhs: Self) -> Self {
         simd.min(lhs, rhs)
     }
-    
+
     /// Returns the pointwise maximal Vector where each component is the maximal
     /// scalar value at each index for both vectors.
     @_transparent
     public static func pointwiseMax(_ lhs: Self, _ rhs: Self) -> Self {
         simd.max(lhs, rhs)
     }
-    
+
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// greater than `rhs`.
     ///
@@ -41,7 +41,7 @@ extension SIMD3: VectorComparable where Scalar == Double {
     public static func > (lhs: Self, rhs: Self) -> Bool {
         lhs.x > rhs.x && lhs.y > rhs.y && lhs.z > rhs.z
     }
-    
+
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// greater than or equal to `rhs`.
     ///
@@ -50,7 +50,7 @@ extension SIMD3: VectorComparable where Scalar == Double {
     public static func >= (lhs: Self, rhs: Self) -> Bool {
         lhs.x >= rhs.x && lhs.y >= rhs.y && lhs.z >= rhs.z
     }
-    
+
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// less than `rhs`.
     ///
@@ -59,7 +59,7 @@ extension SIMD3: VectorComparable where Scalar == Double {
     public static func < (lhs: Self, rhs: Self) -> Bool {
         lhs.x < rhs.x && lhs.y < rhs.y && lhs.z < rhs.z
     }
-    
+
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// less than or equal to `rhs`.
     ///
@@ -71,11 +71,11 @@ extension SIMD3: VectorComparable where Scalar == Double {
 }
 
 extension SIMD3: AdditiveArithmetic where Scalar: FloatingPoint {
-    
+
 }
 
 extension SIMD3: VectorAdditive where Scalar: FloatingPoint {
-    
+
 }
 
 extension SIMD3: VectorMultiplicative where Scalar == Double {
@@ -83,12 +83,12 @@ extension SIMD3: VectorMultiplicative where Scalar == Double {
     public var lengthSquared: Scalar {
         length_squared(self)
     }
-    
+
     @_transparent
     public func distanceSquared(to vec: Self) -> Scalar {
         distance_squared(self, vec)
     }
-    
+
     @_transparent
     public func dot(_ other: Self) -> Scalar {
         simd.dot(self, other)
@@ -96,11 +96,11 @@ extension SIMD3: VectorMultiplicative where Scalar == Double {
 }
 
 extension SIMD3: Vector3Additive where Scalar == Double {
-    
+
 }
 
 extension SIMD3: Vector3Multiplicative where Scalar == Double {
-    
+
 }
 
 extension SIMD3: VectorSigned where Scalar == Double {
@@ -108,7 +108,7 @@ extension SIMD3: VectorSigned where Scalar == Double {
     public var absolute: Self {
         simd.abs(self)
     }
-    
+
     @_transparent
     public var sign: Self {
         simd.sign(self)
@@ -116,7 +116,7 @@ extension SIMD3: VectorSigned where Scalar == Double {
 }
 
 extension SIMD3: VectorDivisible where Scalar == Double {
-    
+
 }
 
 extension SIMD3: VectorFloatingPoint where Scalar == Double {
@@ -126,42 +126,42 @@ extension SIMD3: VectorFloatingPoint where Scalar == Double {
     public var length: Scalar {
         simd.length(self)
     }
-    
+
     /// Returns the distance between this `Vector3Type` and another `Vector3Type`
     @_transparent
     public func distance(to vec: Self) -> Scalar {
         simd.distance(self, vec)
     }
-    
+
     @_transparent
     public mutating func normalize() {
         self = normalized()
     }
-    
+
     @inlinable
     public func normalized() -> Self {
         if lengthSquared == 0 {
             return .zero
         }
-        
+
         return simd.normalize(self)
     }
-    
+
     @_transparent
     public func rounded() -> Self {
         self.rounded(.toNearestOrAwayFromZero)
     }
-    
+
     @_transparent
     public func ceil() -> Self {
         self.rounded(.up)
     }
-    
+
     @_transparent
     public func floor() -> Self {
         self.rounded(.down)
     }
-    
+
     @_transparent
     public static func % (lhs: Self, rhs: Self) -> Self {
         Self(
@@ -170,7 +170,7 @@ extension SIMD3: VectorFloatingPoint where Scalar == Double {
             z: lhs.z.truncatingRemainder(dividingBy: rhs.z)
         )
     }
-    
+
     @_transparent
     public static func % (lhs: Self, rhs: Scalar) -> Self {
         Self(
@@ -204,7 +204,7 @@ extension SIMD3: VectorReal where Scalar == Double {
             z: Scalar.pow(vec.z, exponent)
         )
     }
-    
+
     @_transparent
     public static func pow(_ vec: Self, _ exponent: Self) -> Self {
         Self(
@@ -221,7 +221,7 @@ extension SIMD3: Vector3Real where Scalar == Double {
     public var azimuth: Scalar {
         Scalar.atan2(y: y, x: x)
     }
-    
+
     /// The elevation angle of this vector, or the angle between the XY plane
     /// and the vector.
     ///
@@ -232,7 +232,7 @@ extension SIMD3: Vector3Real where Scalar == Double {
         if l == .zero {
             return .zero
         }
-        
+
         return Scalar.asin(z / l)
     }
 }

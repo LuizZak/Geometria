@@ -14,13 +14,13 @@ public typealias LineSegment3<V: Vector3Type> = LineSegment<V>
 
 extension LineSegment3: Line3Type {
     public typealias SubLine2 = LineSegment2<Vector.SubVector2>
-    
+
     @_transparent
     public init(x1: Scalar, y1: Scalar, z1: Scalar, x2: Scalar, y2: Scalar, z2: Scalar) {
         start = Vector(x: x1, y: y1, z: z1)
         end = Vector(x: x2, y: y2, z: z2)
     }
-    
+
     /// Creates a 2D line of the same underlying type as this line.
     @_transparent
     public static func make2DLine(_ a: Vector.SubVector2, _ b: Vector.SubVector2) -> SubLine2 {
@@ -29,5 +29,5 @@ extension LineSegment3: Line3Type {
 }
 
 extension LineSegment3: Line3FloatingPoint where Vector: Vector3Type & VectorFloatingPoint, Vector.SubVector2: Vector2FloatingPoint {
-    
+
 }

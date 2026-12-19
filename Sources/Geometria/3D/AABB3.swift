@@ -16,5 +16,5 @@ public typealias AABB3i = AABB3<Vector3i>
 public typealias AABB3<V: Vector3Type> = AABB<V>
 
 extension AABB3: Convex3Type where Vector: Vector3FloatingPoint {
-    
+
 }

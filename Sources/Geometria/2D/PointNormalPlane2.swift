@@ -11,5 +11,5 @@ public typealias PointNormalPlane2F = PointNormalPlane2<Vector2F>
 public typealias PointNormalPlane2<V: Vector2FloatingPoint> = PointNormalPlane<V>
 
 extension PointNormalPlane2: PlaneIntersectablePlane2Type {
-    
+
 }

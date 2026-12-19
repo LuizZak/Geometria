@@ -14,7 +14,7 @@ public typealias DirectionalRay3<V: Vector3FloatingPoint> = DirectionalRay<V>
 
 extension DirectionalRay3: Line3Type where Vector.SubVector2: Vector2FloatingPoint {
     public typealias SubLine2 = DirectionalRay2<Vector.SubVector2>
-    
+
     /// Initializes a new Directional Ray with 3D vectors describing the start
     /// and secondary point the ray crosses before projecting towards infinity.
     ///
@@ -25,10 +25,10 @@ extension DirectionalRay3: Line3Type where Vector.SubVector2: Vector2FloatingPoi
     public init(x1: Scalar, y1: Scalar, z1: Scalar, x2: Scalar, y2: Scalar, z2: Scalar) {
         let start = Vector(x: x1, y: y1, z: z1)
         let direction = Vector(x: x2, y: y2, z: z2) - start
-        
+
         self.init(start: start, direction: direction)
     }
-    
+
     /// Initializes a new Ray with a 3D vector for its position and another
     /// describing the direction of the ray relative to the position.
     @_transparent
@@ -38,7 +38,7 @@ extension DirectionalRay3: Line3Type where Vector.SubVector2: Vector2FloatingPoi
             direction: Vector(x: dx, y: dy, z: dz)
         )
     }
-    
+
     /// Creates a 2D line of the same underlying type as this line.
     public static func make2DLine(_ a: SubLine2.Vector, _ b: SubLine2.Vector) -> SubLine2 {
         SubLine2(a: a, b: b)
@@ -46,5 +46,5 @@ extension DirectionalRay3: Line3Type where Vector.SubVector2: Vector2FloatingPoi
 }
 
 extension DirectionalRay3: Line3FloatingPoint where Vector: Vector3Type & VectorFloatingPoint, Vector.SubVector2: Vector2FloatingPoint {
-    
+
 }

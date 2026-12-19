@@ -25,7 +25,7 @@ public extension Ellipse3 {
             radius.x = newValue
         }
     }
-    
+
     var radiusY: Scalar {
         @_transparent
         get {
@@ -36,7 +36,7 @@ public extension Ellipse3 {
             radius.y = newValue
         }
     }
-    
+
     var radiusZ: Scalar {
         @_transparent
         get {
@@ -54,7 +54,7 @@ public extension Ellipse3 where Vector: VectorReal {
     init(center: Vector, radiusX: Scalar, radiusY: Scalar, radiusZ: Scalar) {
         self.init(center: center, radius: Vector(x: radiusX, y: radiusY, z: radiusZ))
     }
-    
+
     /// Returns `true` if the point described by the given coordinates is
     /// contained within this ellipse.
     ///
@@ -72,26 +72,26 @@ extension Ellipse3: ProjectiveSpace where Vector: Vector3Real {
         if vector == center {
             return nil
         }
-        
+
         let diff = vector - center
-        
+
         return SphereCoordinates(azimuth: diff.azimuth, elevation: diff.elevation)
     }
-    
+
     @inlinable
     public func projectOut(_ proj: SphereCoordinates<Scalar>) -> Vector {
         let x = radius.x * Scalar.cos(proj.elevation) * Scalar.cos(proj.azimuth)
         let y = radius.y * Scalar.cos(proj.elevation) * Scalar.sin(proj.azimuth)
         let z = radius.z * Scalar.sin(proj.elevation)
-        
+
         return Vector(x: x, y: y, z: z)
     }
 }
 
 extension Ellipse3: SphereProjectiveSpace where Vector: Vector3Real {
-    
+
 }
 
 extension Ellipse3: Convex3Type where Vector: Vector3Real {
-    
+
 }

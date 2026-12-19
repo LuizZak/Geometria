@@ -34,7 +34,7 @@ public extension Triangle3 where Vector: Vector3Multiplicative {
     var crossedArea: Vector {
         let ba = b - a
         let ca = c - a
-        
+
         return ba.cross(ca)
     }
 }
@@ -42,7 +42,7 @@ public extension Triangle3 where Vector: Vector3Multiplicative {
 extension Triangle3: PlaneType where Vector: Vector3FloatingPoint {
     @_transparent
     public var pointOnPlane: Vector { a }
-    
+
     /// Returns normal for this ``Triangle3``. The direction of the normal
     /// depends on the winding of ``a`` -> ``b`` -> ``c``. The normal is always
     /// pointing to the direction where the points form an anti-clockwise winding.
@@ -59,7 +59,7 @@ extension Triangle3: LineIntersectablePlaneType where Vector: Vector3FloatingPoi
     public var asPlane: PointNormalPlane<Vector> {
         .init(point: a, normal: normal)
     }
-    
+
     @usableFromInline
     func normalMagnitude<Line: LineFloatingPoint>(
         _ line: Line
@@ -70,21 +70,21 @@ extension Triangle3: LineIntersectablePlaneType where Vector: Vector3FloatingPoi
         if abs(denom) <= .leastNonzeroMagnitude {
             return nil
         }
-        
+
         let numerator = n.dot(pointOnPlane - line.a)
         return numerator / denom
     }
-    
+
     @usableFromInline
     func containsProjectedPoint(_ vector: Vector) -> Bool {
         let barycenter = toBarycentric(vector)
         guard barycenter.wa >= 0, barycenter.wb >= 0, barycenter.wc >= 0 else {
             return false
         }
-        
+
         return (barycenter.wa + barycenter.wb + barycenter.wc) <= 1
     }
-    
+
     /// Returns the normalized magnitude for a line's intersection point on this
     /// triangle.
     ///
@@ -95,19 +95,19 @@ extension Triangle3: LineIntersectablePlaneType where Vector: Vector3FloatingPoi
     public func unclampedNormalMagnitudeForIntersection<Line: LineFloatingPoint>(
         with line: Line
     ) -> Vector.Scalar? where Line.Vector == Vector {
-        
+
         guard let magnitude = normalMagnitude(line) else {
             return nil
         }
-        
+
         let point = line.projectedNormalizedMagnitude(magnitude)
         guard containsProjectedPoint(point) else {
             return nil
         }
-        
+
         return magnitude
     }
-    
+
     /// Returns the result of a line intersection on this triangle.
     ///
     /// Result is `nil` if intersection is not within the line's limits, the
@@ -124,15 +124,15 @@ extension Triangle3: LineIntersectablePlaneType where Vector: Vector3FloatingPoi
         guard line.containsProjectedNormalizedMagnitude(magnitude) else {
             return nil
         }
-        
+
         let point = line.projectedNormalizedMagnitude(magnitude)
         guard containsProjectedPoint(point) else {
             return nil
         }
-        
+
         return point
     }
-    
+
     /// Performs [Möller-Trumbore intersection algorithm] against a line.
     /// Returns scalars for the line's magnitude, and [barycentric coordinates]
     /// for the triangle's position on the intersection.
@@ -147,54 +147,54 @@ extension Triangle3: LineIntersectablePlaneType where Vector: Vector3FloatingPoi
     public func mollerTrumboreIntersect<Line: LineFloatingPoint>(
         with line: Line
     ) -> (lineMagnitude: Scalar, Coordinates)? where Line.Vector == Vector {
-        
+
         let orig = line.a
         let slope = line.lineSlope
         let dir = slope.normalized()
-        
+
         let ba = b - a
         let ca = c - a
         let pVec = dir.cross(ca)
         let det = ba.dot(pVec)
-        
+
         if abs(det) < .leastNonzeroMagnitude {
             return nil
         }
-        
+
         let invDet: Scalar = 1 / det
-        
+
         let tVec = orig - a
         let wb: Scalar = tVec.dot(pVec) * invDet
         if wb < 0 || wb > 1 {
             return nil
         }
-        
+
         let qVec = tVec.cross(ba)
         let wc: Scalar = dir.dot(qVec) * invDet
         if wc < 0 {
             return nil
         }
-        
+
         let wa = 1 - wb - wc
         if wa < .zero {
             return nil
         }
-        
+
         let magnitude: Scalar = (ca.dot(qVec) * invDet) / slope.length
         if !line.containsProjectedNormalizedMagnitude(magnitude) {
             return nil
         }
-        
+
         return (magnitude, Coordinates(wa: wa, wb: wb, wc: wc))
     }
-    
+
     /// Performs a projection of a given set of coordinates onto this triangle
     /// as a set of barycentric coordinates.
     @_transparent
     public func toBarycentric(x: Scalar, y: Scalar, z: Scalar) -> Coordinates {
         toBarycentric(.init(x: x, y: y, z: z))
     }
-    
+
     /// Performs a projection of a given vector onto this triangle as a set of
     /// barycentric coordinates.
     ///
@@ -208,15 +208,15 @@ extension Triangle3: LineIntersectablePlaneType where Vector: Vector3FloatingPoi
     public func toBarycentric(_ vector: Vector) -> Coordinates {
         let n = crossedArea
         let denom = n.dot(n)
-        
+
         // a
         let wav = Triangle3(a: b, b: c, c: vector)
         let wa = n.dot(wav.crossedArea) / denom
-        
+
         // b
         let wbv = Triangle3(a: c, b: a, c: vector)
         let wb = n.dot(wbv.crossedArea) / denom
-        
+
         return Coordinates(
             wa: wa,
             wb: wb,
@@ -236,20 +236,20 @@ extension Triangle3: SignedDistanceMeasurableType where Vector: Vector3FloatingP
         let ac: Vector = a - c
         let pc: Vector = point - c
         let nor: Vector = ba.cross(ac)
-        
+
         var sign: Scalar = .zero
         sign += signValue(ba.cross(nor).dot(pa)) as Scalar
         sign += signValue(cb.cross(nor).dot(pb)) as Scalar
         sign += signValue(ac.cross(nor).dot(pc)) as Scalar
-        
+
         if sign < 2 {
             let fba: Scalar = ((ba * clamp(ba.dot(pa) as Scalar / ba.lengthSquared as Scalar, min: 0, max: 1) as Vector - pa) as Vector).lengthSquared
             let fcb: Scalar = ((cb * clamp(cb.dot(pb) as Scalar / cb.lengthSquared as Scalar, min: 0, max: 1) as Vector - pb) as Vector).lengthSquared
             let fac: Scalar = ((ac * clamp(ac.dot(pc) as Scalar / ac.lengthSquared as Scalar, min: 0, max: 1) as Vector - pc) as Vector).lengthSquared
-            
+
             return min(min(fba, fcb), fac).squareRoot()
         }
-        
+
         return (nor.dot(pa) * nor.dot(pa) / nor.lengthSquared).squareRoot()
     }
 }

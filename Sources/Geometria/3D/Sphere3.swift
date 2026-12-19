@@ -12,7 +12,7 @@ public typealias Sphere3F = Sphere3<Vector3F>
 public typealias Sphere3<V: Vector3Type> = NSphere<V>
 
 extension Sphere3: Convex3Type where Vector: Vector3FloatingPoint {
-    
+
 }
 
 extension Sphere3: ProjectiveSpace where Vector: Vector3Real {
@@ -21,27 +21,27 @@ extension Sphere3: ProjectiveSpace where Vector: Vector3Real {
         if vector == center {
             return nil
         }
-        
+
         let diff = vector - center
-        
+
         return SphereCoordinates(azimuth: diff.azimuth, elevation: diff.elevation)
     }
-    
+
     @inlinable
     public func projectOut(_ proj: SphereCoordinates<Scalar>) -> Vector {
         let cosEle = Scalar.cos(proj.elevation)
         let sinEle = Scalar.sin(proj.elevation)
         let cosAzi = Scalar.cos(proj.azimuth)
         let sinAzi = Scalar.sin(proj.azimuth)
-        
+
         let x = radius * cosEle * cosAzi
         let y = radius * cosEle * sinAzi
         let z = radius * sinEle
-        
+
         return center + Vector(x: x, y: y, z: z)
     }
 }
 
 extension Sphere3: SphereProjectiveSpace where Vector: Vector3Real {
-    
+
 }

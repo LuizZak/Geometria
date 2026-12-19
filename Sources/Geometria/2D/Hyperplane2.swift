@@ -19,9 +19,9 @@ public typealias Hyperplane2F = Hyperplane2<Vector2F>
 public typealias Hyperplane2<V: Vector2FloatingPoint> = Hyperplane<V>
 
 extension Hyperplane2: PlaneIntersectablePlane2Type {
-    
+
 }
 
 extension Hyperplane2: Convex2Type {
-    
+
 }

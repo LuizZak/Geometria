@@ -29,7 +29,7 @@ public protocol VectorTakeable: VectorType {
     /// print(vector[.z, .y]) // Prints "(x: 1.0, y: 2.1)"
     /// ```
     subscript(x: TakeDimensions, y: TakeDimensions) -> SubVector2 { get }
-    
+
     /// Takes a new 3D vector from a combination of two of the provided dimensions
     /// of this vector.
     ///

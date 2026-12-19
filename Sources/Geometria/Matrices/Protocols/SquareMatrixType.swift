@@ -7,7 +7,7 @@ public protocol SquareMatrixType: TransposableMatrixType where Transpose == Self
     ///
     /// [determinant]: https://en.wikipedia.org/wiki/Determinant
     func determinant() -> Scalar
-    
+
     /// Returns the [inverse of this matrix](https://en.wikipedia.org/wiki/Invertible_matrix).
     ///
     /// If this matrix has no inversion, `nil` is returned, instead.

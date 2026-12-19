@@ -7,7 +7,7 @@ public protocol VectorComparable: VectorType & Equatable where Scalar: Comparabl
     /// Vector2D(x: -3.0, y: 2.5).maximalComponentIndex // Returns 1
     /// ```
     var maximalComponentIndex: Int { get }
-    
+
     /// Returns the index of the component of this vector that has the least
     /// value.
     ///
@@ -15,21 +15,21 @@ public protocol VectorComparable: VectorType & Equatable where Scalar: Comparabl
     /// Vector2D(x: -3.0, y: 2.5).minimalComponentIndex // Returns 0
     /// ```
     var minimalComponentIndex: Int { get }
-    
+
     /// Returns the component of this vector that has the greatest value.
     ///
     /// ```swift
     /// Vector2D(x: -3.0, y: 2.5).maximalComponent // Returns 2.5
     /// ```
     var maximalComponent: Scalar { get }
-    
+
     /// Returns the component of this vector that has the least value.
     ///
     /// ```swift
     /// Vector2D(x: -3.0, y: 2.5).minimalComponent // Returns -3.0
     /// ```
     var minimalComponent: Scalar { get }
-    
+
     /// Returns the pointwise minimal Vector where each component is the minimal
     /// scalar value at each index for both vectors.
     ///
@@ -40,7 +40,7 @@ public protocol VectorComparable: VectorType & Equatable where Scalar: Comparabl
     /// print(Vector2D.pointwiseMin(v1, v2)) // Prints "(x: -3.0, y: -6.2)"
     /// ```
     static func pointwiseMin(_ lhs: Self, _ rhs: Self) -> Self
-    
+
     /// Returns the pointwise maximal Vector where each component is the maximal
     /// scalar value at each index for both vectors.
     ///
@@ -51,7 +51,7 @@ public protocol VectorComparable: VectorType & Equatable where Scalar: Comparabl
     /// print(Vector2D.pointwiseMax(v1, v2)) // Prints "(x: 4, y: 2.5)"
     /// ```
     static func pointwiseMax(_ lhs: Self, _ rhs: Self) -> Self
-    
+
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// less than `rhs`.
     ///
@@ -64,7 +64,7 @@ public protocol VectorComparable: VectorType & Equatable where Scalar: Comparabl
     /// print(v3 < v1) // Prints "false"
     /// ```
     static func < (lhs: Self, rhs: Self) -> Bool
-    
+
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// less than or equal to `rhs`.
     ///
@@ -77,7 +77,7 @@ public protocol VectorComparable: VectorType & Equatable where Scalar: Comparabl
     /// print(v3 <= v1) // Prints "true"
     /// ```
     static func <= (lhs: Self, rhs: Self) -> Bool
-    
+
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// greater than `rhs`.
     ///
@@ -90,7 +90,7 @@ public protocol VectorComparable: VectorType & Equatable where Scalar: Comparabl
     /// print(v3 > v1) // Prints "false"
     /// ```
     static func > (lhs: Self, rhs: Self) -> Bool
-    
+
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// greater than or equal to `rhs`.
     ///
@@ -115,15 +115,15 @@ public extension VectorComparable {
     var maximalComponentIndex: Int {
         var c = 0
         var value = self[c]
-        
+
         for i in 1..<scalarCount where self[i] >= value {
             c = i
             value = self[i]
         }
-        
+
         return c
     }
-    
+
     /// Returns the index of the component of this vector that has the least
     /// value.
     ///
@@ -133,15 +133,15 @@ public extension VectorComparable {
     var minimalComponentIndex: Int {
         var c = 0
         var value = self[c]
-        
+
         for i in 1..<scalarCount where self[i] <= value {
             c = i
             value = self[i]
         }
-        
+
         return c
     }
-    
+
     /// Returns the component of this vector that has the greatest value.
     ///
     /// ```swift
@@ -151,7 +151,7 @@ public extension VectorComparable {
     var maximalComponent: Scalar {
         self[maximalComponentIndex]
     }
-    
+
     /// Returns the component of this vector that has the least value.
     ///
     /// ```swift
@@ -161,7 +161,7 @@ public extension VectorComparable {
     var minimalComponent: Scalar {
         self[minimalComponentIndex]
     }
-    
+
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// less than `rhs`.
     ///
@@ -177,16 +177,16 @@ public extension VectorComparable {
         if lhs.scalarCount != rhs.scalarCount {
             return false
         }
-        
+
         for i in 0..<lhs.scalarCount {
             guard lhs[i] < rhs[i] else {
                 return false
             }
         }
-        
+
         return true
     }
-    
+
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// less than or equal to `rhs`.
     ///
@@ -202,16 +202,16 @@ public extension VectorComparable {
         if lhs.scalarCount != rhs.scalarCount {
             return false
         }
-        
+
         for i in 0..<lhs.scalarCount {
             guard lhs[i] <= rhs[i] else {
                 return false
             }
         }
-        
+
         return true
     }
-    
+
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// greater than `rhs`.
     ///
@@ -227,16 +227,16 @@ public extension VectorComparable {
         if lhs.scalarCount != rhs.scalarCount {
             return false
         }
-        
+
         for i in 0..<lhs.scalarCount {
             guard lhs[i] > rhs[i] else {
                 return false
             }
         }
-        
+
         return true
     }
-    
+
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// greater than or equal to `rhs`.
     ///
@@ -252,13 +252,13 @@ public extension VectorComparable {
         if lhs.scalarCount != rhs.scalarCount {
             return false
         }
-        
+
         for i in 0..<lhs.scalarCount {
             guard lhs[i] >= rhs[i] else {
                 return false
             }
         }
-        
+
         return true
     }
 }

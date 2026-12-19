@@ -24,31 +24,31 @@ public extension Rectangle2 where Vector: VectorAdditive {
     /// Alias for `x + width`.
     @_transparent
     var right: Scalar { x + width }
-    
+
     /// The y coordinate of the bottom corner of this rectangle.
     ///
     /// Alias for `y + height`.
     @_transparent
     var bottom: Scalar { y + height }
-    
+
     /// The top-right corner of the rectangle.
     @_transparent
     var topRight: Vector {
         Vector(x: right, y: top)
     }
-    
+
     /// The bottom-left corner of the rectangle.
     @_transparent
     var bottomLeft: Vector {
         Vector(x: left, y: bottom)
     }
-    
+
     /// The bottom-right corner of the rectangle.
     @_transparent
     var bottomRight: Vector {
         Vector(x: right, y: bottom)
     }
-    
+
     /// Returns an array of vectors that represent this `Rectangle`'s corners in
     /// clockwise order, starting from the top-left corner.
     ///
@@ -57,55 +57,55 @@ public extension Rectangle2 where Vector: VectorAdditive {
     var corners: [Vector] {
         [topLeft, topRight, bottomRight, bottomLeft]
     }
-    
+
     /// Initializes a `Rectangle` with the edges of a box.
     @_transparent
     init(left: Scalar, top: Scalar, right: Scalar, bottom: Scalar) {
         self.init(x: left, y: top, width: right - left, height: bottom - top)
     }
-    
+
     /// Returns a new Rectangle with the same top, bottom, and width as the current
     /// instance, where the `right` lays on `value`.
     @inlinable
     func movingRight(to value: Scalar) -> Self {
         Self(left: value - width, top: top, right: value, bottom: bottom)
     }
-    
+
     /// Returns a new Rectangle with the same left, right, and height as the current
     /// instance, where the `bottom` lays on `value`.
     @inlinable
     func movingBottom(to value: Scalar) -> Self {
         Self(left: left, top: value - height, right: right, bottom: value)
     }
-    
+
     /// Returns a new Rectangle with the same top, bottom, and right as the current
     /// instance, where the `left` lays on `value`.
     @inlinable
     func stretchingLeft(to value: Scalar) -> Self {
         Self(left: value, top: top, right: right, bottom: bottom)
     }
-    
+
     /// Returns a new Rectangle with the same left, right, and bottom as the current
     /// instance, where the `top` lays on `value`.
     @inlinable
     func stretchingTop(to value: Scalar) -> Self {
         Self(left: left, top: value, right: right, bottom: bottom)
     }
-    
+
     /// Returns a new Rectangle with the same top, bottom, and left as the current
     /// instance, where the `right` lays on `value`.
     @inlinable
     func stretchingRight(to value: Scalar) -> Self {
         Self(left: left, top: top, right: value, bottom: bottom)
     }
-    
+
     /// Returns a new Rectangle with the same left, right, and top as the current
     /// instance, where the `bottom` lays on `value`.
     @inlinable
     func stretchingBottom(to value: Scalar) -> Self {
         Self(left: left, top: top, right: right, bottom: value)
     }
-    
+
     /// Insets this Rectangle with a given set of edge inset values.
     @inlinable
     func inset(_ inset: EdgeInsets2<Vector>) -> Self {
@@ -161,5 +161,5 @@ public extension Rectangle2 where Scalar: FloatingPoint {
 }
 
 extension Rectangle2: Convex2Type where Vector: Vector2FloatingPoint {
-    
+
 }

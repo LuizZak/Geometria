@@ -9,7 +9,7 @@ public protocol VectorSigned: VectorMultiplicative where Scalar: SignedNumeric &
     /// print(Vector2D(x: 2.0, y: -1.0).absolute) // Prints "(x: 2.0, y: 1.0)"
     /// ```
     var absolute: Self { get }
-    
+
     /// Returns a ``VectorSigned`` where each component is ``VectorMultiplicative/one``
     /// with the signs of each component of this ``VectorSigned``, unless the
     /// component is `Scalar.zero`, in which case the value is `Scalar.zero`,
@@ -20,7 +20,7 @@ public protocol VectorSigned: VectorMultiplicative where Scalar: SignedNumeric &
     /// print(Vector2D(x: -1.0, y: 0.0).sign) // Prints "(x: -1.0, y: 0.0)"
     /// ```
     var sign: Self { get }
-    
+
     /// Returns a ``VectorSigned`` where each component is the absolute magnitude
     /// of the components of this ``VectorSigned``, but with the signs of a
     /// secondary ``VectorSigned``.
@@ -34,7 +34,7 @@ public protocol VectorSigned: VectorMultiplicative where Scalar: SignedNumeric &
     /// print(vec1.withSign(of: vec2)) // Prints "(x: -5.0, y: 4.0, z: 0.0)"
     /// ```
     func withSign(of other: Self) -> Self
-    
+
     /// Negates this Vector by flipping the sign of each component.
     ///
     /// ```swift

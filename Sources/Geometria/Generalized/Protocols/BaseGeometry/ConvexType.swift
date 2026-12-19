@@ -5,7 +5,7 @@
 public protocol ConvexType: GeometricType {
     /// The floating-point vector type associated with this `ConvexType`.
     associatedtype Vector: VectorFloatingPoint
-    
+
     /// Performs an intersection test against the given line, returning up to
     /// two points representing the entrance and exit intersections against this
     /// convex shape's outer perimeter.

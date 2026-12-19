@@ -4,5 +4,5 @@ import Testing
 import TestCommons
 
 struct Hyperplane2Tests {
-    
+
 }

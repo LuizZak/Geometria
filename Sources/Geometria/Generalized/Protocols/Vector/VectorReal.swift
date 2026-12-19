@@ -5,13 +5,13 @@ public protocol VectorReal: VectorFloatingPoint where Scalar: Real {
     /// Returns the result of powering each component of this vector by the Nth
     /// power specified by `exponent` (integer).
     static func pow(_ vec: Self, _ exponent: Int) -> Self
-    
+
     /// Returns the result of powering each component of this vector by the Nth
     /// power specified by `exponent`.
     ///
     /// - precondition: `vec >= Self.zero`
     static func pow(_ vec: Self, _ exponent: Scalar) -> Self
-    
+
     /// Returns the result of powering each component of this vector by the Nth
     /// power represented by each corresponding component of the `exponent`
     /// vector.

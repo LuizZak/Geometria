@@ -27,53 +27,53 @@ public extension AABB2 {
     /// Alias for `minimum.x`.
     @_transparent
     var x: Scalar { minimum.x }
-    
+
     /// The y coordinate of the top corner of this 2d box.
     ///
     /// Alias for `minimum.y`.
     @_transparent
     var y: Scalar { minimum.y }
-    
+
     /// The x coordinate of the left corner of this 2d box.
     ///
     /// Alias for `minimum.x`.
     @_transparent
     var left: Scalar { minimum.x }
-    
+
     /// The y coordinate of the top corner of this 2d box.
     ///
     /// Alias for `minimum.y`.
     @_transparent
     var top: Scalar { minimum.y }
-    
+
     /// The x coordinate of the right corner of this 2d box.
     ///
     /// Alias for `maximum.x`.
     @_transparent
     var right: Scalar { maximum.x }
-    
+
     /// The y coordinate of the bottom corner of this 2d box.
     ///
     /// Alias for `maximum.y`.
     @_transparent
     var bottom: Scalar { maximum.y }
-    
+
     /// The top-left corner of the 2d box.
     @_transparent
     var topLeft: Vector { minimum }
-    
+
     /// The top-right corner of the 2d box.
     @_transparent
     var topRight: Vector { Vector(x: right, y: top) }
-    
+
     /// The bottom-right corner of the 2d box.
     @_transparent
     var bottomRight: Vector { maximum }
-    
+
     /// The bottom-left corner of the 2d box.
     @_transparent
     var bottomLeft: Vector { Vector(x: left, y: bottom) }
-    
+
     /// Returns an array of vectors that represent this `AABB`'s 2D corners in
     /// clockwise order, starting from the top-left corner.
     ///
@@ -82,13 +82,13 @@ public extension AABB2 {
     var corners: [Vector] {
         [topLeft, topRight, bottomRight, bottomLeft]
     }
-    
+
     /// Initializes a `AABB` with the edges of a box.
     @_transparent
     init(left: Scalar, top: Scalar, right: Scalar, bottom: Scalar) {
         let minimum = Vector(x: left, y: top)
         let maximum = Vector(x: right, y: bottom)
-        
+
         self.init(minimum: minimum, maximum: maximum)
     }
 }
@@ -110,11 +110,11 @@ public extension AABB2 where Vector: VectorAdditive {
     init(x: Scalar, y: Scalar, width: Scalar, height: Scalar) {
         let minimum = Vector(x: x, y: y)
         let maximum = minimum + Vector(x: width, y: height)
-        
+
         self.init(minimum: minimum, maximum: maximum)
     }
 }
 
 extension AABB2: Convex2Type where Vector: Vector2FloatingPoint {
-    
+
 }

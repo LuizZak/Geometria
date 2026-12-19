@@ -53,7 +53,7 @@ extension P5Printer {
             noFill()
             for (let parametric of parametrics) {
               if (parametricCheckboxes[parametric.category].checkbox.checked()) {
-                parametric.render(periodSlider.value()) 
+                parametric.render(periodSlider.value())
               }
             }
             noStroke()
@@ -71,9 +71,9 @@ extension P5Printer {
             this.strokeColor = strokeColor
             this.category = category
           }
-          
+
           render(ratio) {
-            
+
           }
 
           setupColors() {
@@ -93,19 +93,19 @@ extension P5Printer {
             fill(255)
           }
         }
-        
+
         class IntersectionParametric extends Parametric {
           constructor(position, startPeriod, endPeriod, fillColor, strokeColor, category) {
             super(startPeriod, endPeriod, fillColor, strokeColor, category)
-            
+
             this.position = position
           }
-          
+
           render(ratio) {
             if (ratio < this.startPeriod) { return }
 
             this.setupColors()
-            
+
             drawAnchor(this.position)
 
             this.resetColors()
@@ -115,17 +115,17 @@ extension P5Printer {
         class LineParametric extends Parametric {
           constructor(start, end, startPeriod, endPeriod, fillColor, strokeColor, category) {
             super(startPeriod, endPeriod, fillColor, strokeColor, category)
-            
+
             this.start = start
             this.end = end
             this.lineSlope = p5.Vector.sub(end, start)
           }
-          
+
           render(ratio) {
             if (ratio < this.startPeriod) { return }
 
             this.setupColors()
-            
+
             let periodLength = this.endPeriod - this.startPeriod
             let periodPoint = ratio - this.startPeriod
             let periodRatio = periodPoint / periodLength
@@ -135,11 +135,11 @@ extension P5Printer {
             } else {
               shouldDrawAnchor = true
             }
-            
+
             let lineEnd = p5.Vector.add(this.start, p5.Vector.mult(this.lineSlope, periodRatio))
-        
+
             line(this.start.x, this.start.y, lineEnd.x, lineEnd.y)
-            
+
             drawAnchor(this.start, 3)
             if (ratio > this.endPeriod) {
               drawAnchor(this.end, 3)
@@ -151,17 +151,17 @@ extension P5Printer {
             this.resetColors()
           }
         }
-        
+
         class ArcParametric extends Parametric {
           constructor(center, radius, startAngle, sweep, startPeriod, endPeriod, fillColor, strokeColor, category) {
             super(startPeriod, endPeriod, fillColor, strokeColor, category)
-            
+
             this.center = center
             this.radius = radius
             this.startAngle = startAngle
             this.sweep = sweep
           }
-          
+
           render(ratio) {
             if (ratio < this.startPeriod) { return }
 
@@ -203,7 +203,7 @@ extension P5Printer {
             if (shouldDrawAnchor) {
               let anchorX = cos(arcEnd) * this.radius
               let anchorY = sin(arcEnd) * this.radius
-              
+
               drawAnchor(p5.Vector.add(this.center, createVector(anchorX, anchorY)))
             }
 

@@ -9,7 +9,7 @@ public protocol LineIntersectablePlaneType: PlaneType {
     func unclampedNormalMagnitudeForIntersection<Line: LineFloatingPoint>(
         with line: Line
     ) -> Vector.Scalar? where Line.Vector == Vector
-    
+
     /// Returns the result of a line intersection on this plane.
     ///
     /// Result is `nil` if intersection is not within the line's limits, the
@@ -30,25 +30,25 @@ public extension LineIntersectablePlaneType {
         if abs(denom) < .leastNonzeroMagnitude {
             return nil
         }
-        
+
         let num = normal.dot(pointOnPlane - line.a)
-        
+
         return num / denom
     }
-    
+
     @inlinable
     func intersection<Line: LineFloatingPoint>(
         with line: Line
     ) -> Vector? where Line.Vector == Vector {
-        
+
         guard let magnitude = unclampedNormalMagnitudeForIntersection(with: line) else {
             return nil
         }
-        
+
         if line.containsProjectedNormalizedMagnitude(magnitude) {
             return line.projectedNormalizedMagnitude(magnitude)
         }
-        
+
         return nil
     }
 }

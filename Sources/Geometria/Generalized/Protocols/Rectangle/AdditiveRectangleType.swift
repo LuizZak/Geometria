@@ -5,7 +5,7 @@ public protocol AdditiveRectangleType: RectangleType where Vector: VectorAdditiv
     /// Returns a copy of this rectangle with its location offset by a given
     /// Vector amount.
     func offsetBy(_ vector: Vector) -> Self
-    
+
     /// Returns a copy of this rectangle with its size increased by a given
     /// Vector amount.
     func resizedBy(_ vector: Vector) -> Self
@@ -74,7 +74,7 @@ public extension AdditiveRectangleType where Self: ConstructableRectangleType {
     func offsetBy(_ vector: Vector) -> Self {
         Self(location: location + vector, size: size)
     }
-    
+
     /// Returns a copy of this rectangle with its size increased by a given
     /// Vector amount.
     ///

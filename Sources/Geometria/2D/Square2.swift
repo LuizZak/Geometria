@@ -18,5 +18,5 @@ public extension Square2 {
 }
 
 extension Square2: Convex2Type where Vector: Vector2FloatingPoint {
-    
+
 }

@@ -4,13 +4,13 @@ public protocol Vector2Type: VectorTakeable where TakeDimensions == Vector2TakeD
 
     /// The X coordinate of this 2D vector.
     var x: Scalar { get set }
-    
+
     /// The Y coordinate of this 2D vector.
     var y: Scalar { get set }
-    
+
     /// Initializes this vector type with the given coordinates.
     init(x: Scalar, y: Scalar)
-    
+
     /// Initializes a new instance of this `Vector2Type` type by copying the
     /// coordinates of another `Vector2Type` of matching scalar type.
     init<Vector: Vector2Type>(_ vector: Vector) where Vector.Scalar == Scalar
@@ -28,7 +28,7 @@ public extension Vector2Type {
     /// For 2D vectors, this value is always 2.
     @_transparent
     var scalarCount: Int { 2 }
-    
+
     /// Accesses the scalar at the specified position.
     ///
     /// - index `0`: ``x``
@@ -41,10 +41,10 @@ public extension Vector2Type {
             switch index {
             case 0:
                 return x
-                
+
             case 1:
                 return y
-                
+
             default:
                 preconditionFailure("index >= 0 && index < 2")
             }
@@ -53,16 +53,16 @@ public extension Vector2Type {
             switch index {
             case 0:
                 x = newValue
-                
+
             case 1:
                 y = newValue
-                
+
             default:
                 preconditionFailure("index >= 0 && index < 2")
             }
         }
     }
-    
+
     @_transparent
     init<Vector: Vector2Type>(_ vector: Vector) where Vector.Scalar == Scalar {
         self.init(x: vector.x, y: vector.y)
@@ -80,7 +80,7 @@ public extension Vector2Type where Self: VectorComparable {
     var maximalComponentIndex: Int {
         x > y ? 0 : 1
     }
-    
+
     /// Returns the index of the component of this vector that has the least
     /// value.
     ///
@@ -91,7 +91,7 @@ public extension Vector2Type where Self: VectorComparable {
     var minimalComponentIndex: Int {
         x < y ? 0 : 1
     }
-    
+
     /// Returns the greatest scalar component between x, y in this vector
     ///
     /// ```swift
@@ -101,7 +101,7 @@ public extension Vector2Type where Self: VectorComparable {
     var maximalComponent: Scalar {
         max(x, y)
     }
-    
+
     /// Returns the least scalar component between x, y in this vector
     ///
     /// ```swift

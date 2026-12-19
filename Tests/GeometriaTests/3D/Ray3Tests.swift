@@ -16,11 +16,11 @@ struct Ray3Tests {
         #expect(sut.b.y == 11)
         #expect(sut.b.z == 13)
     }
-    
+
     @Test
     func initWithPositionDirection() {
         let sut = Ray(x: 1, y: 2, z: 3, dx: 7, dy: 11, dz: 13)
-        
+
         #expect(sut.start.x == 1)
         #expect(sut.start.y == 2)
         #expect(sut.start.z == 3)
@@ -28,7 +28,7 @@ struct Ray3Tests {
         #expect(sut.b.y == 13)
         #expect(sut.b.z == 16)
     }
-    
+
     @Test
     func make2DLine() {
         let result =
@@ -36,7 +36,7 @@ struct Ray3Tests {
             .init(x: 1, y: 2),
             .init(x: 3, y: 5)
         )
-        
+
         #expect(result.start == .init(x: 1, y: 2))
         #expect(result.b == .init(x: 3, y: 5))
         #expect(result.category == .ray)

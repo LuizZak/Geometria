@@ -30,7 +30,7 @@ extension SignedNumeric where Self: Comparable {
         if self > .zero {
             return 1
         }
-        
+
         return .zero
     }
 }

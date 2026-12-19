@@ -4,7 +4,7 @@
 public protocol TransposableMatrixType: MatrixType {
     /// The resulting type of a transposition of this matrix.
     associatedtype Transpose: MatrixType
-    
+
     /// Returns a new matrix that is a [transposition] of this matrix.
     ///
     /// [transposition]: https://en.wikipedia.org/wiki/Transpose

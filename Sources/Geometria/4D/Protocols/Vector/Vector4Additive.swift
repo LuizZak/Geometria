@@ -3,7 +3,7 @@ public protocol Vector4Additive: Vector4Type, VectorAdditive where SubVector3: V
     /// Creates a new vector with the coordinates of a given ``Vector2Type``,
     /// and 0 on the ``Vector4Type/z`` and ``Vector4Type/w`` axis.
     init<V: Vector2Type>(_ vec: V) where V.Scalar == Scalar
-    
+
     /// Creates a new vector with the coordinates of a given ``Vector3Type``,
     /// and 0 on the ``Vector4Type/w`` axis.
     init<V: Vector3Type>(_ vec: V) where V.Scalar == Scalar
@@ -15,7 +15,7 @@ public extension Vector4Additive {
     init<V: Vector2Type>(_ vec: V) where V.Scalar == Scalar {
         self.init(vec, z: .zero, w: .zero)
     }
-    
+
     /// Creates a new vector with the coordinates of a given ``Vector3Type``,
     /// and 0 on the ``w`` axis.
     @_transparent
