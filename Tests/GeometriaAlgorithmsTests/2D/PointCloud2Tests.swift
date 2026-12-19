@@ -141,11 +141,9 @@ struct PointCloud2Tests {
         }
     }
 
-    #if GEOMETRIA_PERFORMANCE_TESTS
-
     // MARK: - Performance tests
 
-    @Test
+    @Test(.enabled(if: isRelease()))
     func performance_grahamScanConvexHull() {
         let random = MersenneTwister(seed: 0x1234)
         let sut = PointCloud2<Vector2D>(
@@ -161,6 +159,4 @@ struct PointCloud2Tests {
             }
         }
     }
-
-    #endif
 }

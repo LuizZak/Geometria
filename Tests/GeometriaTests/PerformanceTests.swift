@@ -2,8 +2,6 @@ import Testing
 import Geometria
 import TestCommons
 
-#if GEOMETRIA_PERFORMANCE_TESTS
-
 #if ENABLE_SIMD
 #if canImport(simd)
 
@@ -14,6 +12,7 @@ import simd
 
 // cspell:disable
 
+@Suite(.enabled(if: isRelease()))
 struct PerformanceTests {
     // MARK: Line - Vector projection
 
@@ -466,5 +465,3 @@ extension PerformanceTests {
         }
     }
 }
-
-#endif

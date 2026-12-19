@@ -1,5 +1,6 @@
 import Testing
 import Geometria
+import TestCommons
 
 @testable import GeometriaAlgorithms
 
@@ -281,9 +282,7 @@ struct SpatialTreeTests {
 
     // MARK: - Performance
 
-    #if GEOMETRIA_PERFORMANCE_TESTS
-
-    @Test
+    @Test(.enabled(if: isRelease()))
     func performance_initialize_aabbs_100_000_maxSubdivisions_3_maxElementsPerLevelBeforeSplit_10() {
         let aabbCloud = makeAABBCloud(count: 100_000)
 
@@ -292,7 +291,7 @@ struct SpatialTreeTests {
         }
     }
 
-    @Test
+    @Test(.enabled(if: isRelease()))
     func performance_queryPoint_aabbs_100_000_maxSubdivisions_3_maxElementsPerLevelBeforeSplit_10() {
         let aabbCloud = makeAABBCloud(count: 100_000)
         let sut = makeSut(aabbCloud, maxSubdivisions: 3, maxElementsPerLevelBeforeSplit: 10)
@@ -302,7 +301,7 @@ struct SpatialTreeTests {
         }
     }
 
-    @Test
+    @Test(.enabled(if: isRelease()))
     func performance_queryLine_aabbs_100_000_maxSubdivisions_3_maxElementsPerLevelBeforeSplit_10() {
         let aabbCloud = makeAABBCloud(count: 100_000)
         let line = LineSegment2D(
@@ -315,7 +314,7 @@ struct SpatialTreeTests {
         }
     }
 
-    @Test
+    @Test(.enabled(if: isRelease()))
     func performance_query_aabbs_100_000_maxSubdivisions_3_maxElementsPerLevelBeforeSplit_10() {
         let aabbCloud = makeAABBCloud(count: 100_000)
         let bounds = AABB2D(minimum: .zero, maximum: .init(x: 5, y: 5))
@@ -326,7 +325,7 @@ struct SpatialTreeTests {
         }
     }
 
-    @Test
+    @Test(.enabled(if: isRelease()))
     func performance_copyOnWrite_aabbs_100_000_maxSubdivisions_6_maxElementsPerLevelBeforeSplit_10() {
         let aabbCloud = makeAABBCloud(count: 100_000)
         let sut = makeSut(aabbCloud, maxSubdivisions: 3, maxElementsPerLevelBeforeSplit: 10)
@@ -337,7 +336,7 @@ struct SpatialTreeTests {
         }
     }
 
-    @Test
+    @Test(.enabled(if: isRelease()))
     func performance_remove_aabbs_100_000_maxSubdivisions_6_maxElementsPerLevelBeforeSplit_10() {
         let aabbCloud = makeAABBCloud(count: 100_000)
         let sut = makeSut(aabbCloud, maxSubdivisions: 3, maxElementsPerLevelBeforeSplit: 10)
@@ -348,7 +347,7 @@ struct SpatialTreeTests {
         }
     }
 
-    @Test
+    @Test(.enabled(if: isRelease()))
     func performance_remove_range_aabbs_100_000_maxSubdivisions_6_maxElementsPerLevelBeforeSplit_10() {
         let aabbCloud = makeAABBCloud(count: 100_000)
         let sut = makeSut(aabbCloud, maxSubdivisions: 3, maxElementsPerLevelBeforeSplit: 10)
@@ -360,8 +359,6 @@ struct SpatialTreeTests {
             }
         }
     }
-
-    #endif
 }
 
 // MARK: - Test internals

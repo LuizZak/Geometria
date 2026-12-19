@@ -1,5 +1,6 @@
 import Testing
 import Geometria
+import TestCommons
 
 @testable import GeometriaAlgorithms
 
@@ -276,9 +277,7 @@ struct KDTreeTests {
 
     // MARK: - Performance tests
 
-    #if GEOMETRIA_PERFORMANCE_TESTS
-
-    @Test
+    @Test(.enabled(if: isRelease()))
     func performance_nearestNeighbor_pointCloudPartition_2D_randomSampling() {
         let totalPoints = makePointCloud(count: 10_000)
         let points = totalPoints[..<(totalPoints.count / 2)]
@@ -292,7 +291,7 @@ struct KDTreeTests {
         }
     }
 
-    @Test
+    @Test(.enabled(if: isRelease()))
     func performance_init_pointCloudPartition_2D() {
         let points = makePointCloud(count: 2_000)
 
@@ -300,8 +299,6 @@ struct KDTreeTests {
             _=KDTree<Vector2D>(elements: points)
         }
     }
-
-    #endif
 }
 
 private func closestPointBruteForce<C: Collection<Vector2D>>(

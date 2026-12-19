@@ -542,9 +542,7 @@ struct Union2ParametricTests {
         }
     }
 
-    #if GEOMETRIA_PERFORMANCE_TESTS
-
-    @Test
+    @Test(.enabled(if: isRelease()))
     func performance_overlapping_circles() {
         let inputs = (0...10).map { offset in
             return Circle2Parametric.makeTestCircle(center: .init(x: Double(offset), y: 0.0), radius: 10.0)
@@ -554,6 +552,4 @@ struct Union2ParametricTests {
             _ = union(inputs)
         }
     }
-
-    #endif // #if GEOMETRIA_PERFORMANCE_TESTS
 }
