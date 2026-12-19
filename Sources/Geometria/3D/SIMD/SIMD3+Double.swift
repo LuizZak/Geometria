@@ -36,7 +36,7 @@ extension SIMD3: VectorComparable where Scalar == Double {
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// greater than `rhs`.
     ///
-    /// Performs `lhs.x > rhs.x && lhs.y > rhs.y && lhs.z > rhs.z`
+    /// Performs `lhs.x > rhs.x && lhs.y > rhs.y && lhs.z > rhs.z`.
     @_transparent
     public static func > (lhs: Self, rhs: Self) -> Bool {
         lhs.x > rhs.x && lhs.y > rhs.y && lhs.z > rhs.z
@@ -45,7 +45,7 @@ extension SIMD3: VectorComparable where Scalar == Double {
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// greater than or equal to `rhs`.
     ///
-    /// Performs `lhs.x >= rhs.x && lhs.y >= rhs.y && lhs.z >= rhs.z`
+    /// Performs `lhs.x >= rhs.x && lhs.y >= rhs.y && lhs.z >= rhs.z`.
     @_transparent
     public static func >= (lhs: Self, rhs: Self) -> Bool {
         lhs.x >= rhs.x && lhs.y >= rhs.y && lhs.z >= rhs.z
@@ -54,7 +54,7 @@ extension SIMD3: VectorComparable where Scalar == Double {
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// less than `rhs`.
     ///
-    /// Performs `lhs.x < rhs.x && lhs.y < rhs.y && lhs.z < rhs.z`
+    /// Performs `lhs.x < rhs.x && lhs.y < rhs.y && lhs.z < rhs.z`.
     @_transparent
     public static func < (lhs: Self, rhs: Self) -> Bool {
         lhs.x < rhs.x && lhs.y < rhs.y && lhs.z < rhs.z
@@ -63,7 +63,7 @@ extension SIMD3: VectorComparable where Scalar == Double {
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// less than or equal to `rhs`.
     ///
-    /// Performs `lhs.x <= rhs.x && lhs.y <= rhs.y && lhs.z <= rhs.z`
+    /// Performs `lhs.x <= rhs.x && lhs.y <= rhs.y && lhs.z <= rhs.z`.
     @_transparent
     public static func <= (lhs: Self, rhs: Self) -> Bool {
         lhs.x <= rhs.x && lhs.y <= rhs.y && lhs.z <= rhs.z
@@ -121,13 +121,13 @@ extension SIMD3: VectorDivisible where Scalar == Double {
 
 extension SIMD3: VectorFloatingPoint where Scalar == Double {
     /// Returns the Euclidean norm (square root of the squared length) of this
-    /// `Vector3Type`
+    /// `Vector3Type`.
     @_transparent
     public var length: Scalar {
         simd.length(self)
     }
 
-    /// Returns the distance between this `Vector3Type` and another `Vector3Type`
+    /// Returns the distance between this `Vector3Type` and another `Vector3Type`.
     @_transparent
     public func distance(to vec: Self) -> Scalar {
         simd.distance(self, vec)
@@ -216,7 +216,7 @@ extension SIMD3: VectorReal where Scalar == Double {
 }
 
 extension SIMD3: Vector3Real where Scalar == Double {
-    /// The XY-plane angle of this vector
+    /// The XY-plane angle of this vector.
     @_transparent
     public var azimuth: Scalar {
         Scalar.atan2(y: y, x: x)

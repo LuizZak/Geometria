@@ -1,6 +1,6 @@
 import Foundation
 
-/// Basic stopwatch for timing operations
+/// Basic stopwatch for timing operations.
 class Stopwatch {
     typealias Seconds = Float
 

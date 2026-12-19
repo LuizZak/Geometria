@@ -1,4 +1,4 @@
-/// Protocol for Vectors that support multiplication
+/// Protocol for Vectors that support multiplication.
 public protocol VectorMultiplicative: VectorAdditive where Scalar: Numeric {
     /// A unit-value `VectorType` value where each component corresponds to its
     /// representation of `1`.
@@ -65,7 +65,7 @@ public extension VectorMultiplicative {
 
     #endif // #if !ENABLE_SIMD
 
-    /// Returns the length squared of this `VectorType`
+    /// Returns the length squared of this `VectorType`.
     @_transparent
     var lengthSquared: Scalar {
         self.dot(self)

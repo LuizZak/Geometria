@@ -3,7 +3,7 @@
 ///
 /// [line segment]: https://en.wikipedia.org/wiki/Triangle
 public struct Triangle<Vector: VectorType>: GeometricType {
-    /// Convenience for `Vector.Scalar`
+    /// Convenience for `Vector.Scalar`.
     public typealias Scalar = Vector.Scalar
 
     /// The first point of this triangle.

@@ -92,7 +92,7 @@ public extension Vector2Type where Self: VectorComparable {
         x < y ? 0 : 1
     }
 
-    /// Returns the greatest scalar component between x, y in this vector
+    /// Returns the greatest scalar component between x, y in this vector.
     ///
     /// ```swift
     /// Vector2D(x: -3.0, y: 2.5).maximalComponent // Returns 2.5
@@ -102,7 +102,7 @@ public extension Vector2Type where Self: VectorComparable {
         max(x, y)
     }
 
-    /// Returns the least scalar component between x, y in this vector
+    /// Returns the least scalar component between x, y in this vector.
     ///
     /// ```swift
     /// Vector2D(x: -3.0, y: 2.5).minimalComponent // Returns -3.0

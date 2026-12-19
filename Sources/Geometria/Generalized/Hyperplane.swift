@@ -9,7 +9,7 @@
 /// infinitely-spanning volume of space bound at a specific point and angle
 /// relative to its ambient space.
 public struct Hyperplane<Vector: VectorFloatingPoint>: GeometricType, CustomStringConvertible {
-    /// Convenience for `Vector.Scalar`
+    /// Convenience for `Vector.Scalar`.
     public typealias Scalar = Vector.Scalar
 
     public var description: String {

@@ -1,7 +1,7 @@
 /// Represents an N-dimensional square with an origin point and a scalar value
 /// for the side length of each edge.
 public struct NSquare<Vector: VectorType>: GeometricType {
-    /// Convenience for `Vector.Scalar`
+    /// Convenience for `Vector.Scalar`.
     public typealias Scalar = Vector.Scalar
 
     /// The location of this box, corresponding to the minimal coordinate of the

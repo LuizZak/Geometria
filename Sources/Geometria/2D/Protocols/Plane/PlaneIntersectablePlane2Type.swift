@@ -5,7 +5,7 @@
 public protocol PlaneIntersectablePlane2Type: LineIntersectablePlaneType where Vector: Vector2Type {
     /// Returns the intersection of this 2 dimensional plane with another
     /// plane as a vector, or `nil`, if the planes are parallel or
-    /// [coplanar](https://en.wikipedia.org/wiki/Coplanarity).
+    /// [coplanar](https://en.wikipedia.org/wiki/Coplanarity)
     func intersection<Plane: PlaneType>(with other: Plane) -> Vector? where Plane.Vector == Vector
 }
 

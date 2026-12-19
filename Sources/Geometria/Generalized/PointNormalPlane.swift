@@ -3,7 +3,7 @@
 /// In 2D, a plane equates to a line, while in 3D and higher dimensions it
 /// equates to a flat 2D plane.
 public struct PointNormalPlane<Vector: VectorFloatingPoint>: GeometricType, CustomStringConvertible {
-    /// Convenience for `Vector.Scalar`
+    /// Convenience for `Vector.Scalar`.
     public typealias Scalar = Vector.Scalar
 
     public var description: String {

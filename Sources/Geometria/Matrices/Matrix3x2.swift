@@ -71,22 +71,22 @@ public struct Matrix3x2<Scalar: FloatingPoint & ElementaryFunctions>: Hashable, 
             m31: 0, m32: 0
         )
     }
-    /// Element (1,1)
+    /// Element (1,1).
     public let m11: Scalar
 
-    /// Element (1,2)
+    /// Element (1,2).
     public let m12: Scalar
 
-    /// Element (2,1)
+    /// Element (2,1).
     public let m21: Scalar
 
-    /// Element (2,2)
+    /// Element (2,2).
     public let m22: Scalar
 
-    /// Element (3,1)
+    /// Element (3,1).
     public let m31: Scalar
 
-    /// Element (3,2)
+    /// Element (3,2).
     public let m32: Scalar
 
     /// Gets the first row in the matrix; that is M11 and M12.
@@ -201,7 +201,7 @@ public struct Matrix3x2<Scalar: FloatingPoint & ElementaryFunctions>: Hashable, 
     /// Initializes a new instance of the `Matrix3x2` struct.
     ///
     /// - Parameter values: The values to assign to the components of the matrix.
-    /// This must be an array with six elements, otherwise a runtime error is thrown
+    /// This must be an array with six elements, otherwise a runtime error is thrown.
     ///
     /// - precondition: `values.count == 6`
     public init(values: [Scalar]) {
@@ -311,7 +311,7 @@ public struct Matrix3x2<Scalar: FloatingPoint & ElementaryFunctions>: Hashable, 
     /// Scales a matrix by the given value.
     ///
     /// - Parameter left: The matrix to scale.
-    /// - Parameter right: The amount by which to scale. Must be greater than zero
+    /// - Parameter right: The amount by which to scale. Must be greater than zero.
     public static func divide(_ left: Matrix3x2, _ right: Scalar) -> Matrix3x2 {
         let inv = Scalar(1) / right
 

@@ -3,7 +3,7 @@
 /// This point-normal pair type has more lax constraints compared to
 /// `PointNormalPlane`.
 public struct PointNormal<Vector: VectorFloatingPoint>: GeometricType, CustomStringConvertible {
-    /// Convenience for `Vector.Scalar`
+    /// Convenience for `Vector.Scalar`.
     public typealias Scalar = Vector.Scalar
 
     public var description: String {

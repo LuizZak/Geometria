@@ -106,7 +106,7 @@ class SequenceAsserter<T: Hashable> {
         return index
     }
 
-    /// Options for assertions
+    /// Options for assertions.
     struct Options {
         /// Returns options fit for asserting sequences that are sets, with exact
         /// element counts.
@@ -149,7 +149,7 @@ class SequenceAsserter<T: Hashable> {
         }
 
         /// If `true`, assertions are element-order-sensitive (i.e. Arrays),
-        /// and if `false` assertions are not order-sensitive (i.e. Sets)
+        /// and if `false` assertions are not order-sensitive (i.e. Sets).
         var orderSensitive: Bool
 
         /// If `true`, elements that are repeated in the actual and expected

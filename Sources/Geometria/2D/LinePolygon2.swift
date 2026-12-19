@@ -13,7 +13,7 @@ public typealias LinePolygon2i = LinePolygon2<Vector2i>
 public typealias LinePolygon2<V: Vector2Type> = LinePolygon<V>
 
 public extension LinePolygon2 {
-    /// Adds a new 2D vertex at the end of this polygon's vertices list
+    /// Adds a new 2D vertex at the end of this polygon's vertices list.
     @_transparent
     mutating func addVertex(x: Scalar, y: Scalar) {
         vertices.append(Vector(x: x, y: y))

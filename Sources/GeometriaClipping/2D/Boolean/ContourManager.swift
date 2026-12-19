@@ -65,7 +65,7 @@ class ContourManager<Vector: Vector2Real> {
     }
 
     /// Creates a graph of the containment dependencies: Contours that contain
-    /// others have an edge added such that: outer -> inner
+    /// others have an edge added such that: outer -> inner.
     private func _contourGraph() -> ContourContainmentGraph {
         let range = 0..<inputContours.count
 

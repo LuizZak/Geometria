@@ -990,7 +990,7 @@ extension KDTree.Subdivision {
     }
 
     /// Returns the relative path between `self` and `target`, in case `target`
-    /// is a subdivision of `self`, otherwise returns `nil`
+    /// is a subdivision of `self`, otherwise returns `nil`.
     @inlinable
     func findPath(to target: KDTree.Subdivision) -> KDTree.Path? {
         if self === target { return .self }

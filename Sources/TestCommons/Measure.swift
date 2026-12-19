@@ -12,7 +12,7 @@ public func measure(
     }
 }
 
-/// Auxiliary performance test function
+/// Auxiliary performance test function.
 public func measure(
     function: String = #function,
     sourceLocation: SourceLocation = #_sourceLocation,

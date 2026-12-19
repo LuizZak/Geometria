@@ -1,7 +1,7 @@
 /// Represents an N-dimensional rectangle with a vector describing its origin
 /// and a size vector that describes the span of the rectangle.
 public struct NRectangle<Vector: VectorType>: ConstructableRectangleType {
-    /// Convenience for `Vector.Scalar`
+    /// Convenience for `Vector.Scalar`.
     public typealias Scalar = Vector.Scalar
 
     /// The starting location of this rectangle with the minimal coordinates
@@ -11,7 +11,7 @@ public struct NRectangle<Vector: VectorType>: ConstructableRectangleType {
     /// The size of this rectangle, which when added to ``location`` produce the
     /// maximal coordinates contained within this rectangle.
     ///
-    /// Must be `>= Vector.zero`
+    /// Must be `>= Vector.zero`.
     public var size: Vector
 
     /// Initializes a NRectangle with the location + size of a rectangle.
@@ -33,7 +33,7 @@ public struct NRectangle<Vector: VectorType>: ConstructableRectangleType {
     /// with the given radius value describing the dimensions of the corner
     /// arcs.
     ///
-    /// Alias for `rounded(radius: Vector(repeating: radius))`
+    /// Alias for `rounded(radius: Vector(repeating: radius))`.
     @_transparent
     public func rounded(radius: Scalar) -> RoundNRectangle<Vector> {
         rounded(radius: .init(repeating: radius))
@@ -48,7 +48,7 @@ extension NRectangle: Decodable where Vector: Decodable { }
 extension NRectangle: BitwiseCopyable where Vector: BitwiseCopyable { }
 
 extension NRectangle: AdditiveRectangleType where Vector: VectorAdditive {
-    /// Returns an empty rectangle
+    /// Returns an empty rectangle.
     @_transparent
     public static var zero: NRectangle { NRectangle(location: .zero, size: .zero) }
 
@@ -87,7 +87,7 @@ extension NRectangle: AdditiveRectangleType where Vector: VectorAdditive {
         }
     }
 
-    /// Returns this `Rectangle` represented as an `AABB`
+    /// Returns this `Rectangle` represented as an `AABB`.
     @_transparent
     public var asAABB: AABB<Vector> {
         AABB(minimum: minimum, maximum: maximum)
@@ -111,7 +111,7 @@ extension NRectangle: AdditiveRectangleType where Vector: VectorAdditive {
 }
 
 extension NRectangle: BoundableType where Vector: VectorAdditive {
-    /// Returns this `Rectangle` represented as an `AABB`
+    /// Returns this `Rectangle` represented as an `AABB`.
     @_transparent
     public var bounds: AABB<Vector> {
         AABB(minimum: minimum, maximum: maximum)

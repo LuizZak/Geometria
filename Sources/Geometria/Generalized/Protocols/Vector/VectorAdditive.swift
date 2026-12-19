@@ -4,7 +4,7 @@ public protocol VectorAdditive: VectorType, AdditiveArithmetic where Scalar: Add
     /// Gets the number of scalars within this vector that has a non-zero value.
     var nonZeroScalarCount: Int { get }
 
-    /// Initializes a zero-valued `VectorType`
+    /// Initializes a zero-valued `VectorType`:
     ///
     /// ```swift
     /// print(Vector2D()) // Prints "(x: 0.0, y: 0.0)"

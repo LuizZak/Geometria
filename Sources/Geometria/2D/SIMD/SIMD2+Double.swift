@@ -36,7 +36,7 @@ extension SIMD2: VectorComparable where Scalar == Double {
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// greater than `rhs`.
     ///
-    /// Performs `lhs.x > rhs.x && lhs.y > rhs.y`
+    /// Performs `lhs.x > rhs.x && lhs.y > rhs.y`.
     @_transparent
     public static func > (lhs: Self, rhs: Self) -> Bool {
         lhs.x > rhs.x && lhs.y > rhs.y
@@ -45,7 +45,7 @@ extension SIMD2: VectorComparable where Scalar == Double {
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// greater than or equal to `rhs`.
     ///
-    /// Performs `lhs.x >= rhs.x && lhs.y >= rhs.y`
+    /// Performs `lhs.x >= rhs.x && lhs.y >= rhs.y`.
     @_transparent
     public static func >= (lhs: Self, rhs: Self) -> Bool {
         lhs.x >= rhs.x && lhs.y >= rhs.y
@@ -54,7 +54,7 @@ extension SIMD2: VectorComparable where Scalar == Double {
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// less than `rhs`.
     ///
-    /// Performs `lhs.x < rhs.x && lhs.y < rhs.y`
+    /// Performs `lhs.x < rhs.x && lhs.y < rhs.y`.
     @_transparent
     public static func < (lhs: Self, rhs: Self) -> Bool {
         lhs.x < rhs.x && lhs.y < rhs.y
@@ -63,7 +63,7 @@ extension SIMD2: VectorComparable where Scalar == Double {
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// less than or equal to `rhs`.
     ///
-    /// Performs `lhs.x <= rhs.x && lhs.y <= rhs.y`
+    /// Performs `lhs.x <= rhs.x && lhs.y <= rhs.y`.
     @_transparent
     public static func <= (lhs: Self, rhs: Self) -> Bool {
         lhs.x <= rhs.x && lhs.y <= rhs.y
@@ -127,7 +127,7 @@ extension SIMD2: Vector2Signed where Scalar == Double {
         self = perpendicular()
     }
 
-    /// Returns a Vector perpendicular to this Vector relative to the origin
+    /// Returns a Vector perpendicular to this Vector relative to the origin.
     @_transparent
     public func perpendicular() -> Self {
         Self(x: -y, y: x)
@@ -168,7 +168,7 @@ extension SIMD2: VectorDivisible where Scalar == Double {
 
 extension SIMD2: VectorFloatingPoint where Scalar == Double {
     /// Returns the Euclidean norm (square root of the squared length) of this
-    /// `Vector2Type`
+    /// `Vector2Type`.
     @_transparent
     public var length: Scalar {
         simd.length(self)
@@ -188,7 +188,7 @@ extension SIMD2: VectorFloatingPoint where Scalar == Double {
         return simd.normalize(self)
     }
 
-    /// Returns the distance between this `Vector2Type` and another `Vector2Type`
+    /// Returns the distance between this `Vector2Type` and another `Vector2Type`.
     @_transparent
     public func distance(to vec: Self) -> Scalar {
         simd.distance(self, vec)
@@ -259,25 +259,25 @@ extension SIMD2: Vector2Real where Scalar == Double {
     }
 
     /// Returns a rotated version of this vector, rotated around the origin by a
-    /// given angle in radians
+    /// given angle in radians.
     @_transparent
     public func rotated(by angle: Angle<Scalar>) -> Self {
         Self.rotate(self, by: angle)
     }
 
-    /// Rotates this vector around the origin by a given angle in radians
+    /// Rotates this vector around the origin by a given angle in radians.
     @_transparent
     public mutating func rotate(by angle: Angle<Scalar>) {
         self = rotated(by: angle)
     }
 
-    /// Rotates this vector around a given pivot by a given angle in radians
+    /// Rotates this vector around a given pivot by a given angle in radians.
     @inlinable
     public func rotated(by angle: Angle<Scalar>, around pivot: Self) -> Self {
         (self - pivot).rotated(by: angle) + pivot
     }
 
-    /// Rotates a given vector around the origin by an angle in radians
+    /// Rotates a given vector around the origin by an angle in radians.
     @inlinable
     public static func rotate(_ vec: Self, by angle: Angle<Scalar>) -> Self {
         let c = angle.cos
@@ -295,7 +295,7 @@ extension SIMD2: Vector2Real where Scalar == Double {
     /// If all default values are set, an identity matrix is created, which does
     /// not alter a Vector's coordinates once applied.
     ///
-    /// The order of operations are: scaling -> rotation -> translation
+    /// The order of operations are: scaling -> rotation -> translation.
     @inlinable
     public static func matrix(
         scale: Self = .one,

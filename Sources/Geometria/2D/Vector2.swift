@@ -1,23 +1,23 @@
 import RealModule
 
-/// Represents a 2D point with two double-precision floating-point components
+/// Represents a 2D point with two double-precision floating-point components.
 public typealias Vector2D = Vector2<Double>
 
-/// Represents a 2D point with two single-precision floating-point components
+/// Represents a 2D point with two single-precision floating-point components.
 public typealias Vector2F = Vector2<Float>
 
-/// Represents a 2D point with two `Int` components
+/// Represents a 2D point with two `Int` components.
 public typealias Vector2i = Vector2<Int>
 
-/// A two-component vector type
+/// A two-component vector type.
 public struct Vector2<Scalar>: Vector2Type {
-    /// X coordinate of this vector
+    /// X coordinate of this vector.
     public var x: Scalar
 
-    /// Y coordinate of this vector
+    /// Y coordinate of this vector.
     public var y: Scalar
 
-    /// Textual representation of this `Vector2`
+    /// Textual representation of this `Vector2`.
     @inlinable
     public var description: String {
         "\(type(of: self))(x: \(x), y: \(y))"
@@ -67,7 +67,7 @@ extension Vector2: VectorComparable where Scalar: Comparable {
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// greater than `rhs`.
     ///
-    /// Performs `lhs.x > rhs.x && lhs.y > rhs.y`
+    /// Performs `lhs.x > rhs.x && lhs.y > rhs.y`.
     @_transparent
     public static func > (lhs: Self, rhs: Self) -> Bool {
         lhs.x > rhs.x && lhs.y > rhs.y
@@ -76,7 +76,7 @@ extension Vector2: VectorComparable where Scalar: Comparable {
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// greater than or equal to `rhs`.
     ///
-    /// Performs `lhs.x >= rhs.x && lhs.y >= rhs.y`
+    /// Performs `lhs.x >= rhs.x && lhs.y >= rhs.y`.
     @_transparent
     public static func >= (lhs: Self, rhs: Self) -> Bool {
         lhs.x >= rhs.x && lhs.y >= rhs.y
@@ -85,7 +85,7 @@ extension Vector2: VectorComparable where Scalar: Comparable {
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// less than `rhs`.
     ///
-    /// Performs `lhs.x < rhs.x && lhs.y < rhs.y`
+    /// Performs `lhs.x < rhs.x && lhs.y < rhs.y`.
     @_transparent
     public static func < (lhs: Self, rhs: Self) -> Bool {
         lhs.x < rhs.x && lhs.y < rhs.y
@@ -94,7 +94,7 @@ extension Vector2: VectorComparable where Scalar: Comparable {
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// less than or equal to `rhs`.
     ///
-    /// Performs `lhs.x <= rhs.x && lhs.y <= rhs.y`
+    /// Performs `lhs.x <= rhs.x && lhs.y <= rhs.y`.
     @_transparent
     public static func <= (lhs: Self, rhs: Self) -> Bool {
         lhs.x <= rhs.x && lhs.y <= rhs.y
@@ -152,7 +152,7 @@ extension Vector2: VectorMultiplicative where Scalar: Numeric {
         Self(x: 1, y: 1)
     }
 
-    /// Calculates the dot product between this and another provided `Vector2Type`
+    /// Calculates the dot product between this and another provided `Vector2Type`.
     @_transparent
     public func dot(_ other: Self) -> Scalar {
         // NOTE: Doing this in separate statements to ease long compilation times in Xcode 12
@@ -196,7 +196,7 @@ extension Vector2: VectorSigned where Scalar: SignedNumeric & Comparable {
              y: y < 0 ? -1 : (y > 0 ? 1 : 0))
     }
 
-    /// Negates this Vector
+    /// Negates this Vector.
     @_transparent
     public static prefix func - (lhs: Self) -> Self {
         Self(x: -lhs.x, y: -lhs.y)
@@ -397,25 +397,25 @@ extension Vector2: Vector2Real where Scalar: DivisibleArithmetic & Real {
     }
 
     /// Returns a rotated version of this vector, rotated around the origin by a
-    /// given angle in radians
+    /// given angle in radians.
     @_transparent
     public func rotated(by angle: Angle<Scalar>) -> Self {
         Self.rotate(self, by: angle)
     }
 
-    /// Rotates this vector around the origin by a given angle in radians
+    /// Rotates this vector around the origin by a given angle in radians.
     @_transparent
     public mutating func rotate(by angle: Angle<Scalar>) {
         self = rotated(by: angle)
     }
 
-    /// Rotates this vector around a given pivot by a given angle in radians
+    /// Rotates this vector around a given pivot by a given angle in radians.
     @inlinable
     public func rotated(by angle: Angle<Scalar>, around pivot: Self) -> Self {
         (self - pivot).rotated(by: angle) + pivot
     }
 
-    /// Rotates a given vector around the origin by an angle in radians
+    /// Rotates a given vector around the origin by an angle in radians.
     @inlinable
     public static func rotate(_ vec: Self, by angle: Angle<Scalar>) -> Self {
         let c = angle.cos
@@ -433,7 +433,7 @@ extension Vector2: Vector2Real where Scalar: DivisibleArithmetic & Real {
     /// If all default values are set, an identity matrix is created, which does
     /// not alter a Vector's coordinates once applied.
     ///
-    /// The order of operations are: scaling -> rotation -> translation
+    /// The order of operations are: scaling -> rotation -> translation.
     @inlinable
     public static func matrix(
         scale: Self = .one,

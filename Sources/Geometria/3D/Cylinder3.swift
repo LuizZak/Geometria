@@ -24,7 +24,7 @@ public struct Cylinder3<Vector: Vector3Type>: GeometricType {
     /// The starting point of this cylinder.
     public var start: Vector
 
-    /// The end point of this cylinder
+    /// The end point of this cylinder.
     public var end: Vector
 
     /// The radius of this cylinder.

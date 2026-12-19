@@ -7,7 +7,7 @@ open class ConsolePrintBuffer {
 
     private var buffer: [ConsoleCharacter] = []
 
-    /// Used when diffing print
+    /// Used when diffing print.
     private var lastPrintBuffer: String?
     private var _storingDiff = false
 
@@ -16,7 +16,7 @@ open class ConsolePrintBuffer {
     public let bufferHeight: Int
 
     /// Whether to highlight colors of changed areas diff-style (red for removed
-    /// text, green for added text, and white for unchanged)
+    /// text, green for added text, and white for unchanged).
     public var diffingPrint = false
 
     /// Whether to allow colors in the output string.
@@ -52,7 +52,7 @@ open class ConsolePrintBuffer {
         ).flatMap { $0 }
     }
 
-    /// Removes any prior diff buffer so the next print is clean of diff checks
+    /// Removes any prior diff buffer so the next print is clean of diff checks.
     public func resetDiffPrint() {
         lastPrintBuffer = nil
     }
@@ -346,7 +346,7 @@ open class ConsolePrintBuffer {
             .joined()
     }
 
-    /// Joins dashes and vertical bars into box drawing ASCII chars
+    /// Joins dashes and vertical bars into box drawing ASCII chars.
     public func joinBoxLines() {
         // Sides bitmap
         struct Sides: Hashable, OptionSet {

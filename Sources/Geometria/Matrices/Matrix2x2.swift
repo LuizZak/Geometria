@@ -25,7 +25,7 @@ public struct Matrix2x2<Scalar: Real & DivisibleArithmetic>: SquareMatrixType, C
     /// Gets or sets all coefficients of this matrix as a single 2x2 tuple.
     public var m: M
 
-    /// The first row of this matrix
+    /// The first row of this matrix.
     ///
     /// Equivalent to `self.m.0`.
     public var r0: Row {
@@ -35,7 +35,7 @@ public struct Matrix2x2<Scalar: Real & DivisibleArithmetic>: SquareMatrixType, C
         set { m.0 = newValue }
     }
 
-    /// The second row of this matrix
+    /// The second row of this matrix.
     ///
     /// Equivalent to `self.m.1`.
     public var r1: Row {
@@ -45,7 +45,7 @@ public struct Matrix2x2<Scalar: Real & DivisibleArithmetic>: SquareMatrixType, C
         set { m.1 = newValue }
     }
 
-    /// The first column of this matrix
+    /// The first column of this matrix.
     ///
     /// Equivalent to `(self.r0.0, self.r1.0)`.
     public var c0: Column {
@@ -55,7 +55,7 @@ public struct Matrix2x2<Scalar: Real & DivisibleArithmetic>: SquareMatrixType, C
         set { (r0.0, r1.0) = newValue }
     }
 
-    /// The second column of this matrix
+    /// The second column of this matrix.
     ///
     /// Equivalent to `(self.r0.1, self.r1.1)`.
     public var c1: Column {

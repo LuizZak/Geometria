@@ -5,7 +5,7 @@
 public struct DirectionalRay<Vector: VectorFloatingPoint>: GeometricType {
     public typealias Scalar = Vector.Scalar
 
-    /// The starting position of this ray
+    /// The starting position of this ray.
     public var start: Vector
 
     /// A unit vector relative to `start` which indicates the direction of this

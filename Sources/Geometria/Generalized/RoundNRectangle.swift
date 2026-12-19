@@ -1,7 +1,7 @@
 /// Represents an N-dimensional rounded rectangle with a rectangle and radius
 /// for each axis.
 public struct RoundNRectangle<Vector: VectorType>: GeometricType {
-    /// Convenience for `Vector.Scalar`
+    /// Convenience for `Vector.Scalar`.
     public typealias Scalar = Vector.Scalar
 
     public var rectangle: NRectangle<Vector>

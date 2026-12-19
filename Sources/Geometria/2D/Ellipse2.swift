@@ -38,7 +38,7 @@ public extension Ellipse2 where Vector: VectorReal {
     /// contained within this ellipse.
     ///
     /// The method returns `true` for points that lie on the outer perimeter of
-    /// the ellipse (inclusive)
+    /// the ellipse (inclusive).
     @_transparent
     func contains(x: Scalar, y: Scalar) -> Bool {
         contains(Vector(x: x, y: y))

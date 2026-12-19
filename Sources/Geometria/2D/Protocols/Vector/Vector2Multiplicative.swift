@@ -29,7 +29,7 @@ public protocol Vector2Multiplicative: Vector2Additive, VectorMultiplicative whe
     /// Returns the winding value of the three given input points.
     ///
     /// Winding indicates whether the vectors are clockwise (> 0), colinear (== 0),
-    /// or counter-clockwise (< 0)
+    /// or counter-clockwise (< 0).
     static func winding(_ p0: Self, _ p1: Self, _ p2: Self) -> Scalar
 }
 
@@ -67,7 +67,7 @@ public extension Vector2Multiplicative {
     /// Returns the winding value of the three given input points.
     ///
     /// Winding indicates whether the vectors are clockwise (> 0), colinear (== 0),
-    /// or counter-clockwise (< 0)
+    /// or counter-clockwise (< 0).
     @inlinable
     static func winding(_ p0: Self, _ p1: Self, _ p2: Self) -> Scalar {
         var winding: Self.Scalar = .zero

@@ -328,7 +328,7 @@ extension AABB: RectangleType & ConstructableRectangleType & AdditiveRectangleTy
         minimum == .zero && maximum == .zero
     }
 
-    /// Returns this `Box` represented as a `Rectangle`
+    /// Returns this `Box` represented as a `Rectangle`.
     @_transparent
     public var asRectangle: NRectangle<Vector> {
         NRectangle(minimum: minimum, maximum: maximum)

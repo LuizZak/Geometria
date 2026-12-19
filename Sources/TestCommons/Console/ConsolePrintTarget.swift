@@ -1,7 +1,7 @@
-/// Encapsulates a target for `print()` requests to the terminal
+/// Encapsulates a target for `print()` requests to the terminal.
 public protocol ConsolePrintTarget {
     /// Whether this print target supports printing of colors through ASCII
-    /// control characters
+    /// control characters.
     var supportsTerminalColors: Bool { get }
 
     func print(_ values: [Any], separator: String, terminator: String)

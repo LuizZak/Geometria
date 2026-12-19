@@ -1,4 +1,4 @@
-/// Prints output to the current standard output
+/// Prints output to the current standard output.
 public class StandardOutputConsolePrintTarget: ConsolePrintTarget {
     public let supportsTerminalColors = true
 

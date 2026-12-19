@@ -7,5 +7,5 @@ import Geometria
 /// Each quad-tree subdivides a 2-dimensional space into four equally-sized
 /// subdivisions using AABBs.
 ///
-/// - see: https://en.wikipedia.org/wiki/QuadTree
+/// - see: https://en.wikipedia.org/wiki/QuadTree.
 public typealias QuadTree<Element: BoundableType> = SpatialTree<Element> where Element.Vector: Vector2Type & VectorComparable & VectorDivisible

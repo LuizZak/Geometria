@@ -1,7 +1,7 @@
 /// Represents a point along with a normal on the surface of a geometry, and an
 /// absolute magnitude associated with a line that intersected with that point.
 public struct LineIntersectionPointNormal<Vector: VectorFloatingPoint>: GeometricType, CustomStringConvertible {
-    /// Convenience for `Vector.Scalar`
+    /// Convenience for `Vector.Scalar`.
     public typealias Scalar = Vector.Scalar
 
     public var description: String {

@@ -3,10 +3,10 @@
 ///
 /// [geometric ray]: https://en.wikipedia.org/wiki/Line_(geometry)#Ray
 public struct Ray<Vector: VectorType>: GeometricType {
-    /// Convenience for `Vector.Scalar`
+    /// Convenience for `Vector.Scalar`.
     public typealias Scalar = Vector.Scalar
 
-    /// The starting position of this ray
+    /// The starting position of this ray.
     public var start: Vector
 
     /// A secondary point a line tracing from `start` passes through before
@@ -82,7 +82,7 @@ extension Ray: LineFloatingPoint & PointProjectableType & SignedDistanceMeasurab
         DirectionalRay(start: start, direction: b - start)
     }
 
-    /// Returns `true` for all positive projected scalars (ray)
+    /// Returns `true` for all positive projected scalars (ray).
     @_transparent
     public func containsProjectedNormalizedMagnitude(
         _ scalar: Vector.Scalar

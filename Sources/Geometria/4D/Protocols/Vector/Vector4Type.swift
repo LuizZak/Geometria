@@ -152,7 +152,7 @@ public extension Vector4Type where Self: VectorComparable {
         return 3
     }
 
-    /// Returns the greatest scalar component between x, y, z, and w in this vector
+    /// Returns the greatest scalar component between x, y, z, and w in this vector.
     ///
     /// ```swift
     /// Vector3D(x: -3.0, y: 2.5, z: 0, w: 3).maximalComponent // Returns 3
@@ -162,7 +162,7 @@ public extension Vector4Type where Self: VectorComparable {
         max(max(max(x, y), z), w)
     }
 
-    /// Returns the least scalar component between x, y, z, and w in this vector
+    /// Returns the least scalar component between x, y, z, and w in this vector.
     ///
     /// ```swift
     /// Vector4D(x: -3.0, y: 2.5, z: 0, w: 0).minimalComponent // Returns -3.0

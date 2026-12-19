@@ -1,29 +1,29 @@
 import RealModule
 
-/// Represents a 4D point with three double-precision floating-point components
+/// Represents a 4D point with three double-precision floating-point components.
 public typealias Vector4D = Vector4<Double>
 
-/// Represents a 4D point with three single-precision floating-point components
+/// Represents a 4D point with three single-precision floating-point components.
 public typealias Vector4F = Vector4<Float>
 
-/// Represents a 4D point with three `Int` components
+/// Represents a 4D point with three `Int` components.
 public typealias Vector4i = Vector4<Int>
 
-/// A four-component vector type
+/// A four-component vector type.
 public struct Vector4<Scalar>: Vector4Type {
-    /// X coordinate of this vector
+    /// X coordinate of this vector.
     public var x: Scalar
 
-    /// Y coordinate of this vector
+    /// Y coordinate of this vector.
     public var y: Scalar
 
-    /// Z coordinate of this vector
+    /// Z coordinate of this vector.
     public var z: Scalar
 
-    /// w coordinate of this vector
+    /// w coordinate of this vector.
     public var w: Scalar
 
-    /// Textual representation of this `Vector4`
+    /// Textual representation of this `Vector4`.
     public var description: String {
         "\(type(of: self))(x: \(x), y: \(y), z: \(z), w: \(w))"
     }
@@ -84,7 +84,7 @@ extension Vector4: VectorComparable where Scalar: Comparable {
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// greater than `rhs`.
     ///
-    /// Performs `lhs.x > rhs.x && lhs.y > rhs.y && lhs.z > rhs.z && lhs.w > rhs.w`
+    /// Performs `lhs.x > rhs.x && lhs.y > rhs.y && lhs.z > rhs.z && lhs.w > rhs.w`.
     @_transparent
     public static func > (lhs: Self, rhs: Self) -> Bool {
         lhs.x > rhs.x && lhs.y > rhs.y && lhs.z > rhs.z && lhs.w > rhs.w
@@ -93,7 +93,7 @@ extension Vector4: VectorComparable where Scalar: Comparable {
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// greater than or equal to `rhs`.
     ///
-    /// Performs `lhs.x >= rhs.x && lhs.y >= rhs.y && lhs.z >= rhs.z && lhs.w >= rhs.w`
+    /// Performs `lhs.x >= rhs.x && lhs.y >= rhs.y && lhs.z >= rhs.z && lhs.w >= rhs.w`.
     @_transparent
     public static func >= (lhs: Self, rhs: Self) -> Bool {
         lhs.x >= rhs.x && lhs.y >= rhs.y && lhs.z >= rhs.z && lhs.w >= rhs.w
@@ -102,7 +102,7 @@ extension Vector4: VectorComparable where Scalar: Comparable {
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// less than `rhs`.
     ///
-    /// Performs `lhs.x < rhs.x && lhs.y < rhs.y && lhs.z < rhs.z && lhs.w < rhs.w`
+    /// Performs `lhs.x < rhs.x && lhs.y < rhs.y && lhs.z < rhs.z && lhs.w < rhs.w`.
     @_transparent
     public static func < (lhs: Self, rhs: Self) -> Bool {
         lhs.x < rhs.x && lhs.y < rhs.y && lhs.z < rhs.z && lhs.w < rhs.w
@@ -111,7 +111,7 @@ extension Vector4: VectorComparable where Scalar: Comparable {
     /// Compares two vectors and returns `true` if all components of `lhs` are
     /// less than or equal to `rhs`.
     ///
-    /// Performs `lhs.x <= rhs.x && lhs.y <= rhs.y && lhs.z <= rhs.z && lhs.w <= rhs.w`
+    /// Performs `lhs.x <= rhs.x && lhs.y <= rhs.y && lhs.z <= rhs.z && lhs.w <= rhs.w`.
     @_transparent
     public static func <= (lhs: Self, rhs: Self) -> Bool {
         lhs.x <= rhs.x && lhs.y <= rhs.y && lhs.z <= rhs.z && lhs.w <= rhs.w
@@ -177,7 +177,7 @@ extension Vector4: VectorMultiplicative where Scalar: Numeric {
         Self(repeating: 1)
     }
 
-    /// Calculates the dot product between this and another provided `Vector4Type`
+    /// Calculates the dot product between this and another provided `Vector4Type`.
     @_transparent
     public func dot(_ other: Self) -> Scalar {
         // NOTE: Doing this in separate statements to ease long compilation times in Xcode 12
@@ -232,7 +232,7 @@ extension Vector4: VectorSigned where Scalar: SignedNumeric & Comparable {
         )
     }
 
-    /// Negates this Vector
+    /// Negates this Vector.
     @_transparent
     public static prefix func - (lhs: Self) -> Self {
         Self(x: -lhs.x, y: -lhs.y, z: -lhs.z, w: -lhs.w)

@@ -1,7 +1,7 @@
 /// Represents an [N-dimensional sphere](https://en.wikipedia.org/wiki/N-sphere)
 /// with a center point and a radius.
 public struct NSphere<Vector: VectorType>: GeometricType, CustomStringConvertible {
-    /// Convenience for `Vector.Scalar`
+    /// Convenience for `Vector.Scalar`.
     public typealias Scalar = Vector.Scalar
 
     @_transparent

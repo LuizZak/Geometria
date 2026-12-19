@@ -48,7 +48,7 @@ extension DirectionalRay2: Line2Signed where Vector: Vector2Signed { }
 extension DirectionalRay2: Line2FloatingPoint where Vector: Vector2FloatingPoint { }
 
 extension DirectionalRay2: Line2Real where Vector: Vector2Real {
-    /// Returns the angle of this directional ray, in radians
+    /// Returns the angle of this directional ray, in radians.
     @_transparent
     public var angle: Vector.Scalar {
         direction.angle

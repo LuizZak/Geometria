@@ -7,5 +7,5 @@ import Geometria
 /// Each octree subdivides a 3-dimensional space into eight equally-sized
 /// subdivisions using AABBs.
 ///
-/// - see: https://en.wikipedia.org/wiki/Octree
+/// - see: https://en.wikipedia.org/wiki/Octree.
 public typealias Octree<Element: BoundableType> = SpatialTree<Element> where Element.Vector: Vector3Type & VectorComparable & VectorDivisible

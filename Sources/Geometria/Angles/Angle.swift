@@ -37,7 +37,7 @@ public struct Angle<Scalar: FloatingPoint & ElementaryFunctions>: Hashable, Cust
     }
 
     /// Returns this angle's normalized representation, starting from a given
-    /// offset, such that the angle is confined to `[lowerBound, lowerBound + π)`
+    /// offset, such that the angle is confined to `[lowerBound, lowerBound + π)`.
     @inlinable
     @_specialize(exported: true, kind: full, where Scalar == Double)
     @_specialize(exported: true, kind: full, where Scalar == Float)
@@ -51,7 +51,7 @@ public struct Angle<Scalar: FloatingPoint & ElementaryFunctions>: Hashable, Cust
     /// `self` to `other`, and `longest` is the largest angle change.
     ///
     /// If `self` and `other` point to the same angle, `shortest` will be `.zero`
-    /// and `longest` will be `Angle(radians: .pi + .pi)`
+    /// and `longest` will be `Angle(radians: .pi + .pi)`.
     @inlinable
     @_specialize(exported: true, kind: full, where Scalar == Double)
     @_specialize(exported: true, kind: full, where Scalar == Float)
@@ -136,7 +136,7 @@ public extension Angle {
         Scalar.tan(self.radians)
     }
 
-    /// Returns the arccosine of this angle
+    /// Returns the arccosine of this angle.
     @inlinable
     var acos: Scalar {
         Scalar.acos(self.radians)
@@ -226,7 +226,7 @@ extension Angle: AdditiveArithmetic {
         .init(radians: lhs.radians + rhs)
     }
 
-    /// Subtracts a scalar from an angle, producing an angle value
+    /// Subtracts a scalar from an angle, producing an angle value.
     @inlinable
     public static func - (lhs: Angle, rhs: Scalar) -> Angle {
         .init(radians: lhs.radians - rhs)

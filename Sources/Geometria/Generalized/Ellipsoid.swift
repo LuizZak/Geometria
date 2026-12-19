@@ -3,7 +3,7 @@ import RealModule
 /// Represents an N-dimensional ellipsoid as a center with an N-dimensional
 /// radii vector which describes the axis of the ellipsoid.
 public struct Ellipsoid<Vector: VectorType>: GeometricType {
-    /// Convenience for `Vector.Scalar`
+    /// Convenience for `Vector.Scalar`.
     public typealias Scalar = Vector.Scalar
 
     /// This ellipsoid's center.

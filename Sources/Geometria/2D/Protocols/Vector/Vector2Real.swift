@@ -8,33 +8,33 @@ public protocol Vector2Real: Vector2FloatingPoint & VectorReal where SubVector3:
     func angle(to other: Self) -> Angle<Scalar>
 
     /// Returns a rotated version of this vector, rotated around the origin by a
-    /// given angle in radians
+    /// given angle in radians.
     @available(*, deprecated, message: "Use rotated(by angle: Angle<Scalar>) instead.")
     func rotated(by angleInRadians: Scalar) -> Self
 
     /// Returns a rotated version of this vector, rotated around the origin by a
-    /// given angle
+    /// given angle.
     func rotated(by angle: Angle<Scalar>) -> Self
 
-    /// Rotates this vector around the origin by a given angle in radians
+    /// Rotates this vector around the origin by a given angle in radians.
     @available(*, deprecated, message: "Use rotate(by angle: Angle<Scalar>) instead.")
     mutating func rotate(by angleInRadians: Scalar)
 
-    /// Rotates this vector around the origin by a given angle
+    /// Rotates this vector around the origin by a given angle.
     mutating func rotate(by angle: Angle<Scalar>)
 
-    /// Rotates this vector around a given pivot by a given angle in radians
+    /// Rotates this vector around a given pivot by a given angle in radians.
     @available(*, deprecated, message: "Use rotated(by angle: Angle<Scalar>, around pivot: Self) instead.")
     func rotated(by angleInRadians: Scalar, around pivot: Self) -> Self
 
-    /// Rotates this vector around a given pivot by a given angle
+    /// Rotates this vector around a given pivot by a given angle.
     func rotated(by angle: Angle<Scalar>, around pivot: Self) -> Self
 
-    /// Rotates a given vector around the origin by an angle in radians
+    /// Rotates a given vector around the origin by an angle in radians.
     @available(*, deprecated, message: "Use rotate(_ vec: Self, by angle: Angle<Scalar>) instead.")
     static func rotate(_ vec: Self, by angleInRadians: Scalar) -> Self
 
-    /// Rotates a given vector around the origin by an angle
+    /// Rotates a given vector around the origin by an angle.
     static func rotate(_ vec: Self, by angle: Angle<Scalar>) -> Self
 
     @inlinable

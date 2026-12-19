@@ -55,7 +55,7 @@ public struct Matrix4x4<Scalar: Real & DivisibleArithmetic>: SquareMatrixType, C
     /// Gets or sets all coefficients of this matrix as a single 4x4 tuple.
     public var m: M
 
-    /// The first row of this matrix
+    /// The first row of this matrix.
     ///
     /// Equivalent to `self.m.0`.
     public var r0: Row {
@@ -65,7 +65,7 @@ public struct Matrix4x4<Scalar: Real & DivisibleArithmetic>: SquareMatrixType, C
         set { m.0 = newValue }
     }
 
-    /// The second row of this matrix
+    /// The second row of this matrix.
     ///
     /// Equivalent to `self.m.1`.
     public var r1: Row {
@@ -75,7 +75,7 @@ public struct Matrix4x4<Scalar: Real & DivisibleArithmetic>: SquareMatrixType, C
         set { m.1 = newValue }
     }
 
-    /// The third row of this matrix
+    /// The third row of this matrix.
     ///
     /// Equivalent to `self.m.2`.
     public var r2: Row {
@@ -95,7 +95,7 @@ public struct Matrix4x4<Scalar: Real & DivisibleArithmetic>: SquareMatrixType, C
         set { m.3 = newValue }
     }
 
-    /// The first column of this matrix
+    /// The first column of this matrix.
     ///
     /// Equivalent to `(self.r0.0, self.r1.0, self.r2.0, self.r3.0)`.
     public var c0: Column {
@@ -105,7 +105,7 @@ public struct Matrix4x4<Scalar: Real & DivisibleArithmetic>: SquareMatrixType, C
         set { (r0.0, r1.0, r2.0, r3.0) = newValue }
     }
 
-    /// The second column of this matrix
+    /// The second column of this matrix.
     ///
     /// Equivalent to `(self.r0.1, self.r1.1, self.r2.1, self.r3.1)`.
     public var c1: Column {
@@ -115,7 +115,7 @@ public struct Matrix4x4<Scalar: Real & DivisibleArithmetic>: SquareMatrixType, C
         set { (r0.1, r1.1, r2.1, r3.1) = newValue }
     }
 
-    /// The third column of this matrix
+    /// The third column of this matrix.
     ///
     /// Equivalent to `(self.r0.2, self.r1.2, self.r2.2, self.r3.2)`.
     public var c2: Column {
@@ -125,7 +125,7 @@ public struct Matrix4x4<Scalar: Real & DivisibleArithmetic>: SquareMatrixType, C
         set { (r0.2, r1.2, r2.2, r3.2) = newValue }
     }
 
-    /// The fourth column of this matrix
+    /// The fourth column of this matrix.
     ///
     /// Equivalent to `(self.r0.3, self.r1.3, self.r2.3, self.r3.3)`.
     public var c3: Column {

@@ -5,7 +5,7 @@ public protocol Vector2Signed: Vector2Multiplicative & VectorSigned where SubVec
     /// This alters the vector instance.
     mutating func formPerpendicular()
 
-    /// Returns a Vector perpendicular to this Vector relative to the origin
+    /// Returns a Vector perpendicular to this Vector relative to the origin.
     func perpendicular() -> Self
 
     /// Returns a vector that represents this vector's point, rotated 90º counter
