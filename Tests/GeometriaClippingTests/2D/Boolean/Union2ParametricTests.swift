@@ -31,7 +31,6 @@ struct Union2ParametricTests {
         let contour2 = Parametric2Contour<Vector2D>(simplexes: [])
         let sut = Union2Parametric(contours: [contour1, contour2], tolerance: accuracy)
 
-
         TestFixture.beginFixture(lineScale: 1.0) { fixture in
             fixture.assertions(on: sut)
                 .assertAllSimplexes(
