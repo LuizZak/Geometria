@@ -177,7 +177,6 @@ extension AABB: VolumetricType where Vector: VectorComparable {
     public mutating func expand<S: Sequence>(
         toInclude points: S
     ) where S.Element == Vector {
-
         for p in points {
             expand(toInclude: p)
         }
@@ -452,7 +451,6 @@ extension AABB: ConvexType where Vector: VectorFloatingPoint {
     public func intersects<Line: LineFloatingPoint>(
         line: Line
     ) -> Bool where Line.Vector == Vector {
-
         // Early success if any point of the line is within the bounds of the AABB
         if contains(line.a) {
             return true
@@ -512,7 +510,6 @@ extension AABB: ConvexType where Vector: VectorFloatingPoint {
     public func intersection<Line: LineFloatingPoint>(
         with line: Line
     ) -> ConvexLineIntersection<Vector> where Line.Vector == Vector {
-
         // Derived from C# implementation at: https://stackoverflow.com/a/3115514
         let lineSlope = line.lineSlope
 

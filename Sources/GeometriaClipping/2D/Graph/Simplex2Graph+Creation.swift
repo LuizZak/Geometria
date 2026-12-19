@@ -14,7 +14,6 @@ extension Simplex2Graph {
         _ rhs: T2,
         tolerance: Scalar
     ) -> Self where T1.Vector == Vector, T2.Vector == Vector {
-
         return fromParametricIntersections(
             contours: lhs.allContours() + rhs.allContours(),
             tolerance: tolerance
@@ -26,7 +25,6 @@ extension Simplex2Graph {
         geometries: [some ParametricClip2Geometry<Vector>],
         tolerance: Scalar
     ) -> Self {
-
         return fromParametricIntersections(
             contours: geometries.flatMap({ $0.allContours() }),
             tolerance: tolerance
@@ -40,7 +38,6 @@ extension Simplex2Graph {
         contours: [Contour],
         tolerance: Scalar
     ) -> Self {
-
         var result = Self()
 
         let contourBounds = AABB(aabbs: contours.map(\.bounds))

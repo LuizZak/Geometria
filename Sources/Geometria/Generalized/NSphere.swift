@@ -105,7 +105,6 @@ extension NSphere: ConvexType & PointProjectableType where Vector: VectorFloatin
     public func intersects<Line: LineFloatingPoint>(
         line: Line
     ) -> Bool where Line.Vector == Vector {
-
         line.distanceSquared(to: center) <= radius * radius
     }
 
@@ -116,7 +115,6 @@ extension NSphere: ConvexType & PointProjectableType where Vector: VectorFloatin
     public func intersection<Line: LineFloatingPoint>(
         with line: Line
     ) -> ConvexLineIntersection<Vector> where Line.Vector == Vector {
-
         func makePointNormal(
             at point: Vector,
             normalizedMagnitude: Scalar,

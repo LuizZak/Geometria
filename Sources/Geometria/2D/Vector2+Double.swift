@@ -18,7 +18,6 @@ public extension Vector2D {
         rotate angle: Scalar = 0,
         translate: Self = .zero
     ) -> double3x3 {
-
         var matrix = double3x3(1)
 
         // Prepare matrices

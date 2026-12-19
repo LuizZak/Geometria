@@ -11,7 +11,6 @@ public extension TestFixture {
         style: P5Printer.Style? = nil,
         sourceLocation: SourceLocation = #_sourceLocation
     ) where Vector.Scalar: CustomStringConvertible {
-
         for geometry in value {
             add(geometry, category: category, style: style, sourceLocation: sourceLocation)
         }
@@ -23,7 +22,6 @@ public extension TestFixture {
         style: P5Printer.Style? = nil,
         sourceLocation: SourceLocation = #_sourceLocation
     ) where T.Scalar: CustomStringConvertible {
-
         self.p5Printer.add(value, category: category, style: style, sourceLocation: sourceLocation)
     }
 
@@ -33,7 +31,6 @@ public extension TestFixture {
         style: P5Printer.Style? = nil,
         sourceLocation: SourceLocation = #_sourceLocation
     ) where Vector.Scalar: CustomStringConvertible {
-
         self.p5Printer.add(value, category: category, style: style, sourceLocation: sourceLocation)
     }
 
@@ -43,7 +40,6 @@ public extension TestFixture {
         style: P5Printer.Style? = nil,
         sourceLocation: SourceLocation = #_sourceLocation
     ) where Vector.Scalar: CustomStringConvertible {
-
         self.p5Printer.add(value, category: category, style: style, sourceLocation: sourceLocation)
     }
 
@@ -53,7 +49,6 @@ public extension TestFixture {
         style: P5Printer.Style? = nil,
         sourceLocation: SourceLocation = #_sourceLocation
     ) where Vector.Scalar: CustomStringConvertible {
-
         self.p5Printer.add(value, category: category, style: style, sourceLocation: sourceLocation)
     }
 
@@ -63,7 +58,6 @@ public extension TestFixture {
         style: P5Printer.Style? = nil,
         sourceLocation: SourceLocation = #_sourceLocation
     ) where Vector.Scalar: CustomStringConvertible {
-
         self.p5Printer.add(value, category: category, style: style, sourceLocation: sourceLocation)
     }
 
@@ -73,7 +67,6 @@ public extension TestFixture {
         style: P5Printer.Style? = nil,
         sourceLocation: SourceLocation = #_sourceLocation
     ) where Vector.Scalar: CustomStringConvertible {
-
         self.p5Printer.add(value, category: category, style: style, sourceLocation: sourceLocation)
     }
 
@@ -83,7 +76,6 @@ public extension TestFixture {
         style: P5Printer.Style? = nil,
         sourceLocation: SourceLocation = #_sourceLocation
     ) where Vector.Scalar: CustomStringConvertible {
-
         self.p5Printer.add(value, category: category, style: style, sourceLocation: sourceLocation)
     }
 
@@ -94,7 +86,6 @@ public extension TestFixture {
         style: P5Printer.Style? = nil,
         sourceLocation: SourceLocation = #_sourceLocation
     ) where Vector.Scalar: CustomStringConvertible {
-
         self.p5Printer.add(value, category: category, style: style, sourceLocation: sourceLocation)
     }
 
@@ -107,7 +98,6 @@ public extension TestFixture {
         style: P5Printer.Style? = nil,
         sourceLocation: SourceLocation = #_sourceLocation
     ) where T1.Vector == T2.Vector, T1.Scalar: CustomStringConvertible, T2.Scalar: CustomStringConvertible {
-
         for intersection in intersections {
             self.add(t1, t2, category: category, intersection: intersection, style: style, sourceLocation: sourceLocation)
         }
@@ -171,7 +161,6 @@ public extension TestFixture {
         _ message: @autoclosure () -> String = "",
         sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
-
         guard assertEquals(actual.`self`, expected.`self`, accuracy: accuracy, message(), sourceLocation: sourceLocation) else {
             return false
         }
@@ -190,7 +179,6 @@ public extension TestFixture {
         _ message: @autoclosure () -> String = "",
         sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
-
         return assertEquals(actual.lineSegment.start, expected.lineSegment.start, accuracy: accuracy, message(), sourceLocation: sourceLocation)
             && assertEquals(actual.lineSegment.end, expected.lineSegment.end, accuracy: accuracy, message(), sourceLocation: sourceLocation)
     }
@@ -203,7 +191,6 @@ public extension TestFixture {
         _ message: @autoclosure () -> String = "",
         sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
-
         return assertEquals(actual.circleArc.center, expected.circleArc.center, accuracy: accuracy, sourceLocation: sourceLocation)
             && assertEquals(actual.circleArc.radius, expected.circleArc.radius, accuracy: accuracy, sourceLocation: sourceLocation)
             && assertEquals(actual.circleArc.startAngle, expected.circleArc.startAngle, accuracy: accuracy, sourceLocation: sourceLocation)
@@ -218,7 +205,6 @@ public extension TestFixture {
         _ message: @autoclosure () -> String = "",
         sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
-
         if !assertEquals(actual.startPeriod, expected.startPeriod, accuracy: accuracy, message(), sourceLocation: sourceLocation) {
             return false
         }
@@ -248,7 +234,6 @@ public extension TestFixture {
         _ message: @autoclosure () -> String = "",
         sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
-
         if actual.count != expected.count {
             failure("\(message()) \(actual) != \(expected)".trimmingCharacters(in: .whitespaces), sourceLocation: sourceLocation)
             return false
@@ -271,7 +256,6 @@ public extension TestFixture {
         _ message: @autoclosure () -> String = "",
         sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
-
         if !assertEquals(actual.startPeriod, expected.startPeriod, accuracy: accuracy, message(), sourceLocation: sourceLocation) {
             return false
         }
@@ -297,7 +281,6 @@ public extension TestFixture {
         _ message: @autoclosure () -> String = "",
         sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
-
         if actual.count != expected.count {
             failure("\(message()) \(actual) != \(expected)".trimmingCharacters(in: .whitespaces), sourceLocation: sourceLocation)
             return false
@@ -320,7 +303,6 @@ public extension TestFixture {
         _ message: @autoclosure () -> String = "",
         sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
-
         if actual.count != expected.count {
             failure("\(message()) \(actual) != \(expected)".trimmingCharacters(in: .whitespaces), sourceLocation: sourceLocation)
             return false
@@ -344,7 +326,6 @@ public extension TestFixture {
         _ message: @autoclosure () -> String = "",
         sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool where Period: FloatingPoint {
-
         return assertEquals(actual.periods, expected.periods, accuracy: accuracy, sourceLocation: sourceLocation)
     }
 
@@ -356,7 +337,6 @@ public extension TestFixture {
         _ message: @autoclosure () -> String = "",
         sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool where Period: FloatingPoint {
-
         if actual.count != expected.count {
             failure("\(message()) \(actual) != \(expected)".trimmingCharacters(in: .whitespaces), sourceLocation: sourceLocation)
             return false
@@ -417,7 +397,6 @@ public extension TestFixture.AssertionWrapperBase where T: ParametricClip2Geomet
         _ expected: [T.Contour],
         sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
-
         let actual = value.allContours()
         if !fixture.assertEquals(actual, accuracy: accuracy, expected, sourceLocation: sourceLocation) {
             fixture.p5Printer.add(actual, category: "result", sourceLocation: sourceLocation)
@@ -435,7 +414,6 @@ public extension TestFixture.AssertionWrapperBase where T: ParametricClip2Geomet
         _ expected: [T.Simplex],
         sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
-
         let actual = value.allContours().flatMap { $0.allSimplexes() }
         if !fixture.assertEquals(actual, accuracy: accuracy, expected, sourceLocation: sourceLocation) {
             fixture.p5Printer.add(actual, category: "result", sourceLocation: sourceLocation)
@@ -454,7 +432,6 @@ public extension TestFixture.AssertionWrapperBase where T: ParametricClip2Geomet
         _ expected: [ParametricClip2Intersection<T.Scalar>],
         sourceLocation: SourceLocation = #_sourceLocation
     ) where T2.Vector == T.Vector, T.Scalar: CustomStringConvertible, T2.Scalar: CustomStringConvertible {
-
         /* TODO: Re-implement
         let actual = value.allIntersectionPeriods(
             other,

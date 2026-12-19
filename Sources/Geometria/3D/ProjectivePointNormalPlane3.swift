@@ -112,7 +112,6 @@ extension ProjectivePointNormalPlane3: ProjectiveSpace {
     public func projectLineIntersection<Line: Line3FloatingPoint>(
         _ line: Line
     ) -> Coordinates? where Line.Vector == Vector {
-
         let plane = asPointNormalPlane
         guard let point = plane.intersection(with: line) else {
             return nil

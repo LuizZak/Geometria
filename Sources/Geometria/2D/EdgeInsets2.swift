@@ -25,7 +25,6 @@ public struct EdgeInsets2<Vector: Vector2Type> {
         right: Scalar,
         bottom: Scalar
     ) {
-
         self.left = left
         self.top = top
         self.right = right

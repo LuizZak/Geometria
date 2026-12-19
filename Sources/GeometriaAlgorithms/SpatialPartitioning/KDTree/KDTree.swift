@@ -754,7 +754,6 @@ extension KDTree.Subdivision {
         dimensionCount: Int,
         depth: Int
     ) -> KDTree.Subdivision? {
-
         guard !elements.isEmpty else {
             return nil
         }

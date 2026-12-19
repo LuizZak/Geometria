@@ -166,7 +166,6 @@ extension NRectangle: VolumetricType where Vector: VectorAdditive & VectorCompar
     public mutating func expand<S: Sequence>(
         toInclude points: S
     ) where S.Element == Vector {
-
         for p in points {
             expand(toInclude: p)
         }
@@ -249,7 +248,6 @@ public extension NRectangle where Vector: VectorMultiplicative {
 }
 
 extension NRectangle: DivisibleRectangleType where Vector: VectorDivisible & VectorComparable {
-
     /// Subdivides this rectangle into `2 ^ D` (where `D` is the dimensional size
     /// of `Self.Vector`) rectangles that occupy the same area as this rectangle
     /// but subdivide it into equally-sized rectangles.
@@ -278,7 +276,6 @@ extension NRectangle: ConvexType where Vector: VectorFloatingPoint {
     public func intersects<Line>(
         line: Line
     ) -> Bool where Line : LineFloatingPoint, Vector == Line.Vector {
-
         bounds.intersects(line: line)
     }
 
@@ -286,7 +283,6 @@ extension NRectangle: ConvexType where Vector: VectorFloatingPoint {
     public func intersection<Line>(
         with line: Line
     ) -> ConvexLineIntersection<Vector> where Line: LineFloatingPoint, Vector == Line.Vector {
-
         bounds.intersection(with: line)
     }
 }

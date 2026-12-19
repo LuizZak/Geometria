@@ -113,7 +113,6 @@ extension Triangle2Tests {
 // MARK: Vector: Vector2Multiplicative & VectorDivisible, Scalar: Comparable Conformance
 
 extension Triangle2Tests {
-
     @Test
     func winding_clockwiseCartesian() {
         let sut =

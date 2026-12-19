@@ -18,7 +18,6 @@ public extension Vector2F {
         rotate angle: Scalar = 0,
         translate: Self = .zero
     ) -> float3x3 {
-
         var matrix = float3x3(1)
 
         // Prepare matrices

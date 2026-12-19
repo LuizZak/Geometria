@@ -93,7 +93,6 @@ func assertEqual<T>(
     accuracy: T,
     sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool where T: FloatingPoint {
-
     assertEqual(values1.0, values2.0, accuracy: accuracy, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
     assertEqual(values1.1, values2.1, accuracy: accuracy, "\(values1) != \(values2)", sourceLocation: sourceLocation)
 }
@@ -104,7 +103,6 @@ func assertEqual<T>(
     _ values2: (T, T),
     sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool where T: FloatingPoint {
-
     assertEqual(values1.0, values2.0, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
     assertEqual(values1.1, values2.1, "\(values1) != \(values2)", sourceLocation: sourceLocation)
 }
@@ -116,7 +114,6 @@ func assertEqual<T>(
     accuracy: T,
     sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool where T: FloatingPoint {
-
     assertEqual(values1.0, values2.0, accuracy: accuracy, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
     assertEqual(values1.1, values2.1, accuracy: accuracy, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
     assertEqual(values1.2, values2.2, accuracy: accuracy, "\(values1) != \(values2)", sourceLocation: sourceLocation)
@@ -128,7 +125,6 @@ func assertEqual<T>(
     _ values2: (T, T, T),
     sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool where T: FloatingPoint {
-
     assertEqual(values1.0, values2.0, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
     assertEqual(values1.1, values2.1, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
     assertEqual(values1.2, values2.2, "\(values1) != \(values2)", sourceLocation: sourceLocation)
@@ -141,7 +137,6 @@ func assertEqual<T>(
     accuracy: T,
     sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool where T: FloatingPoint {
-
     assertEqual(values1.0, values2.0, accuracy: accuracy, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
     assertEqual(values1.1, values2.1, accuracy: accuracy, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
     assertEqual(values1.2, values2.2, accuracy: accuracy, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
@@ -211,7 +206,6 @@ func _assertEqual<T: VectorFloatingPoint>(
     sourceLocation: SourceLocation = #_sourceLocation,
     printPoint: @escaping (T) -> String
 ) -> Bool {
-
     guard act != exp else {
         return true
     }

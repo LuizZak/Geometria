@@ -8,7 +8,6 @@ public extension ConsolePrintBuffer {
         translation: Vector2D = .zero,
         scale: Vector2D = .one
     ) where Geometry.Vector == Vector2D {
-
         let sampleVector: (Vector2D) -> Bool = { point in
             for periodic in periodics {
                 if periodic.contains(point) {
@@ -27,7 +26,6 @@ public extension ConsolePrintBuffer {
         translation: Vector2D = .zero,
         scale: Vector2D = .one
     ) {
-
         let bounds = simplexes.map(\.bounds).reduce(AABB2D.zero, { $0.union($1) })
 
         let sampleVector: (Vector2D) -> Bool = { point in
@@ -56,7 +54,6 @@ public extension ConsolePrintBuffer {
         translation: Vector2D = .zero,
         scale: Vector2D = .one
     ) {
-
         let bounds = simplexes.map {
             $0.map(\.bounds).reduce(AABB2D.zero, { $0.union($1) })
         }

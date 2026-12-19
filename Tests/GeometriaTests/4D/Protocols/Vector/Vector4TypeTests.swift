@@ -180,7 +180,6 @@ extension Vector4TypeTests {
             _ lhs: Vector4TypeTests.TestVector,
             _ rhs: Vector4TypeTests.TestVector
         ) -> Vector4TypeTests.TestVector {
-
             .init(
                 x: min(lhs.x, rhs.x),
                 y: min(lhs.y, rhs.y),
@@ -193,7 +192,6 @@ extension Vector4TypeTests {
             _ lhs: Vector4TypeTests.TestVector,
             _ rhs: Vector4TypeTests.TestVector
         ) -> Vector4TypeTests.TestVector {
-
             .init(
                 x: max(lhs.x, rhs.x),
                 y: max(lhs.y, rhs.y),

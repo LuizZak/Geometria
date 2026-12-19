@@ -302,7 +302,6 @@ extension SIMD2: Vector2Real where Scalar == Double {
         rotate angle: Scalar = 0,
         translate: Self = Self(x: 0, y: 0)
     ) -> Matrix3x2<Scalar> {
-
         Matrix3x2<Scalar>.transformation(
             xScale: scale.x,
             yScale: scale.y,
@@ -318,7 +317,6 @@ extension SIMD2: Vector2Real where Scalar == Double {
         rotate angle: Angle<Scalar>,
         translate: Self = Self(x: 0, y: 0)
     ) -> Matrix3x2<Scalar> {
-
         Matrix3x2<Scalar>.transformation(
             xScale: scale.x,
             yScale: scale.y,

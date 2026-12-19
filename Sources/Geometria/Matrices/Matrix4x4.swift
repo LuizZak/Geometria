@@ -290,7 +290,6 @@ public struct Matrix4x4<Scalar: Real & DivisibleArithmetic>: SquareMatrixType, C
     public init<Vector: Vector4Type>(
         rows: (Vector, Vector, Vector, Vector)
     ) where Vector.Scalar == Scalar {
-
         self.init(rows: (
             (rows.0.x, rows.0.y, rows.0.z, rows.0.w),
             (rows.1.x, rows.1.y, rows.1.z, rows.1.w),
@@ -405,7 +404,6 @@ public struct Matrix4x4<Scalar: Real & DivisibleArithmetic>: SquareMatrixType, C
     public func transformPoint<Vector: Vector4FloatingPoint>(
         _ vec: Vector
     ) -> Vector where Vector.Scalar == Scalar {
-
         let px = vec.dot(.init(r0Vec))
         let py = vec.dot(.init(r1Vec))
         let pz = vec.dot(.init(r2Vec))
@@ -420,7 +418,6 @@ public struct Matrix4x4<Scalar: Real & DivisibleArithmetic>: SquareMatrixType, C
     public func transformPoint<Vector: Vector3FloatingPoint>(
         _ vec: Vector
     ) -> Vector where Vector.Scalar == Scalar {
-
         let vec4 = Vector4(vec, w: 1)
 
         let result = transformPoint(vec4)
@@ -442,7 +439,6 @@ public struct Matrix4x4<Scalar: Real & DivisibleArithmetic>: SquareMatrixType, C
     public func transformVector<Vector: Vector3FloatingPoint>(
         _ vec: Vector
     ) -> Vector where Vector.Scalar == Scalar {
-
         let vec4 = Vector4(vec, w: 1)
 
         let result = transformPoint(vec4)
@@ -558,7 +554,6 @@ public struct Matrix4x4<Scalar: Real & DivisibleArithmetic>: SquareMatrixType, C
     public static func makeScale<Vector: Vector3Type>(
         _ vec: Vector
     ) -> Self where Vector.Scalar == Scalar {
-
         makeScale(x: vec.x, y: vec.y, z: vec.z)
     }
 
@@ -625,7 +620,6 @@ public struct Matrix4x4<Scalar: Real & DivisibleArithmetic>: SquareMatrixType, C
     public static func makeTranslation<Vector: Vector3Type>(
         _ vec: Vector
     ) -> Self where Vector.Scalar == Scalar {
-
         makeTranslation(x: vec.x, y: vec.y, z: vec.z)
     }
 

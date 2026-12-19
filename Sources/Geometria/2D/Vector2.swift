@@ -440,7 +440,6 @@ extension Vector2: Vector2Real where Scalar: DivisibleArithmetic & Real {
         rotate angle: Angle<Scalar> = Angle<Scalar>.zero,
         translate: Self = Self(x: 0, y: 0)
     ) -> Matrix3x2<Scalar> {
-
         Matrix3x2<Scalar>.transformation(
             xScale: scale.x,
             yScale: scale.y,

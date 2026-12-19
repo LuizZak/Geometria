@@ -41,7 +41,6 @@ extension Ray3: Line3Type where Vector: VectorAdditive {
         _ a: Vector.SubVector2,
         _ b: Vector.SubVector2
     ) -> SubLine2 {
-
         SubLine2(start: a, b: b)
     }
 }

@@ -3,7 +3,6 @@ import Geometria
 import TestCommons
 
 struct VectorTakeableTests {
-
     // MARK: - 2D
 
     @Test

@@ -163,7 +163,6 @@ private struct TestVectorComparable: VectorComparable {
         _ lhs: TestVectorComparable,
         _ rhs: TestVectorComparable
     ) -> TestVectorComparable {
-
         TestVectorComparable(x: min(lhs.x, rhs.x), y: min(lhs.y, rhs.y))
     }
 
@@ -171,7 +170,6 @@ private struct TestVectorComparable: VectorComparable {
         _ lhs: TestVectorComparable,
         _ rhs: TestVectorComparable
     ) -> TestVectorComparable {
-
         TestVectorComparable(x: max(lhs.x, rhs.x), y: max(lhs.y, rhs.y))
     }
 }

@@ -54,7 +54,6 @@ public enum ClosedShape2Intersection<Vector: Vector2FloatingPoint> {
     public func mappingPointNormals(
         _ mapper: (PointNormal<Vector>, LineIntersectionPointNormalKind) -> PointNormal<Vector>
     ) -> Self {
-
         switch self {
         case .contained:
             return .contained
@@ -84,7 +83,6 @@ public enum ClosedShape2Intersection<Vector: Vector2FloatingPoint> {
     public func replacingPointNormals<NewVector: VectorType>(
         _ mapper: (PointNormal<Vector>, LineIntersectionPointNormalKind) -> PointNormal<NewVector>
     ) -> ClosedShape2Intersection<NewVector> {
-
         switch self {
         case .contained:
             return .contained

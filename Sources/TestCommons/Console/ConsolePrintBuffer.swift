@@ -63,7 +63,6 @@ open class ConsolePrintBuffer {
         x: Int,
         y: Int
     ) {
-
         var offset = y * bufferWidth + x
 
         // Out of buffer's reach
@@ -185,7 +184,6 @@ open class ConsolePrintBuffer {
         w: Int,
         h: Int
     ) {
-
         for _y in y..<y + h {
             for _x in x..<x + w {
                 putChar(char, x: _x, y: _y)
@@ -208,7 +206,6 @@ open class ConsolePrintBuffer {
         y: Int,
         w: Int
     ) {
-
         for _x in x...x + w {
             put(char, color: color, x: _x, y: y)
         }
@@ -221,7 +218,6 @@ open class ConsolePrintBuffer {
         y: Int,
         h: Int
     ) {
-
         for _y in y...y + h {
             put(char, color: color, x: x, y: _y)
         }
@@ -391,7 +387,6 @@ open class ConsolePrintBuffer {
 
         for y in 0..<bufferHeight {
             for x in 0..<bufferWidth {
-
                 if !isGrid(get(x, y)) {
                     continue
                 }

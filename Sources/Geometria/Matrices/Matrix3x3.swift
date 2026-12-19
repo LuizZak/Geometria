@@ -212,7 +212,6 @@ public struct Matrix3x3<Scalar: Real & DivisibleArithmetic>: SquareMatrixType, C
     public init<Vector: Vector3Type>(
         rows: (Vector, Vector, Vector)
     ) where Vector.Scalar == Scalar {
-
         self.init(rows: (
             (rows.0.x, rows.0.y, rows.0.z),
             (rows.1.x, rows.1.y, rows.1.z),
@@ -285,7 +284,6 @@ public struct Matrix3x3<Scalar: Real & DivisibleArithmetic>: SquareMatrixType, C
     public func transformPoint<Vector: Vector3FloatingPoint>(
         _ vec: Vector
     ) -> Vector where Vector.Scalar == Scalar {
-
         let px = vec.dot(.init(r0Vec))
         let py = vec.dot(.init(r1Vec))
         let pz = vec.dot(.init(r2Vec))
@@ -299,7 +297,6 @@ public struct Matrix3x3<Scalar: Real & DivisibleArithmetic>: SquareMatrixType, C
     public func transformPoint<Vector: Vector2FloatingPoint>(
         _ vec: Vector
     ) -> Vector where Vector.Scalar == Scalar {
-
         let vec3 = Vector3(vec, z: 1)
 
         let result = transformPoint(vec3)
@@ -321,7 +318,6 @@ public struct Matrix3x3<Scalar: Real & DivisibleArithmetic>: SquareMatrixType, C
     public func transformVector<Vector: Vector2FloatingPoint>(
         _ vec: Vector
     ) -> Vector where Vector.Scalar == Scalar {
-
         let vec3 = Vector3(vec, z: 1)
 
         let result = transformPoint(vec3)
@@ -393,7 +389,6 @@ public struct Matrix3x3<Scalar: Real & DivisibleArithmetic>: SquareMatrixType, C
     public static func make2DScale<Vector: Vector2Type>(
         _ vec: Vector
     ) -> Self where Vector.Scalar == Scalar {
-
         make2DScale(x: vec.x, y: vec.y)
     }
 
@@ -428,7 +423,6 @@ public struct Matrix3x3<Scalar: Real & DivisibleArithmetic>: SquareMatrixType, C
     public static func make2DTranslation<Vector: Vector2Type>(
         _ vec: Vector
     ) -> Self where Vector.Scalar == Scalar {
-
         make2DTranslation(x: vec.x, y: vec.y)
     }
 
@@ -448,7 +442,6 @@ public struct Matrix3x3<Scalar: Real & DivisibleArithmetic>: SquareMatrixType, C
         _ vector: Vector,
         orientation: Orientation3 = .rightHanded
     ) -> Self where Vector.Scalar == Scalar {
-
         let x = vector.x
         let y = vector.y
         let z = vector.z

@@ -23,7 +23,6 @@ public struct LineIntersectionResult<Vector: VectorFloatingPoint> {
         line1NormalizedMagnitude: Vector.Scalar,
         line2NormalizedMagnitude: Vector.Scalar
     ) {
-
         self.point = point
         self.line1NormalizedMagnitude = line1NormalizedMagnitude
         self.line2NormalizedMagnitude = line2NormalizedMagnitude

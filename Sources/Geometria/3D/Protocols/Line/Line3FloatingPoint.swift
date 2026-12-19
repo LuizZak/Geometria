@@ -20,7 +20,6 @@ public extension Line3FloatingPoint {
     func unclampedNormalizedMagnitudesForShortestLine<Line: LineFloatingPoint>(
         to other: Line
     ) -> (onSelf: Vector.Scalar, onOther: Vector.Scalar)? where Line.Vector == Vector {
-
         // Algorithm as described in: http://paulbourke.net/geometry/pointlineplane/
         typealias Scalar = Vector.Scalar
 
@@ -68,7 +67,6 @@ public extension Line3FloatingPoint {
     func shortestLine<Line: LineFloatingPoint>(
         to other: Line
     ) -> LineSegment<Vector>? where Line.Vector == Vector {
-
         guard let (mua, mub) = unclampedNormalizedMagnitudesForShortestLine(to: other) else {
             return nil
         }

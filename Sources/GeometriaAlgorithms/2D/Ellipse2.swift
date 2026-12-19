@@ -26,7 +26,6 @@ public extension Ellipse2 where Vector: VectorReal {
         samples: Int,
         maxDepth: Int
     ) -> Vector where Scalar: Strideable, Scalar.Stride == Scalar {
-
         precondition(samples > 0, "samples > 0")
         precondition(maxDepth > 0, "maxDepth > 0")
 

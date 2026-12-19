@@ -87,7 +87,6 @@ extension Ray: LineFloatingPoint & PointProjectableType & SignedDistanceMeasurab
     public func containsProjectedNormalizedMagnitude(
         _ scalar: Vector.Scalar
     ) -> Bool {
-
         scalar >= 0
     }
 
@@ -99,7 +98,6 @@ extension Ray: LineFloatingPoint & PointProjectableType & SignedDistanceMeasurab
     public func clampProjectedNormalizedMagnitude(
         _ scalar: Vector.Scalar
     ) -> Vector.Scalar {
-
         max(0, scalar)
     }
 

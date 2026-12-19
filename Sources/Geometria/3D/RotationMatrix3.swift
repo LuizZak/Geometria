@@ -124,7 +124,6 @@ public extension RotationMatrix3 {
         _ angleInRadians: Scalar,
         orientation: Orientation3 = .rightHanded
     ) -> RotationMatrix3 {
-
         let c = Scalar.cos(angleInRadians)
         let s = Scalar.sin(orientation == .rightHanded ? angleInRadians : -angleInRadians)
 
@@ -145,7 +144,6 @@ public extension RotationMatrix3 {
         _ angleInRadians: Scalar,
         orientation: Orientation3 = .rightHanded
     ) -> RotationMatrix3 {
-
         let c = Scalar.cos(angleInRadians)
         let s = Scalar.sin(orientation == .rightHanded ? angleInRadians : -angleInRadians)
 
@@ -166,7 +164,6 @@ public extension RotationMatrix3 {
         _ angleInRadians: Scalar,
         orientation: Orientation3 = .rightHanded
     ) -> RotationMatrix3 {
-
         // Same as 2D rotation (around Z axis)
         make2DRotation(orientation == .rightHanded ? angleInRadians : -angleInRadians)
     }
@@ -185,7 +182,6 @@ public extension RotationMatrix3 {
         _ angleInRadians: Scalar,
         orientation: Orientation3 = .rightHanded
     ) -> RotationMatrix3 where Vector.Scalar == Scalar {
-
         let axis = axis.normalized()
 
         let c = Scalar.cos(angleInRadians)
@@ -221,7 +217,6 @@ public extension RotationMatrix3 {
         _ angle: Angle<Scalar>,
         orientation: Orientation3 = .rightHanded
     ) -> RotationMatrix3 where Vector.Scalar == Scalar {
-
         let axis = axis.normalized()
 
         let c = angle.cos
@@ -262,7 +257,6 @@ public extension RotationMatrix3 {
         _ vectorB: Vector,
         orientation: Orientation3 = .rightHanded
     ) -> RotationMatrix3 where Vector.Scalar == Scalar {
-
         let vectorA = vectorA.normalized()
         let vectorB = vectorB.normalized()
 

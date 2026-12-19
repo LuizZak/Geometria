@@ -81,7 +81,6 @@ public class TestFixture {
         _ expected: T,
         sourceLocation: SourceLocation = #_sourceLocation
     ) {
-
         #expect(actual == expected, sourceLocation: sourceLocation)
 
         didFail = actual != expected || didFail
@@ -95,7 +94,6 @@ public class TestFixture {
         _ message: @autoclosure () -> String = "",
         sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
-
         if (actual - expected).magnitude > accuracy {
             #expect(actual == expected, Comment(stringLiteral: message()), sourceLocation: sourceLocation)
             didFail = true
@@ -113,7 +111,6 @@ public class TestFixture {
         _ message: @autoclosure () -> String = "",
         sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
-
         if (actual.radians - expected.radians).magnitude > accuracy {
             #expect(actual == expected, Comment(stringLiteral: message()), sourceLocation: sourceLocation)
             didFail = true
@@ -131,7 +128,6 @@ public class TestFixture {
         _ message: @autoclosure () -> String = "",
         sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
-
         if actual.scalarCount != expected.scalarCount {
             failure("\(message()) \(actual) != \(expected)".trimmingCharacters(in: .whitespaces), sourceLocation: sourceLocation)
             return false
@@ -150,7 +146,6 @@ public class TestFixture {
         _ actual: Bool,
         sourceLocation: SourceLocation = #_sourceLocation
     ) {
-
         #expect(actual, sourceLocation: sourceLocation)
         let failed = actual != true
 
@@ -161,7 +156,6 @@ public class TestFixture {
         _ actual: Bool,
         sourceLocation: SourceLocation = #_sourceLocation
     ) {
-
         #expect(!actual, sourceLocation: sourceLocation)
         let failed = actual != false
 
@@ -176,7 +170,6 @@ public class TestFixture {
         message: @autoclosure () -> String = "",
         sourceLocation: SourceLocation = #_sourceLocation
     ) {
-
         actual.addVisualization2D(
             to: p5Printer,
             style: resultStyle(),
@@ -201,7 +194,6 @@ public class TestFixture {
         message: @autoclosure () -> String = "",
         sourceLocation: SourceLocation = #_sourceLocation
     ) {
-
         actual.addVisualization3D(
             to: p5Printer,
             style: resultStyle(),
@@ -225,7 +217,6 @@ public class TestFixture {
         _ expected: T?,
         sourceLocation: SourceLocation = #_sourceLocation
     ) {
-
         if let actual = actual {
             actual.addVisualization2D(
                 to: p5Printer,
@@ -251,7 +242,6 @@ public class TestFixture {
         _ expected: T?,
         sourceLocation: SourceLocation = #_sourceLocation
     ) {
-
         if let actual = actual {
             actual.addVisualization3D(
                 to: p5Printer,
@@ -277,7 +267,6 @@ public class TestFixture {
         _ expected: [T],
         sourceLocation: SourceLocation = #_sourceLocation
     ) {
-
         for (i, (act, exp)) in zip(actual, expected).enumerated() {
             assertEquals(act, exp, message: "@ \(i)", sourceLocation: sourceLocation)
         }
@@ -305,7 +294,6 @@ public class TestFixture {
         _ expected: [T],
         sourceLocation: SourceLocation = #_sourceLocation
     ) {
-
         for (i, (act, exp)) in zip(actual, expected).enumerated() {
             assertEquals(act, exp, message: "@ \(i)", sourceLocation: sourceLocation)
         }
@@ -337,7 +325,6 @@ public class TestFixture {
         accuracy: T.Scalar,
         sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
-
         actual.addVisualization2D(
             to: p5Printer,
             style: resultStyle(),
@@ -361,7 +348,6 @@ public class TestFixture {
         accuracy: T.Scalar,
         sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
-
         actual.addVisualization3D(
             to: p5Printer,
             style: resultStyle(),
@@ -387,7 +373,6 @@ public class TestFixture {
         accuracy: T.Scalar,
         sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool where T.Scalar: FloatingPoint {
-
         actual.addVisualization2D(
             to: p5Printer,
             style: resultStyle(),
@@ -415,7 +400,6 @@ public class TestFixture {
         accuracy: T.Scalar,
         sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool where T.Scalar: FloatingPoint {
-
         actual.addVisualization3D(
             to: p5Printer,
             style: resultStyle(),
@@ -443,7 +427,6 @@ public class TestFixture {
         _ expected: ClosedShape2Intersection<T>,
         sourceLocation: SourceLocation = #_sourceLocation
     ) where T.Scalar: Numeric & CustomStringConvertible {
-
         actual.addVisualization2D(
             to: p5Printer,
             style: resultStyle(),
@@ -476,7 +459,6 @@ public class TestFixture {
         renderScale: Double = 1.0,
         _ closure: (TestFixture) throws -> Void
     ) rethrows -> TestFixture {
-
         let fixture = TestFixture(lineScale: lineScale, renderScale: renderScale)
 
         try closure(fixture)

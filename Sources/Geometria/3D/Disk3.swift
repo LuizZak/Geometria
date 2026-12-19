@@ -90,7 +90,6 @@ extension Disk3: LineIntersectablePlaneType {
     func normalMagnitude<Line: LineFloatingPoint>(
         _ line: Line
     ) -> Vector.Scalar? where Line.Vector == Vector {
-
         let denom = normal.dot(line.lineSlope)
         if abs(denom) <= .leastNonzeroMagnitude {
             return nil
@@ -110,7 +109,6 @@ extension Disk3: LineIntersectablePlaneType {
     public func unclampedNormalMagnitudeForIntersection<Line: LineFloatingPoint>(
         with line: Line
     ) -> Vector.Scalar? where Line.Vector == Vector {
-
         guard let magnitude = normalMagnitude(line) else {
             return nil
         }
@@ -132,7 +130,6 @@ extension Disk3: LineIntersectablePlaneType {
     public func intersection<Line: LineFloatingPoint>(
         with line: Line
     ) -> Vector? where Line.Vector == Vector {
-
         guard let magnitude = normalMagnitude(line) else {
             return nil
         }

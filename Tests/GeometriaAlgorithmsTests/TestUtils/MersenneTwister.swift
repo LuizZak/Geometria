@@ -10,7 +10,6 @@
 /// Uses the Mersenne Twister PRNG algorithm described [here](https://en.wikipedia.org/wiki/Mersenne_Twister).
 ///
 final public class MersenneTwister {
-
     // Magic numbers
     // swiftlint:disable:next large_tuple
     private let (w, n, m, r): (UInt32, Int, Int, UInt32) = (32, 624, 397, 31)

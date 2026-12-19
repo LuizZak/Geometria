@@ -204,7 +204,6 @@ extension Cylinder3: Convex3Type where Vector: Vector3Real {
     public func intersection<Line>(
         with line: Line
     ) -> ConvexLineIntersection<Vector> where Line: Line3FloatingPoint, Vector == Line.Vector {
-
         // Procedure:
         // 1: Create a plane along the line
         // 2: Pin the normal of this plane to the perpendicular of the cylinder's

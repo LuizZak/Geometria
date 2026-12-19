@@ -162,7 +162,6 @@ extension Triangle2: Convex2Type where Vector: Vector2FloatingPoint {
     public func intersection<Line>(
         with line: Line
     ) -> ConvexLineIntersection<Vector> where Line : Line2FloatingPoint, Vector == Line.Vector {
-
         var minUA: Scalar = .infinity
         var minNorm: Vector = .zero
 

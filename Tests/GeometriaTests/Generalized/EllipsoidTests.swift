@@ -92,7 +92,6 @@ extension EllipsoidTests {
 // MARK: ConvexType Conformance
 
 extension EllipsoidTests {
-
     // MARK: 2D
 
     @Test

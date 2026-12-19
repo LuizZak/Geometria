@@ -62,7 +62,6 @@ extension Ellipsoid: ConvexType where Vector: VectorReal {
     public func intersection<Line>(
         with line: Line
     ) -> ConvexLineIntersection<Vector> where Line: LineFloatingPoint, Vector == Line.Vector {
-
         let axisToKeep = radius.minimalComponent
         let scale = axisToKeep / radius
 

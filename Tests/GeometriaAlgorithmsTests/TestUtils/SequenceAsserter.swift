@@ -25,7 +25,6 @@ class SequenceAsserter<T: Hashable> {
         equals expected: S,
         sourceLocation: SourceLocation = #_sourceLocation
     ) where S.Element == T {
-
         let expected = _options.ignoreRepeated ? _deduplicateStable(expected) : Array(expected)
         let actual = self.actual
 

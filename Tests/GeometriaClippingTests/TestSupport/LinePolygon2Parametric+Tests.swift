@@ -2,7 +2,6 @@ import Geometria
 import GeometriaClipping
 
 extension LinePolygon2Parametric where Vector == Vector2D {
-
     func centered(around origin: Vector2D = .zero) -> Self {
         var vertices = linePolygon2.vertices
         let center = vertices.averageVector()
@@ -22,7 +21,6 @@ extension LinePolygon2Parametric where Vector == Vector2D {
         startPeriod: Double = 0.0,
         endPeriod: Double = 1.0
     ) -> Self {
-
         let polygon = LinePolygon2(vertices: vertices)
 
         return .init(

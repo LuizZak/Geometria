@@ -13,7 +13,6 @@ public func assertEqualUnordered<T>(
     message: @autoclosure () -> String = "",
     sourceLocation: SourceLocation = #_sourceLocation
 ) {
-
     if lhs.count != rhs.count {
         Issue.record(
             Comment(stringLiteral: "\(message()) lhs.count != rhs.count (\(lhs.count) != \(rhs.count)) lhs: \(lhs) rhs: \(rhs)".trimmingCharacters(in: .whitespaces)),
@@ -53,7 +52,6 @@ public func assertEqual<T: FloatingPoint>(
     _ messagePrefix: @escaping @autoclosure () -> String = "",
     sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool {
-
     if let accuracy = accuracy {
         #expect(abs(v1 - v2) <= accuracy, "\(messagePrefix())", sourceLocation: sourceLocation)
 
@@ -71,7 +69,6 @@ public func areEqual<T: FloatingPoint>(
     _ v2: T,
     accuracy: T? = nil
 ) -> Bool {
-
     if let accuracy = accuracy {
         return v1.isApproximatelyEqual(to: v2, absoluteTolerance: accuracy)
     } else {
@@ -89,7 +86,6 @@ public func assertEqual<T: FloatingPoint>(
     _ messagePrefix: @escaping @autoclosure () -> String = "",
     sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool {
-
     if let accuracy = accuracy {
         #expect(abs(v1.radians - v2.radians) < accuracy, "\(messagePrefix())", sourceLocation: sourceLocation)
 
@@ -107,7 +103,6 @@ public func areEqual<T: FloatingPoint>(
     _ v2: Angle<T>,
     accuracy: T? = nil
 ) -> Bool {
-
     if let accuracy = accuracy {
         return v1.radians.isApproximatelyEqual(to: v2.radians, absoluteTolerance: accuracy)
     } else {
@@ -125,7 +120,6 @@ public func assertEqual<V: Vector2Type>(
     messagePrefix: @escaping @autoclosure () -> String = "",
     sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool where V.Scalar: FloatingPoint {
-
     assertEqual(vec1.x, vec2.x, accuracy: accuracy, "\(messagePrefix())x", sourceLocation: sourceLocation) &&
     assertEqual(vec1.y, vec2.y, accuracy: accuracy, "\(messagePrefix())y", sourceLocation: sourceLocation)
 }
@@ -136,7 +130,6 @@ public func areEqual<V: Vector2Type>(
     _ vec2: V,
     accuracy: V.Scalar
 ) -> Bool where V.Scalar: FloatingPoint {
-
     areEqual(vec1.x, vec2.x, accuracy: accuracy) &&
     areEqual(vec1.y, vec2.y, accuracy: accuracy)
 }
@@ -149,7 +142,6 @@ public func assertEqual<V: Vector3Type>(
     messagePrefix: @escaping @autoclosure () -> String = "",
     sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool where V.Scalar: FloatingPoint {
-
     assertEqual(vec1.x, vec2.x, accuracy: accuracy, "\(messagePrefix())x", sourceLocation: sourceLocation) &&
     assertEqual(vec1.y, vec2.y, accuracy: accuracy, "\(messagePrefix())y", sourceLocation: sourceLocation) &&
     assertEqual(vec1.z, vec2.z, accuracy: accuracy, "\(messagePrefix())z", sourceLocation: sourceLocation)
@@ -163,7 +155,6 @@ public func assertEqual<V: Vector4Type>(
     messagePrefix: @escaping @autoclosure () -> String = "",
     sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool where V.Scalar: FloatingPoint {
-
     assertEqual(vec1.x, vec2.x, accuracy: accuracy, "\(messagePrefix())x", sourceLocation: sourceLocation) &&
     assertEqual(vec1.y, vec2.y, accuracy: accuracy, "\(messagePrefix())y", sourceLocation: sourceLocation) &&
     assertEqual(vec1.z, vec2.z, accuracy: accuracy, "\(messagePrefix())z", sourceLocation: sourceLocation) &&
@@ -179,7 +170,6 @@ public func assertEqual<T>(
     accuracy: T,
     sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool where T: FloatingPoint {
-
     var success = true
 
     zip(values1, values2).enumerated().forEach { tuple in
@@ -201,7 +191,6 @@ public func assertEqual<T>(
     accuracy: T,
     sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool where T: FloatingPoint {
-
     assertEqual(values1.0, values2.0, accuracy: accuracy, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
     assertEqual(values1.1, values2.1, accuracy: accuracy, "\(values1) != \(values2)", sourceLocation: sourceLocation)
 }
@@ -212,7 +201,6 @@ public func assertEqual<T>(
     _ values2: (T, T),
     sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool where T: FloatingPoint {
-
     assertEqual(values1.0, values2.0, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
     assertEqual(values1.1, values2.1, "\(values1) != \(values2)", sourceLocation: sourceLocation)
 }
@@ -224,7 +212,6 @@ public func assertEqual<T>(
     accuracy: T,
     sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool where T: FloatingPoint {
-
     assertEqual(values1.0, values2.0, accuracy: accuracy, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
     assertEqual(values1.1, values2.1, accuracy: accuracy, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
     assertEqual(values1.2, values2.2, accuracy: accuracy, "\(values1) != \(values2)", sourceLocation: sourceLocation)
@@ -236,7 +223,6 @@ public func assertEqual<T>(
     _ values2: (T, T, T),
     sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool where T: FloatingPoint {
-
     assertEqual(values1.0, values2.0, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
     assertEqual(values1.1, values2.1, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
     assertEqual(values1.2, values2.2, "\(values1) != \(values2)", sourceLocation: sourceLocation)
@@ -249,7 +235,6 @@ public func assertEqual<T>(
     accuracy: T,
     sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool where T: FloatingPoint {
-
     assertEqual(values1.0, values2.0, accuracy: accuracy, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
     assertEqual(values1.1, values2.1, accuracy: accuracy, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
     assertEqual(values1.2, values2.2, accuracy: accuracy, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
@@ -262,7 +247,6 @@ public func assertEqual<T>(
     _ values2: (T, T, T, T),
     sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool where T: FloatingPoint {
-
     assertEqual(values1.0, values2.0, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
     assertEqual(values1.1, values2.1, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
     assertEqual(values1.2, values2.2, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
@@ -280,7 +264,6 @@ public func assertEqual<T>(
     accuracy: T,
     sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool where T: FloatingPoint {
-
     assertEqual(simd1.x, simd2.x, accuracy: accuracy, "x", sourceLocation: sourceLocation) &&
     assertEqual(simd1.y, simd2.y, accuracy: accuracy, "y", sourceLocation: sourceLocation) &&
     assertEqual(simd1.z, simd2.z, accuracy: accuracy, "z", sourceLocation: sourceLocation)
@@ -296,7 +279,6 @@ public func assertEqual<T: Vector2FloatingPoint>(
     _ expected: ClosedShape2Intersection<T>,
     sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool {
-
     guard actual != expected else {
         return true
     }
@@ -363,7 +345,6 @@ public func assertEqual<T: Vector2FloatingPoint>(
     _ expected: ConvexLineIntersection<T>,
     sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool {
-
     _assertEqual(actual, expected, sourceLocation: sourceLocation) { point -> String in
         ".init(x: \(point.x), y: \(point.y))"
     }
@@ -375,7 +356,6 @@ public func assertEqual<T: Vector3FloatingPoint>(
     _ expected: ConvexLineIntersection<T>,
     sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool {
-
     return _assertEqual(actual, expected, sourceLocation: sourceLocation) { point -> String in
         ".init(x: \(point.x), y: \(point.y), z: \(point.z))"
     }
@@ -388,7 +368,6 @@ func _assertEqual<T: VectorFloatingPoint>(
     sourceLocation: SourceLocation = #_sourceLocation,
     printPoint: @escaping (T) -> String
 ) -> Bool {
-
     guard act != exp else {
         return true
     }

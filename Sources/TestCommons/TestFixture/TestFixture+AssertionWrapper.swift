@@ -7,7 +7,6 @@ extension AssertionWrapperType {
         _ expected: T,
         sourceLocation: SourceLocation = #_sourceLocation
     ) {
-
         fixture.assertEquals(actual, expected, sourceLocation: sourceLocation)
 
         if actual != expected {
@@ -19,7 +18,6 @@ extension AssertionWrapperType {
         _ actual: Bool,
         sourceLocation: SourceLocation = #_sourceLocation
     ) {
-
         fixture.assertTrue(actual, sourceLocation: sourceLocation)
 
         if actual != true {
@@ -31,7 +29,6 @@ extension AssertionWrapperType {
         _ actual: Bool,
         sourceLocation: SourceLocation = #_sourceLocation
     ) {
-
         fixture.assertFalse(actual, sourceLocation: sourceLocation)
 
         if actual != false {
@@ -48,7 +45,6 @@ extension AssertionWrapperType where Value: LineIntersectableType, Value.Vector:
         _ expected: LineIntersection<Value.Vector>,
         sourceLocation: SourceLocation = #_sourceLocation
     ) {
-
         let intersections = value.intersections(with: lineSegment)
 
         fixture.assertEquals(intersections, expected, sourceLocation: sourceLocation)
@@ -63,7 +59,6 @@ extension AssertionWrapperType where Value: LineIntersectableType, Value.Vector:
         _ expected: LineIntersection<Value.Vector>,
         sourceLocation: SourceLocation = #_sourceLocation
     ) where Value.Vector: VisualizableGeometricType2 {
-
         let intersections = value.intersections(with: lineSegment)
 
         fixture.assertEquals(intersections, expected, sourceLocation: sourceLocation)

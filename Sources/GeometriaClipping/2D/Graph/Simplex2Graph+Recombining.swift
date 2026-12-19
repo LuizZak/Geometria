@@ -8,7 +8,6 @@ extension Simplex2Graph {
     public func recombine(
         edgeFilter: (Edge) -> Bool
     ) -> [Contour] {
-
         var edgesComputed: Set<Edge> = []
         func computeWindingAndFilter(_ edge: Edge) -> Bool {
             guard let geometry = edge.geometry.first else {

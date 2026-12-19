@@ -69,7 +69,6 @@ extension Line: LineFloatingPoint & PointProjectableType & SignedDistanceMeasura
     public func containsProjectedNormalizedMagnitude(
         _ scalar: Vector.Scalar
     ) -> Bool {
-
         !scalar.isNaN
     }
 
@@ -82,7 +81,6 @@ extension Line: LineFloatingPoint & PointProjectableType & SignedDistanceMeasura
     public func clampProjectedNormalizedMagnitude(
         _ scalar: Vector.Scalar
     ) -> Vector.Scalar {
-
         scalar
     }
 }

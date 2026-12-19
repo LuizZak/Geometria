@@ -15,7 +15,6 @@ extension PlaneIntersectablePlane3Type where Vector: Vector3Multiplicative {
     public func intersection<Plane: LineIntersectablePlaneType>(
         with other: Plane
     ) -> Line<Vector>? where Plane.Vector == Vector {
-
         guard other.normal.absolute != normal.absolute else {
             return nil
         }

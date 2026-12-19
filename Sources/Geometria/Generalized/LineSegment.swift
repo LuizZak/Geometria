@@ -107,7 +107,6 @@ extension LineSegment: LineMultiplicative where Vector: VectorMultiplicative {
         _ factor: Vector,
         around center: Vector
     ) -> Self {
-
         let newStart: Vector = (start - center) * factor + center
         let newEnd: Vector = (end - center) * factor + center
 
@@ -152,7 +151,6 @@ extension LineSegment: LineFloatingPoint & PointProjectableType & SignedDistance
     public func containsProjectedNormalizedMagnitude(
         _ scalar: Vector.Scalar
     ) -> Bool {
-
         scalar >= 0 && scalar <= 1
     }
 
@@ -164,7 +162,6 @@ extension LineSegment: LineFloatingPoint & PointProjectableType & SignedDistance
     public func clampProjectedNormalizedMagnitude(
         _ scalar: Vector.Scalar
     ) -> Vector.Scalar {
-
         min(1, max(0, scalar))
     }
 

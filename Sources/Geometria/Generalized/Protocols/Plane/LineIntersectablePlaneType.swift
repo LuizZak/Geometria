@@ -25,7 +25,6 @@ public extension LineIntersectablePlaneType {
     func unclampedNormalMagnitudeForIntersection<Line: LineFloatingPoint>(
         with line: Line
     ) -> Vector.Scalar? where Line.Vector == Vector {
-
         let denom = normal.dot(line.lineSlope)
         if abs(denom) < .leastNonzeroMagnitude {
             return nil
@@ -40,7 +39,6 @@ public extension LineIntersectablePlaneType {
     func intersection<Line: LineFloatingPoint>(
         with line: Line
     ) -> Vector? where Line.Vector == Vector {
-
         guard let magnitude = unclampedNormalMagnitudeForIntersection(with: line) else {
             return nil
         }

@@ -190,7 +190,6 @@ public struct Matrix3x2<Scalar: FloatingPoint & ElementaryFunctions>: Hashable, 
         m31: Scalar,
         m32: Scalar
     ) {
-
         self.m11 = m11
         self.m12 = m12
         self.m21 = m21
@@ -245,7 +244,6 @@ public struct Matrix3x2<Scalar: FloatingPoint & ElementaryFunctions>: Hashable, 
         _ left: Matrix3x2,
         _ right: Matrix3x2
     ) -> Matrix3x2 {
-
         let m11 = left.m11 + right.m11
         let m12 = left.m12 + right.m12
         let m21 = left.m21 + right.m21
@@ -264,7 +262,6 @@ public struct Matrix3x2<Scalar: FloatingPoint & ElementaryFunctions>: Hashable, 
         _ left: Matrix3x2,
         _ right: Matrix3x2
     ) -> Matrix3x2 {
-
         let m11 = left.m11 - right.m11
         let m12 = left.m12 - right.m12
         let m21 = left.m21 - right.m21
@@ -283,7 +280,6 @@ public struct Matrix3x2<Scalar: FloatingPoint & ElementaryFunctions>: Hashable, 
         _ left: Matrix3x2,
         _ right: Scalar
     ) -> Matrix3x2 {
-
         let m11 = left.m11 * right
         let m12 = left.m12 * right
         let m21 = left.m21 * right
@@ -302,7 +298,6 @@ public struct Matrix3x2<Scalar: FloatingPoint & ElementaryFunctions>: Hashable, 
         _ left: Matrix3x2,
         _ right: Matrix3x2
     ) -> Matrix3x2 {
-
         let m11: Scalar = (left.m11 * right.m11) as Scalar + (left.m12 * right.m21) as Scalar
         let m12: Scalar = (left.m11 * right.m12) as Scalar + (left.m12 * right.m22) as Scalar
         let m21: Scalar = (left.m21 * right.m11) as Scalar + (left.m22 * right.m21) as Scalar
@@ -338,7 +333,6 @@ public struct Matrix3x2<Scalar: FloatingPoint & ElementaryFunctions>: Hashable, 
         _ left: Matrix3x2,
         _ right: Matrix3x2
     ) -> Matrix3x2 {
-
         let m11 = left.m11 / right.m11
         let m12 = left.m12 / right.m12
         let m21 = left.m21 / right.m21
@@ -376,7 +370,6 @@ public struct Matrix3x2<Scalar: FloatingPoint & ElementaryFunctions>: Hashable, 
         end: Matrix3x2,
         amount: Scalar
     ) -> Matrix3x2 {
-
         let m11 = Matrix3x2.lerp(from: start.m11, to: end.m11, amount: amount)
         let m12 = Matrix3x2.lerp(from: start.m12, to: end.m12, amount: amount)
         let m21 = Matrix3x2.lerp(from: start.m21, to: end.m21, amount: amount)
@@ -520,7 +513,6 @@ public struct Matrix3x2<Scalar: FloatingPoint & ElementaryFunctions>: Hashable, 
         xOffset: Scalar,
         yOffset: Scalar
     ) -> Matrix3x2 {
-
         scaling(x: xScale, y: yScale)
             * rotation(angle: angle)
             * translation(x: xOffset, y: yOffset)
@@ -541,7 +533,6 @@ public struct Matrix3x2<Scalar: FloatingPoint & ElementaryFunctions>: Hashable, 
         xOffset: Scalar,
         yOffset: Scalar
     ) -> Matrix3x2 {
-
         scaling(x: xScale, y: yScale)
             * rotation(angle: angle)
             * translation(x: xOffset, y: yOffset)
@@ -557,7 +548,6 @@ public struct Matrix3x2<Scalar: FloatingPoint & ElementaryFunctions>: Hashable, 
         matrix: Matrix3x2,
         point: Vector
     ) -> Vector {
-
         let x = (point.x * matrix.m11) as Scalar + (point.y * matrix.m21) as Scalar + matrix.m31
         let y = (point.x * matrix.m12) as Scalar + (point.y * matrix.m22) as Scalar + matrix.m32
 
@@ -574,7 +564,6 @@ public struct Matrix3x2<Scalar: FloatingPoint & ElementaryFunctions>: Hashable, 
         matrix: Matrix3x2,
         point: V
     ) -> V where V.Scalar == Scalar {
-
         let x = (point.x * matrix.m11) as Scalar + (point.y * matrix.m21) as Scalar + matrix.m31
         let y = (point.x * matrix.m12) as Scalar + (point.y * matrix.m22) as Scalar + matrix.m32
 
@@ -740,7 +729,6 @@ public extension Matrix3x2 {
     func transform<V: Vector2Type & VectorAdditive & VectorComparable>(
         _ rect: NRectangle<V>
     ) -> NRectangle<V> where V.Scalar == Scalar {
-
         let topLeft = transform(rect.topLeft)
         let topRight = transform(rect.topRight)
         let bottomLeft = transform(rect.bottomLeft)

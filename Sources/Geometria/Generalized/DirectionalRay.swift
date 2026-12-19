@@ -116,7 +116,6 @@ extension DirectionalRay: LineMultiplicative where Vector: VectorMultiplicative 
         _ factor: Vector,
         around center: Vector
     ) -> Self {
-
         let newStart: Vector = (start - center) * factor + center
 
         return Self(start: newStart, direction: direction * factor)

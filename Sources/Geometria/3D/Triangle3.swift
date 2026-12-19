@@ -64,7 +64,6 @@ extension Triangle3: LineIntersectablePlaneType where Vector: Vector3FloatingPoi
     func normalMagnitude<Line: LineFloatingPoint>(
         _ line: Line
     ) -> Vector.Scalar? where Line.Vector == Vector {
-
         let n = normal
         let denom = n.dot(line.lineSlope)
         if abs(denom) <= .leastNonzeroMagnitude {
@@ -95,7 +94,6 @@ extension Triangle3: LineIntersectablePlaneType where Vector: Vector3FloatingPoi
     public func unclampedNormalMagnitudeForIntersection<Line: LineFloatingPoint>(
         with line: Line
     ) -> Vector.Scalar? where Line.Vector == Vector {
-
         guard let magnitude = normalMagnitude(line) else {
             return nil
         }
@@ -117,7 +115,6 @@ extension Triangle3: LineIntersectablePlaneType where Vector: Vector3FloatingPoi
     public func intersection<Line: LineFloatingPoint>(
         with line: Line
     ) -> Vector? where Line.Vector == Vector {
-
         guard let magnitude = normalMagnitude(line) else {
             return nil
         }
@@ -147,7 +144,6 @@ extension Triangle3: LineIntersectablePlaneType where Vector: Vector3FloatingPoi
     public func mollerTrumboreIntersect<Line: LineFloatingPoint>(
         with line: Line
     ) -> (lineMagnitude: Scalar, Coordinates)? where Line.Vector == Vector {
-
         let orig = line.a
         let slope = line.lineSlope
         let dir = slope.normalized()
