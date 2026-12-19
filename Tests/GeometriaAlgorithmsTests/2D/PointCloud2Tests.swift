@@ -1,15 +1,16 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
 @testable import GeometriaAlgorithms
 
-class PointCloud2Tests: XCTestCase {
+struct PointCloud2Tests {
     typealias Sut = PointCloud<Vector2D>
 
     // MARK: Graham scan
 
-    func testGrahamScanConvexHull() {
+    @Test
+    func grahamScanConvexHull() {
         let sut = Sut(
             points: [
                 .init(x: -3.0, y: 2.0),
@@ -39,7 +40,8 @@ class PointCloud2Tests: XCTestCase {
         }
     }
 
-    func testGrahamScanConvexHull_twoPoints() {
+    @Test
+    func grahamScanConvexHull_twoPoints() {
         let sut = Sut(
             points: [
                 .init(x: -3.0, y: 2.0),
@@ -58,7 +60,8 @@ class PointCloud2Tests: XCTestCase {
         }
     }
 
-    func testGrahamScanConvexHull_withColinearPoints() {
+    @Test
+    func grahamScanConvexHull_withColinearPoints() {
         let sut = Sut(
             points: [
                 .init(x: -3.0, y: 2.0),
@@ -90,7 +93,8 @@ class PointCloud2Tests: XCTestCase {
         }
     }
 
-    func testGrahamScanConvexHull_strictlyColinearPoints() {
+    @Test
+    func grahamScanConvexHull_strictlyColinearPoints() {
         let sut = Sut(
             points: [
                 .init(x: 3.0, y: -11.0),
@@ -110,7 +114,8 @@ class PointCloud2Tests: XCTestCase {
         }
     }
 
-    func testGrahamScanConvexHull_strictlyColinearPointsExceptOne() {
+    @Test
+    func grahamScanConvexHull_strictlyColinearPointsExceptOne() {
         let sut = Sut(
             points: [
                 .init(x: 3.0, y: -11.0),
@@ -140,7 +145,8 @@ class PointCloud2Tests: XCTestCase {
 
     // MARK: - Performance tests
 
-    func testPerformance_grahamScanConvexHull() {
+    @Test
+    func performance_grahamScanConvexHull() {
         let random = MersenneTwister(seed: 0x1234)
         let sut = PointCloud2<Vector2D>(
             points: random.randomVectors(

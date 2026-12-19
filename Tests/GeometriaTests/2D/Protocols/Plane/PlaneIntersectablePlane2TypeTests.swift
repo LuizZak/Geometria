@@ -1,13 +1,14 @@
-import XCTest
+import Testing
 
 @testable import Geometria
 import TestCommons
 
-class PlaneIntersectablePlane2TypeTests: XCTestCase {
+struct PlaneIntersectablePlane2TypeTests {
     typealias Vector = Vector2D
     typealias Plane = PointNormalPlane2<Vector>
 
-    func testIntersectionWithPlane_orthogonalPlanes() throws {
+    @Test
+    func intersectionWithPlane_orthogonalPlanes() throws {
         let plane1 = Plane(
             point: .init(x: 1, y: 2),
             normal: .unitX
@@ -17,15 +18,13 @@ class PlaneIntersectablePlane2TypeTests: XCTestCase {
             normal: .unitY
         )
 
-        let result = try XCTUnwrap(plane1.intersection(with: plane2))
+        let result = try #require(plane1.intersection(with: plane2))
 
-        XCTAssertEqual(
-            result,
-            Vector(x: 1, y: 7)
-        )
+        #expect(result == Vector(x: 1, y: 7))
     }
 
-    func testIntersectionWithPlane_parallelPlanes() throws {
+    @Test
+    func intersectionWithPlane_parallelPlanes() throws {
         let plane1 = Plane(
             point: .init(x: 1, y: 2),
             normal: .unitX
@@ -35,10 +34,11 @@ class PlaneIntersectablePlane2TypeTests: XCTestCase {
             normal: .unitX
         )
 
-        XCTAssertNil(plane1.intersection(with: plane2))
+        #expect(plane1.intersection(with: plane2) == nil)
     }
 
-    func testIntersectionWithPlane_coplanarPlanes() throws {
+    @Test
+    func intersectionWithPlane_coplanarPlanes() throws {
         let plane1 = Plane(
             point: .init(x: 1, y: 2),
             normal: .unitX
@@ -48,6 +48,6 @@ class PlaneIntersectablePlane2TypeTests: XCTestCase {
             normal: .unitX
         )
 
-        XCTAssertNil(plane1.intersection(with: plane2))
+        #expect(plane1.intersection(with: plane2) == nil)
     }
 }

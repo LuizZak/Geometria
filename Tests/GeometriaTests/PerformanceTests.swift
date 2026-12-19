@@ -1,4 +1,4 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
@@ -14,10 +14,11 @@ import simd
 
 // cspell:disable
 
-class PerformanceTests: XCTestCase {
+struct PerformanceTests {
     // MARK: Line - Vector projection
 
-    func testLineProject2D() {
+    @Test
+    func lineProject2D() {
         typealias Vector = Vector2D
 
         let line = Line<Vector>(x1: 0, y1: 0, x2: 10, y2: 10)
@@ -32,7 +33,8 @@ class PerformanceTests: XCTestCase {
         }
     }
 
-    func testLineProject3D() {
+    @Test
+    func lineProject3D() {
         typealias Vector = Vector3D
 
         let line = Line<Vector>(x1: 0, y1: 0, z1: 0, x2: 10, y2: 10, z2: 10)
@@ -50,7 +52,8 @@ class PerformanceTests: XCTestCase {
     #if ENABLE_SIMD
     #if canImport(simd)
 
-    func testLineProject2D_simd() {
+    @Test
+    func lineProject2D_simd() {
         typealias Vector = SIMD2<Double>
 
         let line = Line<Vector>(x1: 0.0, y1: 0.0, x2: 10.0, y2: 10.0)
@@ -65,7 +68,8 @@ class PerformanceTests: XCTestCase {
         }
     }
 
-    func testLineProject3D_simd() {
+    @Test
+    func lineProject3D_simd() {
         typealias Vector = SIMD3<Double>
 
         let line = Line<Vector>(x1: 0.0, y1: 0.0, z1: 0.0, x2: 10.0, y2: 10.0, z2: 10.0)
@@ -83,7 +87,8 @@ class PerformanceTests: XCTestCase {
     #endif // #if canImport(simd)
     #endif // #if ENABLE_SIMD
 
-    func testDirectionalRayProject2D() {
+    @Test
+    func directionalRayProject2D() {
         typealias Vector = Vector2D
 
         let ray = DirectionalRay<Vector>(x: 0, y: 0, dx: 10, dy: 10)
@@ -98,7 +103,8 @@ class PerformanceTests: XCTestCase {
         }
     }
 
-    func testDirectionalRayProject3D() {
+    @Test
+    func directionalRayProject3D() {
         typealias Vector = Vector3D
 
         let ray = DirectionalRay<Vector>(x: 0, y: 0, z: 0, dx: 10, dy: 10, dz: 10)
@@ -116,7 +122,8 @@ class PerformanceTests: XCTestCase {
     #if ENABLE_SIMD
     #if canImport(simd)
 
-    func testDirectionalRayProject2D_simd() {
+    @Test
+    func directionalRayProject2D_simd() {
         typealias Vector = SIMD2<Double>
 
         let ray = DirectionalRay<Vector>(x: 0, y: 0, dx: 10, dy: 10)
@@ -131,7 +138,8 @@ class PerformanceTests: XCTestCase {
         }
     }
 
-    func testDirectionalRayProject3D_simd() {
+    @Test
+    func directionalRayProject3D_simd() {
         typealias Vector = SIMD3<Double>
 
         let ray = DirectionalRay<Vector>(x: 0, y: 0, z: 0, dx: 10, dy: 10, dz: 10)
@@ -153,7 +161,8 @@ class PerformanceTests: XCTestCase {
 // MARK: AABB - Line intersection
 
 extension PerformanceTests {
-    func testAABBLineIntersects2D() {
+    @Test
+    func aABBLineIntersects2D() {
         typealias Vector = Vector2D
 
         var aabb = AABB<Vector>(left: 3, top: 5, right: 12, bottom: 15)
@@ -172,7 +181,8 @@ extension PerformanceTests {
     #if ENABLE_SIMD
     #if canImport(simd)
 
-    func testAABBLineIntersects2D_simd() {
+    @Test
+    func aABBLineIntersects2D_simd() {
         typealias Vector = SIMD2<Double>
 
         var aabb = AABB<Vector>(left: 3, top: 5, right: 12, bottom: 15)
@@ -191,7 +201,8 @@ extension PerformanceTests {
     #endif // #if canImport(simd)
     #endif // #if ENABLE_SIMD
 
-    func testAABBLineIntersection2D() {
+    @Test
+    func aABBLineIntersection2D() {
         typealias Vector = Vector2D
 
         var aabb = AABB<Vector>(left: 3, top: 5, right: 12, bottom: 15)
@@ -210,7 +221,8 @@ extension PerformanceTests {
     #if ENABLE_SIMD
     #if canImport(simd)
 
-    func testAABBLineIntersection2D_simd() {
+    @Test
+    func aABBLineIntersection2D_simd() {
         typealias Vector = SIMD2<Double>
 
         var aabb = AABB<Vector>(left: 3, top: 5, right: 12, bottom: 15)
@@ -233,7 +245,8 @@ extension PerformanceTests {
 // MARK: Sphere - Line intersection
 
 extension PerformanceTests {
-    func testSphereLineIntersects2D() {
+    @Test
+    func sphereLineIntersects2D() {
         typealias Vector = Vector2D
 
         var sphere = Circle2<Vector>(center: .init(x: 3, y: 5), radius: 3)
@@ -252,7 +265,8 @@ extension PerformanceTests {
     #if ENABLE_SIMD
     #if canImport(simd)
 
-    func testSphereLineIntersects2D_simd() {
+    @Test
+    func sphereLineIntersects2D_simd() {
         typealias Vector = SIMD2<Double>
 
         var sphere = Circle2<Vector>(center: .init(x: 3, y: 5), radius: 3)
@@ -271,7 +285,8 @@ extension PerformanceTests {
     #endif // #if canImport(simd)
     #endif // #if ENABLE_SIMD
 
-    func testSphereLineIntersection2D() {
+    @Test
+    func sphereLineIntersection2D() {
         typealias Vector = Vector2D
 
         var sphere = Circle2<Vector>(center: .init(x: 3, y: 5), radius: 3)
@@ -290,7 +305,8 @@ extension PerformanceTests {
     #if ENABLE_SIMD
     #if canImport(simd)
 
-    func testSphereLineIntersection2D_simd() {
+    @Test
+    func sphereLineIntersection2D_simd() {
         typealias Vector = SIMD2<Double>
 
         var sphere = Circle2<Vector>(center: .init(x: 3, y: 5), radius: 3)
@@ -309,7 +325,8 @@ extension PerformanceTests {
     #endif // #if canImport(simd)
     #endif // #if ENABLE_SIMD
 
-    func testSphereLineIntersection3D() {
+    @Test
+    func sphereLineIntersection3D() {
         typealias Vector = Vector3D
 
         var sphere = Sphere3<Vector>(center: .init(x: 1, y: 2, z: 3), radius: 3)
@@ -328,7 +345,8 @@ extension PerformanceTests {
         }
     }
 
-    func testSphereDirectionalRayIntersection2D() {
+    @Test
+    func sphereDirectionalRayIntersection2D() {
         typealias Vector = Vector2D
 
         var sphere = Circle2<Vector>(center: .init(x: 3, y: 5), radius: 3)
@@ -347,7 +365,8 @@ extension PerformanceTests {
     #if ENABLE_SIMD
     #if canImport(simd)
 
-    func testSphereDirectionalRayIntersection2D_simd() {
+    @Test
+    func sphereDirectionalRayIntersection2D_simd() {
         typealias Vector = SIMD2<Double>
 
         var sphere = Circle2<Vector>(center: .init(x: 3, y: 5), radius: 3)
@@ -370,7 +389,8 @@ extension PerformanceTests {
 // MARK: Triangle.area
 
 extension PerformanceTests {
-    func testTriangleArea() {
+    @Test
+    func triangleArea() {
         typealias Vector = Vector2D
 
         let triangle = Triangle<Vector>(a: .zero, b: .init(x: 131, y: 230), c: .init(x: 97, y: 10))
@@ -388,7 +408,8 @@ extension PerformanceTests {
 // MARK: Triangle / line intersection
 
 extension PerformanceTests {
-    func testTriangleIntersectionWith() {
+    @Test
+    func triangleIntersectionWith() {
         typealias Vector = Vector3D
 
         let triangle = Triangle<Vector>(
@@ -416,7 +437,8 @@ extension PerformanceTests {
         }
     }
 
-    func testTriangleMollerTrumboreIntersect() {
+    @Test
+    func triangleMollerTrumboreIntersect() {
         typealias Vector = Vector3D
 
         let triangle = Triangle<Vector>(

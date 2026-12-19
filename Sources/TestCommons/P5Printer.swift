@@ -1,3 +1,5 @@
+import Foundation
+import Testing
 import RealModule
 import MiniP5Printer
 import Geometria
@@ -31,34 +33,40 @@ public class P5Printer: BaseP5Printer {
         }
     }
 
-    func add<Vector: Vector2Type>(_ point: Vector, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where Vector.Scalar: Numeric & CustomStringConvertible {
+    public func addFileAndLineComment(sourceLocation: SourceLocation) {
+        let url = URL(fileURLWithPath: "\(sourceLocation.filePath)")
+
+        addDrawLine("// \(url.lastPathComponent):\(sourceLocation.line)")
+    }
+
+    func add<Vector: Vector2Type>(_ point: Vector, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where Vector.Scalar: Numeric & CustomStringConvertible {
         let circle = Circle2(center: point, radius: vertexRadius())
 
-        addFileAndLineComment(file: file, line: line)
+        addFileAndLineComment(sourceLocation: sourceLocation)
         addStyleSet(style ?? styling.geometry)
         addDrawLine("circle(\(vec2String(circle.center)), \(circle.radius) / renderScale)")
     }
 
-    func add<Vector: Vector3Type>(_ point: Vector, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where Vector.Scalar: Numeric & CustomStringConvertible {
+    func add<Vector: Vector3Type>(_ point: Vector, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where Vector.Scalar: Numeric & CustomStringConvertible {
         let sphere = Sphere3(center: point, radius: vertexRadius())
 
         is3D = true
 
-        addFileAndLineComment(file: file, line: line)
+        addFileAndLineComment(sourceLocation: sourceLocation)
         addDrawLine(sphere3String_customRadius(sphere, radius: "\(sphere.radius) / renderScale"))
     }
 
-    func add<V: Vector2Type>(_ ellipse: Ellipsoid<V>, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where V.Scalar: CustomStringConvertible {
-        addFileAndLineComment(file: file, line: line)
+    func add<V: Vector2Type>(_ ellipse: Ellipsoid<V>, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where V.Scalar: CustomStringConvertible {
+        addFileAndLineComment(sourceLocation: sourceLocation)
         addStyleSet(style ?? styling.geometry)
         addDrawLine("ellipse(\(vec2String(ellipse.center)), \(vec2String(ellipse.radius)))")
         addDrawLine("")
     }
 
-    func add<V: Vector3FloatingPoint>(_ ellipse3: Ellipsoid<V>, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where V.Scalar: CustomStringConvertible {
+    func add<V: Vector3FloatingPoint>(_ ellipse3: Ellipsoid<V>, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where V.Scalar: CustomStringConvertible {
         is3D = true
 
-        addFileAndLineComment(file: file, line: line)
+        addFileAndLineComment(sourceLocation: sourceLocation)
         addNoStroke()
         addDrawLine("push()")
         addDrawLine("translate(\(vec3String(ellipse3.center)))")
@@ -68,15 +76,15 @@ public class P5Printer: BaseP5Printer {
         addDrawLine("")
     }
 
-    func add<Line: Line2Type>(_ lineGeom: Line, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where Line.Vector.Scalar: CustomStringConvertible {
-        addFileAndLineComment(file: file, line: line)
+    func add<Line: Line2Type>(_ lineGeom: Line, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where Line.Vector.Scalar: CustomStringConvertible {
+        addFileAndLineComment(sourceLocation: sourceLocation)
         addStyleSet(style ?? styling.line)
         addDrawLine("line(\(vec2String(lineGeom.a)), \(vec2String(lineGeom.b)))")
         addDrawLine("")
     }
 
-    func add<V: Vector2Type>(_ polygon: LinePolygon<V>, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where V.Scalar: CustomStringConvertible {
-        addFileAndLineComment(file: file, line: line)
+    func add<V: Vector2Type>(_ polygon: LinePolygon<V>, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where V.Scalar: CustomStringConvertible {
+        addFileAndLineComment(sourceLocation: sourceLocation)
         addStyleSet(style ?? styling.geometry)
         for lineGeom in polygon.lineSegments() {
             addDrawLine("line(\(vec2String(lineGeom.a)), \(vec2String(lineGeom.b)))")
@@ -84,26 +92,26 @@ public class P5Printer: BaseP5Printer {
         addDrawLine("")
     }
 
-    func add<Vector: Vector3Type>(_ ray: DirectionalRay3<Vector>, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where Vector.Scalar: FloatingPoint & CustomStringConvertible {
+    func add<Vector: Vector3Type>(_ ray: DirectionalRay3<Vector>, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where Vector.Scalar: FloatingPoint & CustomStringConvertible {
         is3D = true
 
-        addFileAndLineComment(file: file, line: line)
+        addFileAndLineComment(sourceLocation: sourceLocation)
         addStyleSet(style ?? styling.line)
         addDrawLine("line(\(vec3String(ray.start)), \(vec3String(ray.projectedMagnitude(500))))")
         addDrawLine("")
     }
 
-    func add<Line: Line3Type>(_ lineGeom: Line, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where Line.Vector.Scalar: Numeric & CustomStringConvertible {
+    func add<Line: Line3Type>(_ lineGeom: Line, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where Line.Vector.Scalar: Numeric & CustomStringConvertible {
         is3D = true
 
-        addFileAndLineComment(file: file, line: line)
+        addFileAndLineComment(sourceLocation: sourceLocation)
         addStyleSet(style ?? styling.line)
         addDrawLine("line(\(vec3String(lineGeom.a)), \(vec3String(lineGeom.b)))")
         addDrawLine("")
     }
 
-    func add<V: Vector3Type>(_ polygon: LinePolygon<V>, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where V.Scalar: CustomStringConvertible {
-        addFileAndLineComment(file: file, line: line)
+    func add<V: Vector3Type>(_ polygon: LinePolygon<V>, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where V.Scalar: CustomStringConvertible {
+        addFileAndLineComment(sourceLocation: sourceLocation)
         addStyleSet(style ?? styling.geometry)
         for lineGeom in polygon.lineSegments() {
             addDrawLine("line(\(vec3String(lineGeom.a)), \(vec3String(lineGeom.b)))")
@@ -111,55 +119,55 @@ public class P5Printer: BaseP5Printer {
         addDrawLine("")
     }
 
-    func add<V: Vector2Type>(_ result: ConvexLineIntersection<V>, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where V.Scalar: CustomStringConvertible {
+    func add<V: Vector2Type>(_ result: ConvexLineIntersection<V>, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where V.Scalar: CustomStringConvertible {
         switch result {
         case .contained, .noIntersection:
             break
         case .singlePoint(let pn), .enter(let pn), .exit(let pn):
-            add(pn, style: style, file: file, line: line)
+            add(pn, style: style, sourceLocation: sourceLocation)
         case let .enterExit(p1, p2):
-            add(p1, style: style, file: file, line: line)
-            add(p2, style: style, file: file, line: line)
+            add(p1, style: style, sourceLocation: sourceLocation)
+            add(p2, style: style, sourceLocation: sourceLocation)
         }
     }
 
-    func add<V: Vector2Type>(_ result: ClosedShape2Intersection<V>, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where V.Scalar: CustomStringConvertible {
+    func add<V: Vector2Type>(_ result: ClosedShape2Intersection<V>, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where V.Scalar: CustomStringConvertible {
         switch result {
         case .contained, .contains, .noIntersection:
             break
 
         case .singlePoint(let pn):
-            add(pn, style: style, file: file, line: line)
+            add(pn, style: style, sourceLocation: sourceLocation)
 
         case .pairs(let pairs):
             for pair in pairs {
-                add(pair.enter, style: style, file: file, line: line)
-                add(pair.exit, style: style, file: file, line: line)
+                add(pair.enter, style: style, sourceLocation: sourceLocation)
+                add(pair.exit, style: style, sourceLocation: sourceLocation)
             }
         }
     }
 
-    func add<V: Vector3Type>(_ result: ConvexLineIntersection<V>, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where V.Scalar == Double {
+    func add<V: Vector3Type>(_ result: ConvexLineIntersection<V>, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where V.Scalar == Double {
         switch result {
         case .contained, .noIntersection:
             break
         case .singlePoint(let pn), .enter(let pn), .exit(let pn):
-            add(pn, style: style, file: file, line: line)
+            add(pn, style: style, sourceLocation: sourceLocation)
         case let .enterExit(p1, p2):
-            add(p1, style: style, file: file, line: line)
-            add(p2, style: style, file: file, line: line)
+            add(p1, style: style, sourceLocation: sourceLocation)
+            add(p2, style: style, sourceLocation: sourceLocation)
         }
     }
 
-    func add<V: Vector2Type>(_ pointNormal: LineIntersectionPointNormal<V>, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where V.Scalar: CustomStringConvertible {
-        add(pointNormal.pointNormal, style: style, file: file, line: line)
+    func add<V: Vector2Type>(_ pointNormal: LineIntersectionPointNormal<V>, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where V.Scalar: CustomStringConvertible {
+        add(pointNormal.pointNormal, style: style, sourceLocation: sourceLocation)
     }
 
-    func add<V: Vector2Type>(_ pointNormal: PointNormal<V>, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where V.Scalar: CustomStringConvertible {
+    func add<V: Vector2Type>(_ pointNormal: PointNormal<V>, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where V.Scalar: CustomStringConvertible {
         shouldPrintDrawNormal = true
         shouldPrintDrawTangent = true
 
-        addFileAndLineComment(file: file, line: line)
+        addFileAndLineComment(sourceLocation: sourceLocation)
         addStrokeWeightSet("1")
 
         addStyleSet(style ?? styling.normalLine)
@@ -171,48 +179,48 @@ public class P5Printer: BaseP5Printer {
         addDrawLine("")
     }
 
-    func add<V: Vector3Type>(_ pointNormal: LineIntersectionPointNormal<V>, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where V.Scalar: CustomStringConvertible {
-        add(pointNormal.pointNormal, style: style, file: file, line: line)
+    func add<V: Vector3Type>(_ pointNormal: LineIntersectionPointNormal<V>, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where V.Scalar: CustomStringConvertible {
+        add(pointNormal.pointNormal, style: style, sourceLocation: sourceLocation)
     }
 
-    func add<V: Vector3Type>(_ pointNormal: PointNormal<V>, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where V.Scalar: CustomStringConvertible {
+    func add<V: Vector3Type>(_ pointNormal: PointNormal<V>, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where V.Scalar: CustomStringConvertible {
         shouldPrintDrawNormal = true
 
-        add(Sphere3<V>(center: pointNormal.point, radius: 1 / 2), file: file, line: line)
+        add(Sphere3<V>(center: pointNormal.point, radius: 1 / 2), sourceLocation: sourceLocation)
 
         addStyleSet(style ?? styling.normalLine)
         addDrawLine("drawNormal(\(vec3String(pointNormal.point)), \(vec3String(pointNormal.normal)))")
     }
 
-    func add<V: Vector2Type>(_ circle: Circle2<V>, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where V.Scalar: Numeric & CustomStringConvertible {
-        addFileAndLineComment(file: file, line: line)
+    func add<V: Vector2Type>(_ circle: Circle2<V>, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where V.Scalar: Numeric & CustomStringConvertible {
+        addFileAndLineComment(sourceLocation: sourceLocation)
         addStyleSet(style ?? styling.geometry)
         addDrawLine("circle(\(vec2String(circle.center)), \(circle.radius))")
     }
 
-    func add<V: Vector2Type>(_ circleArc: CircleArc2<V>, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where V.Scalar: Numeric & CustomStringConvertible {
-        addFileAndLineComment(file: file, line: line)
+    func add<V: Vector2Type>(_ circleArc: CircleArc2<V>, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where V.Scalar: Numeric & CustomStringConvertible {
+        addFileAndLineComment(sourceLocation: sourceLocation)
         addStyleSet(style ?? styling.geometry)
         addDrawLine("arc(\(vec2String(circleArc.center)), \(circleArc.radius), \(circleArc.radius), \(angle2String(circleArc.startAngle)), \(angle2String(circleArc.startAngle + circleArc.sweepAngle)))")
     }
 
-    func add<V: Vector3Type>(_ sphere: Sphere3<V>, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where V.Scalar: Numeric & CustomStringConvertible {
+    func add<V: Vector3Type>(_ sphere: Sphere3<V>, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where V.Scalar: Numeric & CustomStringConvertible {
         is3D = true
 
-        addFileAndLineComment(file: file, line: line)
+        addFileAndLineComment(sourceLocation: sourceLocation)
         addDrawLine(sphere3String(sphere))
     }
 
-    func add<V: Vector2Additive & VectorDivisible>(_ aabb: AABB2<V>, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where V.Scalar: CustomStringConvertible {
-        addFileAndLineComment(file: file, line: line)
+    func add<V: Vector2Additive & VectorDivisible>(_ aabb: AABB2<V>, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where V.Scalar: CustomStringConvertible {
+        addFileAndLineComment(sourceLocation: sourceLocation)
         addStyleSet(style ?? styling.geometry)
         addDrawLine("rect(\(vec2String(aabb.minimum)), \(vec2String(aabb.maximum)))")
     }
 
-    func add<V: Vector3Additive & VectorDivisible>(_ aabb: AABB3<V>, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where V.Scalar: Numeric & CustomStringConvertible {
+    func add<V: Vector3Additive & VectorDivisible>(_ aabb: AABB3<V>, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where V.Scalar: Numeric & CustomStringConvertible {
         is3D = true
 
-        addFileAndLineComment(file: file, line: line)
+        addFileAndLineComment(sourceLocation: sourceLocation)
         addStyleSet(style ?? styling.geometry)
         addDrawLine("push()")
         addDrawLine("translate(\(vec3String(aabb.minimum + aabb.size / 2)))")
@@ -220,10 +228,10 @@ public class P5Printer: BaseP5Printer {
         addDrawLine("pop()")
     }
 
-    func add<R: RectangleType>(_ rectangle: R, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where R.Vector: Vector3Additive & VectorDivisible, R.Vector.Scalar: Numeric & CustomStringConvertible {
+    func add<R: RectangleType>(_ rectangle: R, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where R.Vector: Vector3Additive & VectorDivisible, R.Vector.Scalar: Numeric & CustomStringConvertible {
         is3D = true
 
-        addFileAndLineComment(file: file, line: line)
+        addFileAndLineComment(sourceLocation: sourceLocation)
         addStyleSet(style ?? styling.geometry)
         addDrawLine("push()")
         addDrawLine("translate(\(vec3String(rectangle.location + rectangle.size / 2)))")
@@ -231,10 +239,10 @@ public class P5Printer: BaseP5Printer {
         addDrawLine("pop()")
     }
 
-    func add<V: Vector3Type>(_ torus: Torus3<V>, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where V.Scalar: Real & CustomStringConvertible {
+    func add<V: Vector3Type>(_ torus: Torus3<V>, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where V.Scalar: Real & CustomStringConvertible {
         is3D = true
 
-        addFileAndLineComment(file: file, line: line)
+        addFileAndLineComment(sourceLocation: sourceLocation)
         addStyleSet(style ?? styling.geometry)
 
         addDrawLine("push()")
@@ -254,10 +262,10 @@ public class P5Printer: BaseP5Printer {
         addDrawLine("pop()")
     }
 
-    func add<V: Vector3FloatingPoint>(_ cylinder: Cylinder3<V>, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where V.Scalar: Real & CustomStringConvertible {
+    func add<V: Vector3FloatingPoint>(_ cylinder: Cylinder3<V>, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where V.Scalar: Real & CustomStringConvertible {
         is3D = true
 
-        addFileAndLineComment(file: file, line: line)
+        addFileAndLineComment(sourceLocation: sourceLocation)
         let line = cylinder.asLineSegment
 
         addStyleSet(style ?? styling.geometry)
@@ -279,23 +287,23 @@ public class P5Printer: BaseP5Printer {
         addDrawLine("pop()")
     }
 
-    func add<V: Vector3FloatingPoint>(_ capsule: Capsule3<V>, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where V.Scalar: Real & CustomStringConvertible {
+    func add<V: Vector3FloatingPoint>(_ capsule: Capsule3<V>, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where V.Scalar: Real & CustomStringConvertible {
         is3D = true
 
-        add(Cylinder3(start: capsule.start, end: capsule.end, radius: capsule.radius), style: style, file: file, line: line)
-        add(capsule.startAsSphere, style: style, file: file, line: line)
-        add(capsule.endAsSphere, style: style, file: file, line: line)
+        add(Cylinder3(start: capsule.start, end: capsule.end, radius: capsule.radius), style: style, sourceLocation: sourceLocation)
+        add(capsule.startAsSphere, style: style, sourceLocation: sourceLocation)
+        add(capsule.endAsSphere, style: style, sourceLocation: sourceLocation)
     }
 
-    func add<V: Vector2Type>(_ pointCloud: PointCloud<V>, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where V.Scalar: Numeric & CustomStringConvertible {
+    func add<V: Vector2Type>(_ pointCloud: PointCloud<V>, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where V.Scalar: Numeric & CustomStringConvertible {
         for point in pointCloud.points {
-            add(point, style: style, file: file, line: line)
+            add(point, style: style, sourceLocation: sourceLocation)
         }
     }
 
-    func add<V: Vector3Type>(_ pointCloud: PointCloud<V>, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where V.Scalar: Numeric & CustomStringConvertible {
+    func add<V: Vector3Type>(_ pointCloud: PointCloud<V>, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where V.Scalar: Numeric & CustomStringConvertible {
         for point in pointCloud.points {
-            add(point, style: style, file: file, line: line)
+            add(point, style: style, sourceLocation: sourceLocation)
         }
     }
 

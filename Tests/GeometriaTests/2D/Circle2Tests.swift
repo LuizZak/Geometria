@@ -1,50 +1,51 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class Circle2Tests: XCTestCase {
-    func testContainsXY() {
+struct Circle2Tests {
+    @Test
+    func containsXY() {
         let sut = makeSut(center: .init(x: 0, y: 1), radius: 2)
 
-        XCTAssertTrue(sut.contains(x: 1, y: 1))
-        XCTAssertTrue(sut.contains(x: 0, y: 1))
-        XCTAssertTrue(sut.contains(x: -1, y: 1))
-        XCTAssertTrue(sut.contains(x: -2, y: 1))
-        XCTAssertTrue(sut.contains(x: 2, y: 1))
-        XCTAssertTrue(sut.contains(x: 0, y: -1))
-        XCTAssertTrue(sut.contains(x: 0, y: 0))
-        XCTAssertTrue(sut.contains(x: 0, y: 3))
+        #expect(sut.contains(x: 1, y: 1))
+        #expect(sut.contains(x: 0, y: 1))
+        #expect(sut.contains(x: -1, y: 1))
+        #expect(sut.contains(x: -2, y: 1))
+        #expect(sut.contains(x: 2, y: 1))
+        #expect(sut.contains(x: 0, y: -1))
+        #expect(sut.contains(x: 0, y: 0))
+        #expect(sut.contains(x: 0, y: 3))
         //
-        XCTAssertFalse(sut.contains(x: -3, y: 1))
-        XCTAssertFalse(sut.contains(x: 3, y: 1))
-        XCTAssertFalse(sut.contains(x: 0, y: 4))
-        XCTAssertFalse(sut.contains(x: 0, y: -3))
+        #expect(!sut.contains(x: -3, y: 1))
+        #expect(!sut.contains(x: 3, y: 1))
+        #expect(!sut.contains(x: 0, y: 4))
+        #expect(!sut.contains(x: 0, y: -3))
     }
 }
 
 // MARK: Vector: Vector2FloatingPoint Conformance
 
 extension Circle2Tests {
-    func testIntersectionWithCircle_noIntersection() {
+    @Test
+    func intersectionWithCircle_noIntersection() {
         let c1 = makeSut(x: 0, y: 0, radius: 1)
         let c2 = makeSut(x: 3, y: 0, radius: 1)
 
-        XCTAssertEqual(c1.intersection(with: c2), .noIntersection)
+        #expect(c1.intersection(with: c2) == .noIntersection)
     }
 
-    func testIntersectionWithCircle_singlePoint() {
+    @Test
+    func intersectionWithCircle_singlePoint() {
         let c1 = makeSut(x: 0, y: 0, radius: 1)
         let c2 = makeSut(x: 2, y: 0, radius: 1)
 
-        XCTAssertEqual(
-            c1.intersection(with: c2),
-            .singlePoint(
+        #expect(c1.intersection(with: c2) == .singlePoint(
                 .init(point: .init(x: 1, y: 0), normal: .init(x: 1, y: 0))
-            )
-        )
+            ))
     }
 
-    func testIntersectionWithCircle_twoPoints() {
+    @Test
+    func intersectionWithCircle_twoPoints() {
         let c1 = makeSut(x: 0, y: 0, radius: 1)
         let c2 = makeSut(x: 2, y: 1, radius: 2)
 
@@ -70,25 +71,28 @@ extension Circle2Tests {
         }
     }
 
-    func testIntersectionWithCircle_contained() {
+    @Test
+    func intersectionWithCircle_contained() {
         let c1 = makeSut(x: 0, y: 0, radius: 1)
         let c2 = makeSut(x: 0, y: 0, radius: 2)
 
-        XCTAssertEqual(c1.intersection(with: c2), .contained)
+        #expect(c1.intersection(with: c2) == .contained)
     }
 
-    func testIntersectionWithCircle_contains() {
+    @Test
+    func intersectionWithCircle_contains() {
         let c1 = makeSut(x: 0, y: 0, radius: 2)
         let c2 = makeSut(x: 0, y: 0, radius: 1)
 
-        XCTAssertEqual(c1.intersection(with: c2), .contains)
+        #expect(c1.intersection(with: c2) == .contains)
     }
 }
 
 // MARK: Vector: Vector2Real Conformance
 
 extension Circle2Tests {
-    func testTangentsTo() {
+    @Test
+    func tangentsTo() {
         let circle = makeSut(x: 0, y: 0, radius: 200)
         let point = Vector2D(x: 300, y: 100)
 
@@ -109,7 +113,8 @@ extension Circle2Tests {
         }
     }
 
-    func testOuterTangentsTo() {
+    @Test
+    func outerTangentsTo() {
         let c1 = makeSut(x: -100, y: 0, radius: 100)
         let c2 = makeSut(x: 100, y: 25, radius: 75)
 

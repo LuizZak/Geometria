@@ -1,12 +1,13 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class PointProjectablePlaneTypeTests: XCTestCase {
+struct PointProjectablePlaneTypeTests {
     typealias Vector = Vector3D
     typealias Plane = PointNormalPlane<Vector>
     
-    func testSignedDistanceTo_parallelAxisPlane() {
+    @Test
+    func signedDistanceTo_parallelAxisPlane() {
         let sut = Plane(
             point: .init(x: 1, y: 2, z: 3),
             normal: .init(x: 0, y: 0, z: 1)
@@ -15,10 +16,11 @@ class PointProjectablePlaneTypeTests: XCTestCase {
         
         let result = sut.signedDistance(to: point)
         
-        XCTAssertEqual(result, 7)
+        #expect(result == 7)
     }
     
-    func testSignedDistanceTo_parallelAxisPlane_negativeDistance() {
+    @Test
+    func signedDistanceTo_parallelAxisPlane_negativeDistance() {
         let sut = Plane(
             point: .init(x: 1, y: 2, z: 3),
             normal: .init(x: 0, y: 0, z: 1)
@@ -27,10 +29,11 @@ class PointProjectablePlaneTypeTests: XCTestCase {
         
         let result = sut.signedDistance(to: point)
         
-        XCTAssertEqual(result, -7)
+        #expect(result == -7)
     }
     
-    func testSignedDistanceTo_tiltedAxisPlane() {
+    @Test
+    func signedDistanceTo_tiltedAxisPlane() {
         let sut = Plane(
             point: .init(x: 1, y: 2, z: 3),
             normal: .init(x: -1, y: 0, z: 1)
@@ -39,10 +42,11 @@ class PointProjectablePlaneTypeTests: XCTestCase {
         
         let result = sut.signedDistance(to: point)
         
-        XCTAssertEqual(result, 4.949747468305832)
+        #expect(result == 4.949747468305832)
     }
     
-    func testSignedDistanceTo_tiltedAxisPlane_negativeDistance() {
+    @Test
+    func signedDistanceTo_tiltedAxisPlane_negativeDistance() {
         let sut = Plane(
             point: .init(x: 1, y: 2, z: 3),
             normal: .init(x: -1, y: 0, z: 1)
@@ -51,10 +55,11 @@ class PointProjectablePlaneTypeTests: XCTestCase {
         
         let result = sut.signedDistance(to: point)
         
-        XCTAssertEqual(result, -4.949747468305832)
+        #expect(result == -4.949747468305832)
     }
     
-    func testSignedDistanceTo_diagonalPlane() {
+    @Test
+    func signedDistanceTo_diagonalPlane() {
         let sut = Plane(
             point: .init(x: 0, y: 0, z: 0),
             normal: .init(x: 1, y: 0, z: 1)
@@ -63,10 +68,11 @@ class PointProjectablePlaneTypeTests: XCTestCase {
         
         let result = sut.signedDistance(to: point)
         
-        XCTAssertEqual(result, 14.14213562373095)
+        #expect(result == 14.14213562373095)
     }
     
-    func testProjectVector() {
+    @Test
+    func projectVector() {
         let sut = Plane(
             point: .init(x: 0, y: 0, z: 0),
             normal: .init(x: 1, y: 0, z: 1)

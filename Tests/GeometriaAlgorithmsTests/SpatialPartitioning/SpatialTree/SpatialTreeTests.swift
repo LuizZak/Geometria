@@ -1,66 +1,72 @@
-import XCTest
+import Testing
 import Geometria
 
 @testable import GeometriaAlgorithms
 
-class SpatialTreeTests: XCTestCase {
-    func testInitialize_pointCloud() {
+struct SpatialTreeTests {
+    @Test
+    func initialize_pointCloud() {
         let pointCloud = makePointCloud()
 
         let sut = makeSut(pointCloud, maxSubdivisions: 3, maxElementsPerLevelBeforeSplit: 8)
 
-        XCTAssertEqual(Set(sut.elements()), Set(pointCloud))
+        #expect(Set(sut.elements()) == Set(pointCloud))
     }
 
-    func testInitialize_aabbCloud() {
+    @Test
+    func initialize_aabbCloud() {
         let aabbCloud = makeAABBCloud()
 
         let sut = makeSut(aabbCloud, maxSubdivisions: 3, maxElementsPerLevelBeforeSplit: 8)
 
-        XCTAssertEqual(Set(sut.elements()), Set(aabbCloud))
+        #expect(Set(sut.elements()) == Set(aabbCloud))
     }
 
     // MARK: - Querying
 
-    func testQueryPoint_aabbCloud() {
+    @Test
+    func queryPoint_aabbCloud() {
         let aabbCloud = makeAABBCloud()
         let point = Vector2D.zero
         let sut = makeSut(aabbCloud, maxSubdivisions: 4, maxElementsPerLevelBeforeSplit: 8)
         let expected = aabbCloud.filter { $0.contains(point) }
-        XCTAssertEqual(expected.count, 12) // Sanity check
+        #expect(expected.count == 12) // Sanity check
 
         let result = sut.queryPoint(point)
 
-        XCTAssertEqual(Set(result), Set(expected))
+        #expect(Set(result) == Set(expected))
     }
 
-    func testQueryLine_aabbCloud() {
+    @Test
+    func queryLine_aabbCloud() {
         let aabbCloud = makeAABBCloud()
         let line = LineSegment2D(
             start: .zero, end: .init(x: 5, y: 5)
         )
         let sut = makeSut(aabbCloud, maxSubdivisions: 4, maxElementsPerLevelBeforeSplit: 8)
         let expected = aabbCloud.filter { $0.intersects(line: line) }
-        XCTAssertEqual(expected.count, 14) // Sanity check
+        #expect(expected.count == 14) // Sanity check
 
         let result = sut.queryLine(line)
 
-        XCTAssertEqual(Set(result), Set(expected))
+        #expect(Set(result) == Set(expected))
     }
 
-    func testQuery_aabbCloud() {
+    @Test
+    func query_aabbCloud() {
         let aabbCloud = makeAABBCloud()
         let bounds = AABB2D(minimum: .zero, maximum: .init(x: 5, y: 5))
         let sut = makeSut(aabbCloud, maxSubdivisions: 4, maxElementsPerLevelBeforeSplit: 8)
         let expected = aabbCloud.filter { $0.intersects(bounds) }
-        XCTAssertEqual(expected.count, 14) // Sanity check
+        #expect(expected.count == 14) // Sanity check
 
         let result = sut.query(bounds)
 
-        XCTAssertEqual(Set(result), Set(expected))
+        #expect(Set(result) == Set(expected))
     }
 
-    func testQuery_symptomaticLines() {
+    @Test
+    func query_symptomaticLines() {
         func line(_ x0: Double, _ y0: Double, _ x1: Double, _ y1: Double) -> LineSegment2D {
             .init(x1: x0, y1: y0, x2: x1, y2: y1)
         }
@@ -87,13 +93,14 @@ class SpatialTreeTests: XCTestCase {
         for line in lines {
             let results = sut.query(line)
 
-            XCTAssertTrue(results.contains(line), "Expected \(line) to be in \(results)")
+            #expect(results.contains(line), "Expected \(line) to be in \(results)")
         }
     }
 
     // MARK: - Mutation
 
-    func testInsert_pointCloud() {
+    @Test
+    func insert_pointCloud() {
         let pointCloud = makePointCloud()
         var sut = makeSut([] as [Vector2D], maxSubdivisions: 3, maxElementsPerLevelBeforeSplit: 8)
 
@@ -101,11 +108,9 @@ class SpatialTreeTests: XCTestCase {
             sut.insert(point)
         }
 
-        XCTAssertEqual(Set(sut.elements()), Set(pointCloud))
+        #expect(Set(sut.elements()) == Set(pointCloud))
         let paths = sut.root.availableElementPaths()
-        XCTAssertEqual(
-            paths,
-            [
+        #expect(paths == [
                 .element(0),
                 .subdivision(0, .subdivision(0, .element(0))),
                 .subdivision(0, .subdivision(0, .element(1))),
@@ -156,11 +161,11 @@ class SpatialTreeTests: XCTestCase {
                 .subdivision(3, .subdivision(2, .element(5))),
                 .subdivision(3, .subdivision(2, .element(6))),
                 .subdivision(3, .subdivision(3, .element(0))),
-            ]
-        )
+            ])
     }
 
-    func testRemove() throws {
+    @Test
+    func remove() throws {
         let pointCloud = makePointCloud()
         var sut = makeSut(pointCloud, maxSubdivisions: 3, maxElementsPerLevelBeforeSplit: 8)
         let pathsToRemove: [SpatialTree<Vector2D>.ElementPath] = [
@@ -179,111 +184,107 @@ class SpatialTreeTests: XCTestCase {
             sut.remove(at: .init(path: path), collapseEmpty: true)
         }
 
-        XCTAssertEqual(sut.count, 41)
-        let subdivision = try XCTUnwrap(sut.root.subdivisions?[3])
-        XCTAssertNil(subdivision.subdivisions)
+        #expect(sut.count == 41)
+        let subdivision = try #require(sut.root.subdivisions?[3])
+        #expect(subdivision.subdivisions == nil)
     }
 
-    func testRemoveAll() {
+    @Test
+    func removeAll() {
         let pointCloud = makePointCloud()
         var sut = makeSut(pointCloud, maxSubdivisions: 3, maxElementsPerLevelBeforeSplit: 8)
 
         sut.removeAll()
 
-        XCTAssertEqual(sut.elements(), [])
-        XCTAssertNil(sut.root.subdivisions)
+        #expect(sut.elements() == [])
+        #expect(sut.root.subdivisions == nil)
     }
 
     // MARK: - Collection conformance
 
-    func testCollectionConformance_indices() {
+    @Test
+    func collectionConformance_indices() {
         let pointCloud = makePointCloud()
         let sut = makeSut(pointCloud, maxSubdivisions: 3, maxElementsPerLevelBeforeSplit: 8)
         let expected = sut.root.availableElementPaths()
 
         let result = Array(sut.indices)
 
-        XCTAssertEqual(result.map(\.path), expected)
+        #expect(result.map(\.path) == expected)
     }
 
-    func testCollectionConformance_startIndex() {
+    @Test
+    func collectionConformance_startIndex() {
         let pointCloud = makePointCloud()
         let sut = makeSut(pointCloud, maxSubdivisions: 3, maxElementsPerLevelBeforeSplit: 8)
 
-        XCTAssertEqual(sut.startIndex, .init(path: .element(0)))
+        #expect(sut.startIndex == .init(path: .element(0)))
     }
 
-    func testCollectionConformance_endIndex() {
+    @Test
+    func collectionConformance_endIndex() {
         let pointCloud = makePointCloud()
         let sut = makeSut(pointCloud, maxSubdivisions: 3, maxElementsPerLevelBeforeSplit: 8)
 
-        XCTAssertEqual(sut.endIndex, .init(path: .subdivision(4, .element(0))))
+        #expect(sut.endIndex == .init(path: .subdivision(4, .element(0))))
     }
 
-    func testCollectionConformance_indexAfter() {
+    @Test
+    func collectionConformance_indexAfter() {
         let pointCloud = makePointCloud()
         let sut = makeSut(pointCloud, maxSubdivisions: 3, maxElementsPerLevelBeforeSplit: 8)
 
-        XCTAssertEqual(
-            sut.index(after: sut.startIndex),
-            .init(path: .subdivision(0, .subdivision(0, .element(0))))
-        )
+        #expect(sut.index(after: sut.startIndex) == .init(path: .subdivision(0, .subdivision(0, .element(0)))))
     }
 
-    func testCollectionConformance_indexAfter_lastRootSubdivision() {
+    @Test
+    func collectionConformance_indexAfter_lastRootSubdivision() {
         let pointCloud = makePointCloud()
         let sut = makeSut(pointCloud, maxSubdivisions: 3, maxElementsPerLevelBeforeSplit: 8)
 
-        XCTAssertEqual(
-            sut.index(
+        #expect(sut.index(
                 after: .init(path: .subdivision(2, .element(6)))
-            ),
-            .init(path: .subdivision(3, .subdivision(1, .element(0))))
-        )
+            ) == .init(path: .subdivision(3, .subdivision(1, .element(0)))))
     }
 
-    func testCollectionConformance_indexAfter_withinElementCount() {
+    @Test
+    func collectionConformance_indexAfter_withinElementCount() {
         let pointCloud = makePointCloud()
         let sut = makeSut(pointCloud, maxSubdivisions: 3, maxElementsPerLevelBeforeSplit: 8)
 
-        XCTAssertEqual(
-            sut.index(after: .init(path: .subdivision(0, .subdivision(0, .element(0))))),
-            .init(path: .subdivision(0, .subdivision(0, .element(1))))
-        )
+        #expect(sut.index(after: .init(path: .subdivision(0, .subdivision(0, .element(0))))) == .init(path: .subdivision(0, .subdivision(0, .element(1)))))
     }
 
-    func testCollectionConformance_indexAfter_pastEndOfElements() {
+    @Test
+    func collectionConformance_indexAfter_pastEndOfElements() {
         let pointCloud = makePointCloud()
         let sut = makeSut(pointCloud, maxSubdivisions: 3, maxElementsPerLevelBeforeSplit: 8)
 
-        XCTAssertEqual(
-            sut.index(after: .init(path: .subdivision(0, .subdivision(0, .element(1))))),
-            .init(path: .subdivision(0, .subdivision(1, .element(0))))
-        )
+        #expect(sut.index(after: .init(path: .subdivision(0, .subdivision(0, .element(1))))) == .init(path: .subdivision(0, .subdivision(1, .element(0)))))
     }
 
-    func testCollectionConformance_subscript() {
+    @Test
+    func collectionConformance_subscript() {
         let pointCloud = makePointCloud()
         let sut = makeSut(pointCloud, maxSubdivisions: 3, maxElementsPerLevelBeforeSplit: 8)
 
-        XCTAssertEqual(
-            sut[.init(path: .subdivision(0, .subdivision(0, .element(0))))],
-            pointCloud[0]
-        )
+        #expect(sut[.init(path: .subdivision(0, .subdivision(0, .element(0))))] == pointCloud[0])
     }
 
-    func testCollectionConformance_sequenceProtocol() {
+    @Test
+    func collectionConformance_sequenceProtocol() {
         let pointCloud = makePointCloud()
         let sut = makeSut(pointCloud, maxSubdivisions: 3, maxElementsPerLevelBeforeSplit: 8)
 
-        XCTAssertEqual(Set(sut), Set(pointCloud))
+        #expect(Set(sut) == Set(pointCloud))
     }
 
     // MARK: - Performance
 
     #if GEOMETRIA_PERFORMANCE_TESTS
 
-    func testPerformance_initialize_aabbs_100_000_maxSubdivisions_3_maxElementsPerLevelBeforeSplit_10() {
+    @Test
+    func performance_initialize_aabbs_100_000_maxSubdivisions_3_maxElementsPerLevelBeforeSplit_10() {
         let aabbCloud = makeAABBCloud(count: 100_000)
 
         measure {
@@ -291,7 +292,8 @@ class SpatialTreeTests: XCTestCase {
         }
     }
 
-    func testPerformance_queryPoint_aabbs_100_000_maxSubdivisions_3_maxElementsPerLevelBeforeSplit_10() {
+    @Test
+    func performance_queryPoint_aabbs_100_000_maxSubdivisions_3_maxElementsPerLevelBeforeSplit_10() {
         let aabbCloud = makeAABBCloud(count: 100_000)
         let sut = makeSut(aabbCloud, maxSubdivisions: 3, maxElementsPerLevelBeforeSplit: 10)
 
@@ -300,7 +302,8 @@ class SpatialTreeTests: XCTestCase {
         }
     }
 
-    func testPerformance_queryLine_aabbs_100_000_maxSubdivisions_3_maxElementsPerLevelBeforeSplit_10() {
+    @Test
+    func performance_queryLine_aabbs_100_000_maxSubdivisions_3_maxElementsPerLevelBeforeSplit_10() {
         let aabbCloud = makeAABBCloud(count: 100_000)
         let line = LineSegment2D(
             start: .zero, end: .init(x: 5, y: 5)
@@ -312,7 +315,8 @@ class SpatialTreeTests: XCTestCase {
         }
     }
 
-    func testPerformance_query_aabbs_100_000_maxSubdivisions_3_maxElementsPerLevelBeforeSplit_10() {
+    @Test
+    func performance_query_aabbs_100_000_maxSubdivisions_3_maxElementsPerLevelBeforeSplit_10() {
         let aabbCloud = makeAABBCloud(count: 100_000)
         let bounds = AABB2D(minimum: .zero, maximum: .init(x: 5, y: 5))
         let sut = makeSut(aabbCloud, maxSubdivisions: 3, maxElementsPerLevelBeforeSplit: 10)
@@ -322,7 +326,8 @@ class SpatialTreeTests: XCTestCase {
         }
     }
 
-    func testPerformance_copyOnWrite_aabbs_100_000_maxSubdivisions_6_maxElementsPerLevelBeforeSplit_10() {
+    @Test
+    func performance_copyOnWrite_aabbs_100_000_maxSubdivisions_6_maxElementsPerLevelBeforeSplit_10() {
         let aabbCloud = makeAABBCloud(count: 100_000)
         let sut = makeSut(aabbCloud, maxSubdivisions: 3, maxElementsPerLevelBeforeSplit: 10)
 
@@ -332,7 +337,8 @@ class SpatialTreeTests: XCTestCase {
         }
     }
 
-    func testPerformance_remove_aabbs_100_000_maxSubdivisions_6_maxElementsPerLevelBeforeSplit_10() {
+    @Test
+    func performance_remove_aabbs_100_000_maxSubdivisions_6_maxElementsPerLevelBeforeSplit_10() {
         let aabbCloud = makeAABBCloud(count: 100_000)
         let sut = makeSut(aabbCloud, maxSubdivisions: 3, maxElementsPerLevelBeforeSplit: 10)
 
@@ -342,7 +348,8 @@ class SpatialTreeTests: XCTestCase {
         }
     }
 
-    func testPerformance_remove_range_aabbs_100_000_maxSubdivisions_6_maxElementsPerLevelBeforeSplit_10() {
+    @Test
+    func performance_remove_range_aabbs_100_000_maxSubdivisions_6_maxElementsPerLevelBeforeSplit_10() {
         let aabbCloud = makeAABBCloud(count: 100_000)
         let sut = makeSut(aabbCloud, maxSubdivisions: 3, maxElementsPerLevelBeforeSplit: 10)
 

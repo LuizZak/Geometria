@@ -1,18 +1,21 @@
-import XCTest
+import Foundation
+import Testing
 import Geometria
 import TestCommons
 
-class NSphereTests: XCTestCase {
+struct NSphereTests {
     typealias NSphere = Circle2D
     typealias Circle = Circle2<Vector2D>
 
-    func testDescription() {
+    @Test
+    func description() {
         let sut = NSphere(center: .init(x: 0, y: 1), radius: 2)
 
-        XCTAssertEqual(sut.description, "NSphere<Vector2<Double>>(center: Vector2<Double>(x: 0.0, y: 1.0), radius: 2.0)")
+        #expect(sut.description == "NSphere<Vector2<Double>>(center: Vector2<Double>(x: 0.0, y: 1.0), radius: 2.0)")
     }
 
-    func testCodable() throws {
+    @Test
+    func codable() throws {
         let sut = NSphere(center: .init(x: 0, y: 1), radius: 2)
         let encoder = JSONEncoder()
         let decoder = JSONDecoder()
@@ -20,181 +23,182 @@ class NSphereTests: XCTestCase {
         let data = try encoder.encode(sut)
         let result = try decoder.decode(NSphere.self, from: data)
 
-        XCTAssertEqual(sut, result)
+        #expect(sut == result)
     }
 
-    func testInitWithCenterRadius() {
+    @Test
+    func initWithCenterRadius() {
         let sut = NSphere(center: .init(x: 0, y: 1), radius: 2)
 
-        XCTAssertEqual(sut.center, .init(x: 0, y: 1))
-        XCTAssertEqual(sut.radius, 2)
+        #expect(sut.center == .init(x: 0, y: 1))
+        #expect(sut.radius == 2)
     }
 
-    func testInitWithXYRadius() {
+    @Test
+    func initWithXYRadius() {
         let sut = NSphere(x: 0, y: 1, radius: 2)
 
-        XCTAssertEqual(sut.center, .init(x: 0, y: 1))
-        XCTAssertEqual(sut.radius, 2)
+        #expect(sut.center == .init(x: 0, y: 1))
+        #expect(sut.radius == 2)
     }
 
-    func testAsEllipsoid() {
+    @Test
+    func asEllipsoid() {
         let sut = NSphere(x: 1, y: 2, radius: 3)
 
         let result = sut.asEllipsoid
 
-        XCTAssertEqual(result.center, sut.center)
-        XCTAssertEqual(result.radius, .init(repeating: sut.radius))
+        #expect(result.center == sut.center)
+        #expect(result.radius == .init(repeating: sut.radius))
     }
 }
 
 // MARK: BoundableType Conformance
 
 extension NSphereTests {
-    func testBounds() {
+    @Test
+    func bounds() {
         let sut = NSphere(center: .init(x: 0, y: 1), radius: 2)
 
         let result = sut.bounds
 
-        XCTAssertEqual(result.minimum, .init(x: -2, y: -1))
-        XCTAssertEqual(result.maximum, .init(x: 2, y: 3))
+        #expect(result.minimum == .init(x: -2, y: -1))
+        #expect(result.maximum == .init(x: 2, y: 3))
     }
 }
 
 // MARK: Scalar: AdditiveArithmetic Conformance
 
 extension NSphereTests {
-    func testExpandedBy() {
+    @Test
+    func expandedBy() {
         let sut = NSphere(center: .init(x: 0, y: 1), radius: 2)
 
         let result = sut.expanded(by: 3)
 
-        XCTAssertEqual(result.center, .init(x: 0, y: 1))
-        XCTAssertEqual(result.radius, 5)
+        #expect(result.center == .init(x: 0, y: 1))
+        #expect(result.radius == 5)
     }
 }
 
 // MARK: Vector: VectorMultiplicative
 
 extension NSphereTests {
-    func testUnit() {
+    @Test
+    func unit() {
         let sut = NSphere.unit
 
-        XCTAssertEqual(sut.center, .zero)
-        XCTAssertEqual(sut.radius, 1)
+        #expect(sut.center == .zero)
+        #expect(sut.radius == 1)
     }
 }
 
 // MARK: Vector: VectorMultiplicative, Scalar: Comparable Conformance
 
 extension NSphereTests {
-    func testContainsVector() {
+    @Test
+    func containsVector() {
         let sut = NSphere(center: .init(x: 0, y: 1), radius: 2)
 
-        XCTAssertTrue(sut.contains(.init(x: 1, y: 1)))
-        XCTAssertTrue(sut.contains(.init(x: 0, y: 1)))
-        XCTAssertTrue(sut.contains(.init(x: -1, y: 1)))
-        XCTAssertTrue(sut.contains(.init(x: -2, y: 1)))
-        XCTAssertTrue(sut.contains(.init(x: 2, y: 1)))
-        XCTAssertTrue(sut.contains(.init(x: 0, y: -1)))
-        XCTAssertTrue(sut.contains(.init(x: 0, y: 0)))
-        XCTAssertTrue(sut.contains(.init(x: 0, y: 3)))
+        #expect(sut.contains(.init(x: 1, y: 1)))
+        #expect(sut.contains(.init(x: 0, y: 1)))
+        #expect(sut.contains(.init(x: -1, y: 1)))
+        #expect(sut.contains(.init(x: -2, y: 1)))
+        #expect(sut.contains(.init(x: 2, y: 1)))
+        #expect(sut.contains(.init(x: 0, y: -1)))
+        #expect(sut.contains(.init(x: 0, y: 0)))
+        #expect(sut.contains(.init(x: 0, y: 3)))
         //
-        XCTAssertFalse(sut.contains(.init(x: -3, y: 1)))
-        XCTAssertFalse(sut.contains(.init(x: 3, y: 1)))
-        XCTAssertFalse(sut.contains(.init(x: 0, y: 4)))
-        XCTAssertFalse(sut.contains(.init(x: 0, y: -3)))
+        #expect(!sut.contains(.init(x: -3, y: 1)))
+        #expect(!sut.contains(.init(x: 3, y: 1)))
+        #expect(!sut.contains(.init(x: 0, y: 4)))
+        #expect(!sut.contains(.init(x: 0, y: -3)))
     }
 }
 
 // MARK: SignedDistanceMeasurableType Conformance
 
 extension NSphereTests {
-    func testSignedDistanceTo_center() {
+    @Test
+    func signedDistanceTo_center() {
         let sut = NSphere(center: .init(x: 1, y: 2), radius: 3)
 
-        XCTAssertEqual(sut.signedDistance(to: sut.center), -3)
+        #expect(sut.signedDistance(to: sut.center) == -3)
     }
 
-    func testSignedDistanceTo_withinBounds() {
+    @Test
+    func signedDistanceTo_withinBounds() {
         let sut = NSphere(center: .init(x: 1, y: 2), radius: 3)
 
-        XCTAssertEqual(sut.signedDistance(to: .init(x: 3.5, y: 2)), -0.5)
+        #expect(sut.signedDistance(to: .init(x: 3.5, y: 2)) == -0.5)
     }
 
-    func testSignedDistanceTo_onRadius() {
+    @Test
+    func signedDistanceTo_onRadius() {
         let sut = NSphere(center: .init(x: 1, y: 2), radius: 3)
 
-        XCTAssertEqual(sut.signedDistance(to: .init(x: 4, y: 2)), 0.0)
+        #expect(sut.signedDistance(to: .init(x: 4, y: 2)) == 0.0)
     }
 
-    func testSignedDistanceTo_outOfBounds() {
+    @Test
+    func signedDistanceTo_outOfBounds() {
         let sut = NSphere(center: .init(x: 1, y: 2), radius: 3)
 
-        XCTAssertEqual(sut.signedDistance(to: .init(x: 6, y: 2)), 2)
+        #expect(sut.signedDistance(to: .init(x: 6, y: 2)) == 2)
     }
 }
 
 // MARK: ConvexType & PointProjectableType Conformance
 
 extension NSphereTests {
-    func testProjectUnclampedVector_atCenter() {
+    @Test
+    func projectUnclampedVector_atCenter() {
         let sut = Circle(center: .init(x: 1, y: 2), radius: 1)
         let point = Vector2D(x: 1, y: 2)
 
         let result = sut.project(point)
 
-        XCTAssertEqual(
-            result,
-            .init(x: 1.7071067811865475, y: 2.7071067811865475)
-        )
+        #expect(result == .init(x: 1.7071067811865475, y: 2.7071067811865475))
     }
 
-    func testProjectUnclampedVector_fromTop() {
+    @Test
+    func projectUnclampedVector_fromTop() {
         let sut = NSphere(center: .init(x: 1, y: 2), radius: 1)
         let point = Vector2D(x: 1, y: -2)
 
         let result = sut.project(point)
 
-        XCTAssertEqual(
-            result,
-            .init(x: 1.0, y: 1.0)
-        )
+        #expect(result == .init(x: 1.0, y: 1.0))
     }
 
-    func testProjectUnclampedVector_fromRight() {
+    @Test
+    func projectUnclampedVector_fromRight() {
         let sut = NSphere(center: .init(x: 1, y: 2), radius: 1)
         let point = Vector2D(x: 3, y: 2)
 
         let result = sut.project(point)
 
-        XCTAssertEqual(
-            result,
-            .init(x: 2.0, y: 2.0)
-        )
+        #expect(result == .init(x: 2.0, y: 2.0))
     }
 
-    func testProjectUnclampedVector_withinSphere() {
+    @Test
+    func projectUnclampedVector_withinSphere() {
         let sut = NSphere(center: .init(x: 3, y: 5), radius: 2)
         let point = Vector2D(x: 2, y: 4)
 
         let result = sut.project(point)
 
-        XCTAssertEqual(
-            result,
-            .init(x: 1.585786437626905, y: 3.585786437626905)
-        )
+        #expect(result == .init(x: 1.585786437626905, y: 3.585786437626905))
     }
 
-    func testProjectUnclampedVector_outsideSphere() {
+    @Test
+    func projectUnclampedVector_outsideSphere() {
         let sut = NSphere(center: .init(x: 3, y: 5), radius: 2)
         let point = Vector2D(x: 0, y: 0)
 
         let result = sut.project(point)
 
-        XCTAssertEqual(
-            result,
-            .init(x: 1.971008489144947, y: 3.285014148574912)
-        )
+        #expect(result == .init(x: 1.971008489144947, y: 3.285014148574912))
     }
 }
 
@@ -206,122 +210,113 @@ extension NSphereTests {
     typealias DRay2 = Geometria.DirectionalRay2<Vector2D>
     typealias LineSegment2 = Geometria.LineSegment2<Vector2D>
 
-    func testIntersectsLine_2d_originCircle() {
+    @Test
+    func intersectsLine_2d_originCircle() {
         let sut = Circle(center: .zero, radius: 1)
 
         // Horizontal line with Y = -2
-        XCTAssertFalse(
-            sut.intersects(line: Line2(x1: -1, y1: -2, x2: 1, y2: -2))
+        #expect(!sut.intersects(line: Line2(x1: -1, y1: -2, x2: 1, y2: -2))
         )
         // Horizontal line with Y = -1
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line2(x1: -1, y1: -1, x2: 1, y2: -1))
         )
         // Horizontal line with Y = 0
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line2(x1: -1, y1: 0, x2: 1, y2: 0))
         )
         // Horizontal line with Y = 1
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line2(x1: -1, y1: 1, x2: 1, y2: 1))
         )
         // Horizontal line with Y = 2
-        XCTAssertFalse(
-            sut.intersects(line: Line2(x1: -1, y1: 2, x2: 1, y2: 2))
+        #expect(!sut.intersects(line: Line2(x1: -1, y1: 2, x2: 1, y2: 2))
         )
         // Vertical line with X = -2
-        XCTAssertFalse(
-            sut.intersects(line: Line2(x1: -2, y1: -1, x2: -2, y2: 1))
+        #expect(!sut.intersects(line: Line2(x1: -2, y1: -1, x2: -2, y2: 1))
         )
         // Vertical line with X = -1
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line2(x1: -1, y1: -1, x2: -1, y2: 1))
         )
         // Vertical line with X = 0
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line2(x1: 0, y1: -1, x2: 0, y2: 1))
         )
         // Vertical line with X = 1
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line2(x1: 1, y1: -1, x2: 1, y2: 1))
         )
         // Vertical line with X = 2
-        XCTAssertFalse(
-            sut.intersects(line: Line2(x1: 2, y1: -1, x2: 2, y2: 1))
+        #expect(!sut.intersects(line: Line2(x1: 2, y1: -1, x2: 2, y2: 1))
         )
         // Tangential line
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line2(x1: 0, y1: 1, x2: 1, y2: 0))
         )
         // Tangential line, off radii
-        XCTAssertFalse(
-            sut.intersects(line: Line2(x1: 0, y1: 2, x2: 2, y2: 0))
+        #expect(!sut.intersects(line: Line2(x1: 0, y1: 2, x2: 2, y2: 0))
         )
     }
 
-    func testIntersectsLine_2d_offsetCircle() {
+    @Test
+    func intersectsLine_2d_offsetCircle() {
         let sut = Circle(center: .init(x: 2, y: 3), radius: 1)
 
         // Horizontal line with Y = 1
-        XCTAssertFalse(
-            sut.intersects(line: Line2(x1: 0, y1: 1, x2: 4, y2: 1))
-        )
+        #expect(!sut.intersects(line: Line2(x1: 0, y1: 1, x2: 4, y2: 1)))
         // Horizontal line with Y = 2
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line2(x1: 0, y1: 2, x2: 4, y2: 2))
         )
         // Horizontal line with Y = 3
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line2(x1: 0, y1: 3, x2: 4, y2: 3))
         )
         // Horizontal line with Y = 4
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line2(x1: 0, y1: 4, x2: 4, y2: 4))
         )
         // Horizontal line with Y = 5
-        XCTAssertFalse(
-            sut.intersects(line: Line2(x1: 0, y1: 5, x2: 4, y2: 5))
-        )
+        #expect(!sut.intersects(line: Line2(x1: 0, y1: 5, x2: 4, y2: 5)))
         // Vertical line with X = 0
-        XCTAssertFalse(
-            sut.intersects(line: Line2(x1: 0, y1: 0, x2: 0, y2: 4))
-        )
+        #expect(!sut.intersects(line: Line2(x1: 0, y1: 0, x2: 0, y2: 4)))
         // Vertical line with X = 1
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line2(x1: 1, y1: 0, x2: 1, y2: 4))
         )
         // Vertical line with X = 2
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line2(x1: 2, y1: 0, x2: 2, y2: 4))
         )
         // Vertical line with X = 3
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line2(x1: 3, y1: 0, x2: 3, y2: 4))
         )
         // Vertical line with X = 4
-        XCTAssertFalse(
-            sut.intersects(line: Line2(x1: 4, y1: 0, x2: 4, y2: 4))
-        )
+        #expect(!sut.intersects(line: Line2(x1: 4, y1: 0, x2: 4, y2: 4)))
         // Tangential line
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line2(x1: 2, y1: 4, x2: 3, y2: 2))
         )
         // Tangential line, off radii
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line2(x1: 2, y1: 5, x2: 4, y2: 1))
         )
     }
 
     // MARK: Line Intersection
 
-    func testIntersectionWithLine_line_noIntersection() {
+    @Test
+    func intersectionWithLine_line_noIntersection() {
         let sut = Circle(center: .zero, radius: 1)
         let line = Line2(x1: -2, y1: 2, x2: 2, y2: 2)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWithLine_line_tangent() {
+    @Test
+    func intersectionWithLine_line_tangent() {
         let sut = Circle(center: .zero, radius: 1)
         let line = Line2(x1: -2, y1: 1, x2: 2, y2: 1)
 
@@ -337,7 +332,8 @@ extension NSphereTests {
         )
     }
 
-    func testIntersectionWithLine_line_tangent_startsAfterCircle() {
+    @Test
+    func intersectionWithLine_line_tangent_startsAfterCircle() {
         let sut = Circle(center: .zero, radius: 1)
         let line = Line2(x1: 1.1, y1: 1, x2: 5, y2: 1)
 
@@ -353,7 +349,8 @@ extension NSphereTests {
         )
     }
 
-    func testIntersectionWithLine_line_tangent_endsBeforeCircle() {
+    @Test
+    func intersectionWithLine_line_tangent_endsBeforeCircle() {
         let sut = Circle(center: .zero, radius: 1)
         let line = Line2(x1: -4.5, y1: 1, x2: -1, y2: 1)
 
@@ -369,13 +366,12 @@ extension NSphereTests {
         )
     }
 
-    func testIntersectionWithLine_line_across() {
+    @Test
+    func intersectionWithLine_line_across() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 2)
         let line = Line2(x1: -3, y1: 4.5, x2: 5, y2: 4.5)
 
-        XCTAssertEqual(
-            sut.intersection(with: line),
-            .enterExit(
+        #expect(sut.intersection(with: line) == .enterExit(
                 .init(
                     normalizedMagnitude: 0.3346405430584631,
                     point: .init(x: -0.32287565553229536, y: 4.5),
@@ -386,11 +382,11 @@ extension NSphereTests {
                     point: .init(x: 2.322875655532295, y: 4.5),
                     normal: .init(x: -0.6614378277661476, y: -0.7500000000000001)
                 )
-            )
-        )
+            ))
     }
 
-    func testIntersectionWithLine_line_across_startsWithinCircle() {
+    @Test
+    func intersectionWithLine_line_across_startsWithinCircle() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 2)
         let line = Line2(x1: 1, y1: 4.5, x2: 3, y2: 4.5)
 
@@ -411,7 +407,8 @@ extension NSphereTests {
         )
     }
 
-    func testIntersectionWithLine_line_across_endsWithinCircle() {
+    @Test
+    func intersectionWithLine_line_across_endsWithinCircle() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 2)
         let line = Line2(x1: -3, y1: 4.5, x2: 1, y2: 4.5)
 
@@ -432,7 +429,8 @@ extension NSphereTests {
         )
     }
 
-    func testIntersectionWithLine_line_across_startsAndEndsBeforeCircle() {
+    @Test
+    func intersectionWithLine_line_across_startsAndEndsBeforeCircle() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 2)
         let line = Line2(x1: -4, y1: 4.5, x2: -3, y2: 4.5)
 
@@ -453,7 +451,8 @@ extension NSphereTests {
         )
     }
 
-    func testIntersectionWithLine_line_across_startsAndEndsAfterCircle() {
+    @Test
+    func intersectionWithLine_line_across_startsAndEndsAfterCircle() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 2)
         let line = Line2(x1: 4, y1: 4.5, x2: 5, y2: 4.5)
 
@@ -474,7 +473,8 @@ extension NSphereTests {
         )
     }
 
-    func testIntersectionWithLine_line_across_startsAndEndsWithinCircle() {
+    @Test
+    func intersectionWithLine_line_across_startsAndEndsWithinCircle() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 2)
         let line = Line2(x1: 0.5, y1: 4.5, x2: 1.5, y2: 4.5)
 
@@ -495,7 +495,8 @@ extension NSphereTests {
         )
     }
 
-    func testIntersectionWithLine_line_across_centerLine() {
+    @Test
+    func intersectionWithLine_line_across_centerLine() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 1)
         let line = Line2(x1: -2, y1: 3, x2: 2, y2: 3)
 
@@ -518,14 +519,16 @@ extension NSphereTests {
 
     // MARK: Ray Intersection
 
-    func testIntersectionWithLine_ray_noIntersection() {
+    @Test
+    func intersectionWithLine_ray_noIntersection() {
         let sut = Circle(center: .zero, radius: 1)
         let line = Ray2(x1: -2, y1: 2, x2: 2, y2: 2)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWithLine_ray_tangent() {
+    @Test
+    func intersectionWithLine_ray_tangent() {
         let sut = Circle(center: .zero, radius: 1)
         let line = Ray2(x1: -2, y1: 1, x2: 2, y2: 1)
 
@@ -541,14 +544,16 @@ extension NSphereTests {
         )
     }
 
-    func testIntersectionWithLine_ray_tangent_startsAfterCircle() {
+    @Test
+    func intersectionWithLine_ray_tangent_startsAfterCircle() {
         let sut = Circle(center: .zero, radius: 1)
         let line = Ray2(x1: 1.1, y1: 1, x2: 2, y2: 1)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWithLine_ray_tangent_endsBeforeCircle() {
+    @Test
+    func intersectionWithLine_ray_tangent_endsBeforeCircle() {
         let sut = Circle(center: .zero, radius: 1)
         let line = Ray2(x1: -1.5, y1: 1, x2: -1, y2: 1)
 
@@ -564,7 +569,8 @@ extension NSphereTests {
         )
     }
 
-    func testIntersectionWithLine_ray_across() {
+    @Test
+    func intersectionWithLine_ray_across() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 2)
         let line = Ray2(x1: -3, y1: 4.5, x2: 3, y2: 4.5)
 
@@ -585,7 +591,8 @@ extension NSphereTests {
         )
     }
 
-    func testIntersectionWithLine_ray_across_startsWithinCircle() {
+    @Test
+    func intersectionWithLine_ray_across_startsWithinCircle() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 2)
         let line = Ray2(x1: 1, y1: 4.5, x2: 3, y2: 4.5)
 
@@ -601,7 +608,8 @@ extension NSphereTests {
         )
     }
 
-    func testIntersectionWithLine_ray_across_endsWithinCircle() {
+    @Test
+    func intersectionWithLine_ray_across_endsWithinCircle() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 2)
         let line = Ray2(x1: -3, y1: 4.5, x2: 1, y2: 4.5)
 
@@ -622,7 +630,8 @@ extension NSphereTests {
         )
     }
 
-    func testIntersectionWithLine_ray_across_startsAndEndsBeforeCircle() {
+    @Test
+    func intersectionWithLine_ray_across_startsAndEndsBeforeCircle() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 2)
         let line = Ray2(x1: -4, y1: 4.5, x2: -3, y2: 4.5)
 
@@ -643,14 +652,16 @@ extension NSphereTests {
         )
     }
 
-    func testIntersectionWithLine_ray_across_startsAndEndsAfterCircle() {
+    @Test
+    func intersectionWithLine_ray_across_startsAndEndsAfterCircle() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 2)
         let line = Ray2(x1: 4, y1: 4.5, x2: 5, y2: 4.5)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWithLine_ray_across_startsAndEndsWithinCircle() {
+    @Test
+    func intersectionWithLine_ray_across_startsAndEndsWithinCircle() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 2)
         let line = Ray2(x1: 0.5, y1: 4.5, x2: 1.5, y2: 4.5)
 
@@ -666,7 +677,8 @@ extension NSphereTests {
         )
     }
 
-    func testIntersectionWithLine_ray_across_centerLine() {
+    @Test
+    func intersectionWithLine_ray_across_centerLine() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 1)
         let line = Ray2(x1: -2, y1: 3, x2: 2, y2: 3)
 
@@ -689,14 +701,16 @@ extension NSphereTests {
 
     // MARK: Directional Ray Intersection
 
-    func testIntersectionWithLine_dray_noIntersection() {
+    @Test
+    func intersectionWithLine_dray_noIntersection() {
         let sut = Circle(center: .zero, radius: 1)
         let line = DRay2(x1: -2, y1: 2, x2: 2, y2: 2)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWithLine_dray_tangent() {
+    @Test
+    func intersectionWithLine_dray_tangent() {
         let sut = Circle(center: .zero, radius: 1)
         let line = DRay2(x1: -2, y1: 1, x2: 2, y2: 1)
 
@@ -712,14 +726,16 @@ extension NSphereTests {
         )
     }
 
-    func testIntersectionWithLine_dray_tangent_startsAfterCircle() {
+    @Test
+    func intersectionWithLine_dray_tangent_startsAfterCircle() {
         let sut = Circle(center: .zero, radius: 1)
         let line = DRay2(x1: 1.1, y1: 1, x2: 2, y2: 1)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWithLine_dray_tangent_endsBeforeCircle() {
+    @Test
+    func intersectionWithLine_dray_tangent_endsBeforeCircle() {
         let sut = Circle(center: .zero, radius: 1)
         let line = DRay2(x1: -1.5, y1: 1, x2: -1, y2: 1)
 
@@ -735,7 +751,8 @@ extension NSphereTests {
         )
     }
 
-    func testIntersectionWithLine_dray_across() {
+    @Test
+    func intersectionWithLine_dray_across() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 2)
         let line = DRay2(x1: -3, y1: 4.5, x2: 3, y2: 4.5)
 
@@ -756,7 +773,8 @@ extension NSphereTests {
         )
     }
 
-    func testIntersectionWithLine_dray_across_startsWithinCircle() {
+    @Test
+    func intersectionWithLine_dray_across_startsWithinCircle() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 2)
         let line = DRay2(x1: 1, y1: 4.5, x2: 3, y2: 4.5)
 
@@ -772,7 +790,8 @@ extension NSphereTests {
         )
     }
 
-    func testIntersectionWithLine_dray_across_endsWithinCircle() {
+    @Test
+    func intersectionWithLine_dray_across_endsWithinCircle() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 2)
         let line = DRay2(x1: -3, y1: 4.5, x2: 1, y2: 4.5)
 
@@ -793,7 +812,8 @@ extension NSphereTests {
         )
     }
 
-    func testIntersectionWithLine_dray_across_startsAndEndsBeforeCircle() {
+    @Test
+    func intersectionWithLine_dray_across_startsAndEndsBeforeCircle() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 2)
         let line = DRay2(x1: -4, y1: 4.5, x2: -3, y2: 4.5)
 
@@ -814,14 +834,16 @@ extension NSphereTests {
         )
     }
 
-    func testIntersectionWithLine_dray_across_startsAndEndsAfterCircle() {
+    @Test
+    func intersectionWithLine_dray_across_startsAndEndsAfterCircle() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 2)
         let line = DRay2(x1: 4, y1: 4.5, x2: 5, y2: 4.5)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWithLine_dray_across_startsAndEndsWithinCircle() {
+    @Test
+    func intersectionWithLine_dray_across_startsAndEndsWithinCircle() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 2)
         let line = DRay2(x1: 0.5, y1: 4.5, x2: 1.5, y2: 4.5)
 
@@ -837,7 +859,8 @@ extension NSphereTests {
         )
     }
 
-    func testIntersectionWithLine_dray_across_centerLine() {
+    @Test
+    func intersectionWithLine_dray_across_centerLine() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 1)
         let line = DRay2(x1: -2, y1: 3, x2: 2, y2: 3)
 
@@ -860,14 +883,16 @@ extension NSphereTests {
 
     // MARK: Line Segment Intersection
 
-    func testIntersectionWithLine_lineSegment_noIntersection() {
+    @Test
+    func intersectionWithLine_lineSegment_noIntersection() {
         let sut = Circle(center: .zero, radius: 1)
         let line = LineSegment2(x1: -2, y1: 2, x2: 2, y2: 2)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWithLine_lineSegment_tangent() {
+    @Test
+    func intersectionWithLine_lineSegment_tangent() {
         let sut = Circle(center: .zero, radius: 1)
         let line = LineSegment2(x1: -2, y1: 1, x2: 2, y2: 1)
 
@@ -883,21 +908,24 @@ extension NSphereTests {
         )
     }
 
-    func testIntersectionWithLine_lineSegment_tangent_startsAfterCircle() {
+    @Test
+    func intersectionWithLine_lineSegment_tangent_startsAfterCircle() {
         let sut = Circle(center: .zero, radius: 1)
         let line = LineSegment2(x1: 1, y1: 1, x2: 1.5, y2: 1)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWithLine_lineSegment_tangent_endsBeforeCircle() {
+    @Test
+    func intersectionWithLine_lineSegment_tangent_endsBeforeCircle() {
         let sut = Circle(center: .zero, radius: 1)
         let line = LineSegment2(x1: -1.5, y1: 1, x2: -1, y2: 1)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWithLine_lineSegment_across() {
+    @Test
+    func intersectionWithLine_lineSegment_across() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 2)
         let line = LineSegment2(x1: -3, y1: 4.5, x2: 3, y2: 4.5)
 
@@ -918,7 +946,8 @@ extension NSphereTests {
         )
     }
 
-    func testIntersectionWithLine_lineSegment_across_startsWithinCircle() {
+    @Test
+    func intersectionWithLine_lineSegment_across_startsWithinCircle() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 2)
         let line = LineSegment2(x1: 1, y1: 4.5, x2: 3, y2: 4.5)
 
@@ -934,7 +963,8 @@ extension NSphereTests {
         )
     }
 
-    func testIntersectionWithLine_lineSegment_across_endsWithinCircle() {
+    @Test
+    func intersectionWithLine_lineSegment_across_endsWithinCircle() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 2)
         let line = LineSegment2(x1: -3, y1: 4.5, x2: 1, y2: 4.5)
 
@@ -950,28 +980,32 @@ extension NSphereTests {
         )
     }
 
-    func testIntersectionWithLine_lineSegment_across_startsAndEndsBeforeCircle() {
+    @Test
+    func intersectionWithLine_lineSegment_across_startsAndEndsBeforeCircle() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 2)
         let line = LineSegment2(x1: -4, y1: 4.5, x2: -3, y2: 4.5)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWithLine_lineSegment_across_startsAndEndsAfterCircle() {
+    @Test
+    func intersectionWithLine_lineSegment_across_startsAndEndsAfterCircle() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 2)
         let line = LineSegment2(x1: 4, y1: 4.5, x2: 5, y2: 4.5)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWithLine_lineSegment_across_startsAndEndsWithinCircle() {
+    @Test
+    func intersectionWithLine_lineSegment_across_startsAndEndsWithinCircle() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 2)
         let line = LineSegment2(x1: 0.5, y1: 4.5, x2: 1.5, y2: 4.5)
 
         assertEqual(sut.intersection(with: line), .contained)
     }
 
-    func testIntersectionWithLine_lineSegment_across_centerLine() {
+    @Test
+    func intersectionWithLine_lineSegment_across_centerLine() {
         let sut = Circle(center: .init(x: 1, y: 3), radius: 1)
         let line = LineSegment2(x1: -2, y1: 3, x2: 2, y2: 3)
 
@@ -998,110 +1032,102 @@ extension NSphereTests {
     typealias Sphere = Geometria.NSphere<Vector3D>
     typealias Line3 = Geometria.Line3<Vector3D>
 
-    func testIntersectsLine_3d_originSphere() {
+    @Test
+    func intersectsLine_3d_originSphere() {
         let sut = Sphere(center: .zero,
                          radius: 1)
 
         // X plane line with Y = -2, Z = 0
-        XCTAssertFalse(
-            sut.intersects(line: Line3(x1: -1, y1: -2, z1: 0, x2: 1, y2: -2, z2: 0))
-        )
+        #expect(!sut.intersects(line: Line3(x1: -1, y1: -2, z1: 0, x2: 1, y2: -2, z2: 0)))
         // X plane line with Y = -1, Z = 0
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line3(x1: -1, y1: -1, z1: 0, x2: 1, y2: -1, z2: 0))
         )
         // X plane line with Y = 0, Z = 0
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line3(x1: -1, y1: 0, z1: 0, x2: 1, y2: 0, z2: 0))
         )
         // X plane line with Y = 1, Z = 0
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line3(x1: -1, y1: 1, z1: 0, x2: 1, y2: 1, z2: 0))
         )
         // X plane line with Y = 2, Z = 0
-        XCTAssertFalse(
-            sut.intersects(line: Line3(x1: -1, y1: 2, z1: 0, x2: 1, y2: 2, z2: 0))
-        )
+        #expect(!sut.intersects(line: Line3(x1: -1, y1: 2, z1: 0, x2: 1, y2: 2, z2: 0)))
         // X plane line with Y = 0, Z = -1
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line3(x1: -1, y1: 0, z1: -1, x2: 1, y2: 0, z2: -1))
         )
         // X plane line with Y = 0, Z = 1
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line3(x1: -1, y1: 0, z1: 1, x2: 1, y2: 0, z2: 1))
         )
 
         // Y plane line with X = -2, Z = 0
-        XCTAssertFalse(
-            sut.intersects(line: Line3(x1: -2, y1: -1, z1: 0, x2: -2, y2: 1, z2: 0))
-        )
+        #expect(!sut.intersects(line: Line3(x1: -2, y1: -1, z1: 0, x2: -2, y2: 1, z2: 0)))
         // Y plane line with X = -1, Z = 0
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line3(x1: -1, y1: -1, z1: 0, x2: -1, y2: 1, z2: 0))
         )
         // Y plane line with X = 0, Z = 0
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line3(x1: 0, y1: -1, z1: 0, x2: 0, y2: 1, z2: 0))
         )
         // Y plane line with X = 1, Z = 0
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line3(x1: 1, y1: -1, z1: 0, x2: 1, y2: 1, z2: 0))
         )
         // Y plane line with X = 2, Z = 0
-        XCTAssertFalse(
-            sut.intersects(line: Line3(x1: 2, y1: -1, z1: 0, x2: 2, y2: 1, z2: 0))
-        )
+        #expect(!sut.intersects(line: Line3(x1: 2, y1: -1, z1: 0, x2: 2, y2: 1, z2: 0)))
 
         // Tangential line
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line3(x1: 1, y1: 1, z1: 1, x2: -1, y2: -1, z2: -1))
         )
         // Tangential line, off-radii
-        XCTAssertFalse(
-            sut.intersects(line: Line3(x1: 0, y1: 2, z1: 2, x2: 2, y2: 0, z2: -2))
-        )
+        #expect(!sut.intersects(line: Line3(x1: 0, y1: 2, z1: 2, x2: 2, y2: 0, z2: -2)))
     }
 
-    func testIntersectsLine_3d_offsetSphere() {
+    @Test
+    func intersectsLine_3d_offsetSphere() {
         let sut = Sphere(center: .init(x: 2, y: 3, z: 5),
                          radius: 1)
 
         // X plane line with Y = 2, Z = 5
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line3(x1: -1, y1: 2, z1: 5, x2: 1, y2: 2, z2: 5))
         )
         // X plane line with Y = 3, Z = 5
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line3(x1: -1, y1: 3, z1: 5, x2: 1, y2: 3, z2: 5))
         )
         // X plane line with Y = 4, Z = 5
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line3(x1: -1, y1: 4, z1: 5, x2: 1, y2: 4, z2: 5))
         )
         // X plane line with Y = 3, Z = 4
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line3(x1: -1, y1: 3, z1: 4, x2: 1, y2: 3, z2: 4))
         )
         // X plane line with Y = 3, Z = 6
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line3(x1: -1, y1: 3, z1: 6, x2: 1, y2: 3, z2: 6))
         )
 
         // Y plane line with X = 1, Z = 5
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line3(x1: 1, y1: -1, z1: 5, x2: 1, y2: 1, z2: 5))
         )
         // Y plane line with X = 2, Z = 5
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line3(x1: 2, y1: -1, z1: 5, x2: 2, y2: 1, z2: 5))
         )
         // Y plane line with X = 3, Z = 5
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line3(x1: 3, y1: -1, z1: 5, x2: 3, y2: 1, z2: 5))
         )
 
         // Tangential line
-        XCTAssertTrue(
+        #expect(
             sut.intersects(line: Line3(x1: 3, y1: 4, z1: 6, x2: 1, y2: 2, z2: 4))
         )
     }

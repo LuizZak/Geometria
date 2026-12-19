@@ -1,374 +1,409 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class Matrix3x2Tests: XCTestCase {
+struct Matrix3x2Tests {
     typealias Matrix = Matrix3x2D
 
-    func testIdentity() {
-        XCTAssertEqual(Matrix.identity.m11, 1)
-        XCTAssertEqual(Matrix.identity.m12, 0)
-        XCTAssertEqual(Matrix.identity.m21, 0)
-        XCTAssertEqual(Matrix.identity.m22, 1)
-        XCTAssertEqual(Matrix.identity.m31, 0)
-        XCTAssertEqual(Matrix.identity.m32, 0)
+    @Test
+    func identity() {
+        #expect(Matrix.identity.m11 == 1)
+        #expect(Matrix.identity.m12 == 0)
+        #expect(Matrix.identity.m21 == 0)
+        #expect(Matrix.identity.m22 == 1)
+        #expect(Matrix.identity.m31 == 0)
+        #expect(Matrix.identity.m32 == 0)
     }
 
-    func testRow1() {
+    @Test
+    func row1() {
         let sut = makeSut()
 
-        XCTAssertEqual(sut.row1, [1, 2])
+        #expect(sut.row1 == [1, 2])
     }
 
-    func testRow2() {
+    @Test
+    func row2() {
         let sut = makeSut()
 
-        XCTAssertEqual(sut.row2, [3, 4])
+        #expect(sut.row2 == [3, 4])
     }
 
-    func testRow3() {
+    @Test
+    func row3() {
         let sut = makeSut()
 
-        XCTAssertEqual(sut.row3, [5, 6])
+        #expect(sut.row3 == [5, 6])
     }
 
-    func testColumn1() {
+    @Test
+    func column1() {
         let sut = makeSut()
 
-        XCTAssertEqual(sut.column1, [1, 3, 5])
+        #expect(sut.column1 == [1, 3, 5])
     }
 
-    func testColumn2() {
+    @Test
+    func column2() {
         let sut = makeSut()
 
-        XCTAssertEqual(sut.column2, [2, 4, 6])
+        #expect(sut.column2 == [2, 4, 6])
     }
 
-    func testTranslationVector() {
+    @Test
+    func translationVector() {
         let sut = makeSut()
 
-        XCTAssertEqual(sut.translationVector, .init(x: 5, y: 6))
+        #expect(sut.translationVector == .init(x: 5, y: 6))
     }
 
-    func testScaleVector() {
+    @Test
+    func scaleVector() {
         let sut = makeSut()
 
-        XCTAssertEqual(sut.scaleVector, .init(x: 1, y: 4))
+        #expect(sut.scaleVector == .init(x: 1, y: 4))
     }
 
-    func testIsIdentity() {
+    @Test
+    func isIdentity() {
         let sut = makeSut()
 
-        XCTAssertFalse(sut.isIdentity)
-        XCTAssertTrue(Matrix.identity.isIdentity)
+        #expect(!sut.isIdentity)
+        #expect(Matrix.identity.isIdentity)
     }
 
-    func testSubscriptIndex() {
+    @Test
+    func subscriptIndex() {
         let sut = makeSut()
 
-        XCTAssertEqual(sut[index: 0], sut.m11)
-        XCTAssertEqual(sut[index: 1], sut.m12)
-        XCTAssertEqual(sut[index: 2], sut.m21)
-        XCTAssertEqual(sut[index: 3], sut.m22)
-        XCTAssertEqual(sut[index: 4], sut.m31)
-        XCTAssertEqual(sut[index: 5], sut.m32)
+        #expect(sut[index: 0] == sut.m11)
+        #expect(sut[index: 1] == sut.m12)
+        #expect(sut[index: 2] == sut.m21)
+        #expect(sut[index: 3] == sut.m22)
+        #expect(sut[index: 4] == sut.m31)
+        #expect(sut[index: 5] == sut.m32)
     }
 
-    func testSubscriptRowColumn() {
+    @Test
+    func subscriptRowColumn() {
         let sut = makeSut()
 
-        XCTAssertEqual(sut[column: 0, row: 0], sut.m11)
-        XCTAssertEqual(sut[column: 1, row: 0], sut.m12)
-        XCTAssertEqual(sut[column: 0, row: 1], sut.m21)
-        XCTAssertEqual(sut[column: 1, row: 1], sut.m22)
-        XCTAssertEqual(sut[column: 0, row: 2], sut.m31)
-        XCTAssertEqual(sut[column: 1, row: 2], sut.m32)
+        #expect(sut[column: 0, row: 0] == sut.m11)
+        #expect(sut[column: 1, row: 0] == sut.m12)
+        #expect(sut[column: 0, row: 1] == sut.m21)
+        #expect(sut[column: 1, row: 1] == sut.m22)
+        #expect(sut[column: 0, row: 2] == sut.m31)
+        #expect(sut[column: 1, row: 2] == sut.m32)
     }
 
-    func testDescription() {
+    @Test
+    func description() {
         let sut = makeSut()
 
-        XCTAssertEqual(
-            sut.description,
-            "[M11:1.0 M12:2.0] [M21:3.0 M22:4.0] [M31:5.0 M32:6.0]"
-        )
+        #expect(sut.description == "[M11:1.0 M12:2.0] [M21:3.0 M22:4.0] [M31:5.0 M32:6.0]")
     }
 
-    func testInitWithValue() {
+    @Test
+    func initWithValue() {
         let sut = Matrix(value: 1)
 
-        XCTAssertEqual(sut.m11, 1)
-        XCTAssertEqual(sut.m12, 1)
-        XCTAssertEqual(sut.m21, 1)
-        XCTAssertEqual(sut.m22, 1)
-        XCTAssertEqual(sut.m31, 1)
-        XCTAssertEqual(sut.m32, 1)
+        #expect(sut.m11 == 1)
+        #expect(sut.m12 == 1)
+        #expect(sut.m21 == 1)
+        #expect(sut.m22 == 1)
+        #expect(sut.m31 == 1)
+        #expect(sut.m32 == 1)
     }
 
-    func testInitWithValues() {
+    @Test
+    func initWithValues() {
         let sut = Matrix(values: [
             1, 2,
             3, 4,
             5, 6
         ])
 
-        XCTAssertEqual(sut.m11, 1)
-        XCTAssertEqual(sut.m12, 2)
-        XCTAssertEqual(sut.m21, 3)
-        XCTAssertEqual(sut.m22, 4)
-        XCTAssertEqual(sut.m31, 5)
-        XCTAssertEqual(sut.m32, 6)
+        #expect(sut.m11 == 1)
+        #expect(sut.m12 == 2)
+        #expect(sut.m21 == 3)
+        #expect(sut.m22 == 4)
+        #expect(sut.m31 == 5)
+        #expect(sut.m32 == 6)
     }
 
-    func testToArray() {
+    @Test
+    func toArray() {
         let sut = makeSut()
 
-        XCTAssertEqual(sut.toArray(), [1, 2, 3, 4, 5, 6])
+        #expect(sut.toArray() == [1, 2, 3, 4, 5, 6])
     }
 
-    func testDeterminant() {
+    @Test
+    func determinant() {
         let sut = makeSut()
 
-        XCTAssertEqual(sut.determinant(), -2)
+        #expect(sut.determinant() == -2)
     }
 
-    func testInverted() {
+    @Test
+    func inverted() {
         let result = makeSut().inverted()
 
-        XCTAssertEqual(result.m11, -2)
-        XCTAssertEqual(result.m12, 1)
-        XCTAssertEqual(result.m21, 1.5)
-        XCTAssertEqual(result.m22, -0.5)
-        XCTAssertEqual(result.m31, 1)
-        XCTAssertEqual(result.m32, -2)
+        #expect(result.m11 == -2)
+        #expect(result.m12 == 1)
+        #expect(result.m21 == 1.5)
+        #expect(result.m22 == -0.5)
+        #expect(result.m31 == 1)
+        #expect(result.m32 == -2)
     }
 
-    func testAdd() {
+    @Test
+    func add() {
         let result = Matrix.add(makeSut(), makeSut())
 
-        XCTAssertEqual(result.m11, 2)
-        XCTAssertEqual(result.m12, 4)
-        XCTAssertEqual(result.m21, 6)
-        XCTAssertEqual(result.m22, 8)
-        XCTAssertEqual(result.m31, 10)
-        XCTAssertEqual(result.m32, 12)
+        #expect(result.m11 == 2)
+        #expect(result.m12 == 4)
+        #expect(result.m21 == 6)
+        #expect(result.m22 == 8)
+        #expect(result.m31 == 10)
+        #expect(result.m32 == 12)
     }
 
-    func testSubtract() {
+    @Test
+    func subtract() {
         let result = Matrix.subtract(makeSut(), makeSut())
 
-        XCTAssertEqual(result.m11, 0)
-        XCTAssertEqual(result.m12, 0)
-        XCTAssertEqual(result.m21, 0)
-        XCTAssertEqual(result.m22, 0)
-        XCTAssertEqual(result.m31, 0)
-        XCTAssertEqual(result.m32, 0)
+        #expect(result.m11 == 0)
+        #expect(result.m12 == 0)
+        #expect(result.m21 == 0)
+        #expect(result.m22 == 0)
+        #expect(result.m31 == 0)
+        #expect(result.m32 == 0)
     }
 
-    func testMultiplyScalar() {
+    @Test
+    func multiplyScalar() {
         let result = Matrix.multiply(makeSut(), 3)
 
-        XCTAssertEqual(result.m11, 3)
-        XCTAssertEqual(result.m12, 6)
-        XCTAssertEqual(result.m21, 9)
-        XCTAssertEqual(result.m22, 12)
-        XCTAssertEqual(result.m31, 15)
-        XCTAssertEqual(result.m32, 18)
+        #expect(result.m11 == 3)
+        #expect(result.m12 == 6)
+        #expect(result.m21 == 9)
+        #expect(result.m22 == 12)
+        #expect(result.m31 == 15)
+        #expect(result.m32 == 18)
     }
 
-    func testMultiplyMatrix() {
+    @Test
+    func multiplyMatrix() {
         let result = Matrix.multiply(makeSut(), makeSut())
 
-        XCTAssertEqual(result.m11, 7)
-        XCTAssertEqual(result.m12, 10)
-        XCTAssertEqual(result.m21, 15)
-        XCTAssertEqual(result.m22, 22)
-        XCTAssertEqual(result.m31, 28)
-        XCTAssertEqual(result.m32, 40)
+        #expect(result.m11 == 7)
+        #expect(result.m12 == 10)
+        #expect(result.m21 == 15)
+        #expect(result.m22 == 22)
+        #expect(result.m31 == 28)
+        #expect(result.m32 == 40)
     }
 
-    func testDivideScalar() {
+    @Test
+    func divideScalar() {
         let result = Matrix.divide(makeSut(), 3)
 
-        XCTAssertEqual(result.m11, 0.3333333333333333, accuracy: 1e-15)
-        XCTAssertEqual(result.m12, 0.6666666666666666, accuracy: 1e-15)
-        XCTAssertEqual(result.m21, 1.0, accuracy: 1e-15)
-        XCTAssertEqual(result.m22, 1.3333333333333333, accuracy: 1e-15)
-        XCTAssertEqual(result.m31, 1.6666666666666665, accuracy: 1e-15)
-        XCTAssertEqual(result.m32, 2.0, accuracy: 1e-15)
+        #expect(abs(result.m11 - 0.3333333333333333) <= 1e-15)
+        #expect(abs(result.m12 - 0.6666666666666666) <= 1e-15)
+        #expect(abs(result.m21 - 1.0) <= 1e-15)
+        #expect(abs(result.m22 - 1.3333333333333333) <= 1e-15)
+        #expect(abs(result.m31 - 1.6666666666666665) <= 1e-15)
+        #expect(abs(result.m32 - 2.0) <= 1e-15)
     }
 
-    func testDivideMatrix() {
+    @Test
+    func divideMatrix() {
         let result = Matrix.divide(makeSut(), makeSut())
 
-        XCTAssertEqual(result.m11, 1)
-        XCTAssertEqual(result.m12, 1)
-        XCTAssertEqual(result.m21, 1)
-        XCTAssertEqual(result.m22, 1)
-        XCTAssertEqual(result.m31, 1)
-        XCTAssertEqual(result.m32, 1)
+        #expect(result.m11 == 1)
+        #expect(result.m12 == 1)
+        #expect(result.m21 == 1)
+        #expect(result.m22 == 1)
+        #expect(result.m31 == 1)
+        #expect(result.m32 == 1)
     }
 
-    func testNegate() {
+    @Test
+    func negate() {
         let result = Matrix.negate(makeSut())
 
-        XCTAssertEqual(result.m11, -1)
-        XCTAssertEqual(result.m12, -2)
-        XCTAssertEqual(result.m21, -3)
-        XCTAssertEqual(result.m22, -4)
-        XCTAssertEqual(result.m31, -5)
-        XCTAssertEqual(result.m32, -6)
+        #expect(result.m11 == -1)
+        #expect(result.m12 == -2)
+        #expect(result.m21 == -3)
+        #expect(result.m22 == -4)
+        #expect(result.m31 == -5)
+        #expect(result.m32 == -6)
     }
 
-    func testLerp_0() {
+    @Test
+    func lerp_0() {
         let start = makeSut()
         let end = makePrimesSut()
 
         let result = Matrix.lerp(start: start, end: end, amount: 0)
 
-        XCTAssertEqual(result, start)
+        #expect(result == start)
     }
 
-    func testLerp_1() {
+    @Test
+    func lerp_1() {
         let start = makeSut()
         let end = makePrimesSut()
 
         let result = Matrix.lerp(start: start, end: end, amount: 1)
 
-        XCTAssertEqual(result, end)
+        #expect(result == end)
     }
 
-    func testLerp() {
+    @Test
+    func lerp() {
         let start = makeSut()
         let end = makePrimesSut()
 
         let result = Matrix.lerp(start: start, end: end, amount: 0.5)
 
-        XCTAssertEqual(result.m11, 1.5, accuracy: 1e-15)
-        XCTAssertEqual(result.m12, 2.5, accuracy: 1e-15)
-        XCTAssertEqual(result.m21, 4, accuracy: 1e-15)
-        XCTAssertEqual(result.m22, 5.5, accuracy: 1e-15)
-        XCTAssertEqual(result.m31, 8, accuracy: 1e-15)
-        XCTAssertEqual(result.m32, 9.5, accuracy: 1e-15)
+        #expect(abs(result.m11 - 1.5) <= 1e-15)
+        #expect(abs(result.m12 - 2.5) <= 1e-15)
+        #expect(abs(result.m21 - 4) <= 1e-15)
+        #expect(abs(result.m22 - 5.5) <= 1e-15)
+        #expect(abs(result.m31 - 8) <= 1e-15)
+        #expect(abs(result.m32 - 9.5) <= 1e-15)
     }
 
-    func testLerp_negative() {
+    @Test
+    func lerp_negative() {
         let start = makeSut()
         let end = makePrimesSut()
 
         let result = Matrix.lerp(start: start, end: end, amount: -1)
 
-        XCTAssertEqual(result.m11, 0)
-        XCTAssertEqual(result.m12, 1)
-        XCTAssertEqual(result.m21, 1)
-        XCTAssertEqual(result.m22, 1)
-        XCTAssertEqual(result.m31, -1)
-        XCTAssertEqual(result.m32, -1)
+        #expect(result.m11 == 0)
+        #expect(result.m12 == 1)
+        #expect(result.m21 == 1)
+        #expect(result.m22 == 1)
+        #expect(result.m31 == -1)
+        #expect(result.m32 == -1)
     }
 
-    func testLerp_positivePast1() {
+    @Test
+    func lerp_positivePast1() {
         let start = makeSut()
         let end = makePrimesSut()
 
         let result = Matrix.lerp(start: start, end: end, amount: 2)
 
-        XCTAssertEqual(result.m11, 3)
-        XCTAssertEqual(result.m12, 4)
-        XCTAssertEqual(result.m21, 7)
-        XCTAssertEqual(result.m22, 10)
-        XCTAssertEqual(result.m31, 17)
-        XCTAssertEqual(result.m32, 20)
+        #expect(result.m11 == 3)
+        #expect(result.m12 == 4)
+        #expect(result.m21 == 7)
+        #expect(result.m22 == 10)
+        #expect(result.m31 == 17)
+        #expect(result.m32 == 20)
     }
 
-    func testScalingVector() {
+    @Test
+    func scalingVector() {
         let sut = Matrix.scaling(scale: .init(x: 2, y: 3))
 
-        XCTAssertEqual(sut.m11, 2)
-        XCTAssertEqual(sut.m12, 0)
-        XCTAssertEqual(sut.m21, 0)
-        XCTAssertEqual(sut.m22, 3)
-        XCTAssertEqual(sut.m31, 0)
-        XCTAssertEqual(sut.m32, 0)
+        #expect(sut.m11 == 2)
+        #expect(sut.m12 == 0)
+        #expect(sut.m21 == 0)
+        #expect(sut.m22 == 3)
+        #expect(sut.m31 == 0)
+        #expect(sut.m32 == 0)
     }
 
-    func testScalingXY() {
+    @Test
+    func scalingXY() {
         let sut = Matrix.scaling(x: 2, y: 3)
 
-        XCTAssertEqual(sut.m11, 2)
-        XCTAssertEqual(sut.m12, 0)
-        XCTAssertEqual(sut.m21, 0)
-        XCTAssertEqual(sut.m22, 3)
-        XCTAssertEqual(sut.m31, 0)
-        XCTAssertEqual(sut.m32, 0)
+        #expect(sut.m11 == 2)
+        #expect(sut.m12 == 0)
+        #expect(sut.m21 == 0)
+        #expect(sut.m22 == 3)
+        #expect(sut.m31 == 0)
+        #expect(sut.m32 == 0)
     }
 
-    func testScalingScalar() {
+    @Test
+    func scalingScalar() {
         let sut = Matrix.scaling(scale: 2)
 
-        XCTAssertEqual(sut.m11, 2)
-        XCTAssertEqual(sut.m12, 0)
-        XCTAssertEqual(sut.m21, 0)
-        XCTAssertEqual(sut.m22, 2)
-        XCTAssertEqual(sut.m31, 0)
-        XCTAssertEqual(sut.m32, 0)
+        #expect(sut.m11 == 2)
+        #expect(sut.m12 == 0)
+        #expect(sut.m21 == 0)
+        #expect(sut.m22 == 2)
+        #expect(sut.m31 == 0)
+        #expect(sut.m32 == 0)
     }
 
-    func testScalingXYCenter() {
+    @Test
+    func scalingXYCenter() {
         let sut = Matrix.scaling(x: 2, y: 3, center: .init(x: 4, y: 5))
 
-        XCTAssertEqual(sut.m11, 2)
-        XCTAssertEqual(sut.m12, 0)
-        XCTAssertEqual(sut.m21, 0)
-        XCTAssertEqual(sut.m22, 3)
-        XCTAssertEqual(sut.m31, -4)
-        XCTAssertEqual(sut.m32, -10)
+        #expect(sut.m11 == 2)
+        #expect(sut.m12 == 0)
+        #expect(sut.m21 == 0)
+        #expect(sut.m22 == 3)
+        #expect(sut.m31 == -4)
+        #expect(sut.m32 == -10)
     }
 
-    func testRotationAngle() {
+    @Test
+    func rotationAngle() {
         let sut = Matrix.rotation(angle: Angle<Double>.pi / 2.0)
 
-        XCTAssertEqual(sut.m11, 0, accuracy: 1e-15)
-        XCTAssertEqual(sut.m12, 1, accuracy: 1e-15)
-        XCTAssertEqual(sut.m21, -1, accuracy: 1e-15)
-        XCTAssertEqual(sut.m22, 0, accuracy: 1e-15)
-        XCTAssertEqual(sut.m31, 0, accuracy: 1e-15)
-        XCTAssertEqual(sut.m32, 0, accuracy: 1e-15)
+        #expect(abs(sut.m11 - 0) <= 1e-15)
+        #expect(abs(sut.m12 - 1) <= 1e-15)
+        #expect(abs(sut.m21 - -1) <= 1e-15)
+        #expect(abs(sut.m22 - 0) <= 1e-15)
+        #expect(abs(sut.m31 - 0) <= 1e-15)
+        #expect(abs(sut.m32 - 0) <= 1e-15)
     }
 
-    func testRotationAngleCenter() {
+    @Test
+    func rotationAngleCenter() {
         let sut = Matrix.rotation(angle: Angle<Double>.pi / 2.0, center: .init(x: 2, y: 3))
 
-        XCTAssertEqual(sut.m11, 0, accuracy: 1e-15)
-        XCTAssertEqual(sut.m12, 1, accuracy: 1e-15)
-        XCTAssertEqual(sut.m21, -1, accuracy: 1e-15)
-        XCTAssertEqual(sut.m22, 0, accuracy: 1e-15)
-        XCTAssertEqual(sut.m31, 5, accuracy: 1e-15)
-        XCTAssertEqual(sut.m32, 1, accuracy: 1e-15)
+        #expect(abs(sut.m11 - 0) <= 1e-15)
+        #expect(abs(sut.m12 - 1) <= 1e-15)
+        #expect(abs(sut.m21 - -1) <= 1e-15)
+        #expect(abs(sut.m22 - 0) <= 1e-15)
+        #expect(abs(sut.m31 - 5) <= 1e-15)
+        #expect(abs(sut.m32 - 1) <= 1e-15)
     }
 
-    func testTranslationByVector() {
+    @Test
+    func translationByVector() {
         let sut = Matrix.translation(.init(x: 2, y: 3))
 
-        XCTAssertEqual(sut.m11, 1)
-        XCTAssertEqual(sut.m12, 0)
-        XCTAssertEqual(sut.m21, 0)
-        XCTAssertEqual(sut.m22, 1)
-        XCTAssertEqual(sut.m31, 2)
-        XCTAssertEqual(sut.m32, 3)
+        #expect(sut.m11 == 1)
+        #expect(sut.m12 == 0)
+        #expect(sut.m21 == 0)
+        #expect(sut.m22 == 1)
+        #expect(sut.m31 == 2)
+        #expect(sut.m32 == 3)
     }
 
-    func testTranslationByXY() {
+    @Test
+    func translationByXY() {
         let sut = Matrix.translation(x: 2, y: 3)
 
-        XCTAssertEqual(sut.m11, 1)
-        XCTAssertEqual(sut.m12, 0)
-        XCTAssertEqual(sut.m21, 0)
-        XCTAssertEqual(sut.m22, 1)
-        XCTAssertEqual(sut.m31, 2)
-        XCTAssertEqual(sut.m32, 3)
+        #expect(sut.m11 == 1)
+        #expect(sut.m12 == 0)
+        #expect(sut.m21 == 0)
+        #expect(sut.m22 == 1)
+        #expect(sut.m31 == 2)
+        #expect(sut.m32 == 3)
     }
 
-    func testTransformation() {
+    @Test
+    func transformation() {
         let sut = Matrix
             .transformation(
                 xScale: 2,
@@ -378,172 +413,188 @@ class Matrix3x2Tests: XCTestCase {
                 yOffset: 5
             )
 
-        XCTAssertEqual(sut.m11, 0, accuracy: 1e-15)
-        XCTAssertEqual(sut.m12, 2, accuracy: 1e-15)
-        XCTAssertEqual(sut.m21, -3, accuracy: 1e-15)
-        XCTAssertEqual(sut.m22, 0, accuracy: 1e-15)
-        XCTAssertEqual(sut.m31, 4, accuracy: 1e-15)
-        XCTAssertEqual(sut.m32, 5, accuracy: 1e-15)
+        #expect(abs(sut.m11 - 0) <= 1e-15)
+        #expect(abs(sut.m12 - 2) <= 1e-15)
+        #expect(abs(sut.m21 - -3) <= 1e-15)
+        #expect(abs(sut.m22 - 0) <= 1e-15)
+        #expect(abs(sut.m31 - 4) <= 1e-15)
+        #expect(abs(sut.m32 - 5) <= 1e-15)
     }
 
-    func testTransformPoint() {
+    @Test
+    func transformPoint() {
         let sut = makeTransformSut()
 
         let result = Matrix.transformPoint(matrix: sut, point: .init(x: 13, y: 17))
 
-        XCTAssertEqual(result.x, -47, accuracy: 1e-15)
-        XCTAssertEqual(result.y, 31, accuracy: 1e-14)
+        #expect(abs(result.x - -47) <= 1e-15)
+        #expect(abs(result.y - 31) <= 1e-14)
     }
 
-    func testSkew() {
+    @Test
+    func skew() {
         let sut = Matrix.skew(angleX: Double.pi / 4, angleY: -Double.pi / 4)
 
-        XCTAssertEqual(sut.m11, 1, accuracy: 1e-15)
-        XCTAssertEqual(sut.m12, 1, accuracy: 1e-15)
-        XCTAssertEqual(sut.m21, -1, accuracy: 1e-15)
-        XCTAssertEqual(sut.m22, 1, accuracy: 1e-15)
-        XCTAssertEqual(sut.m31, 0, accuracy: 1e-15)
-        XCTAssertEqual(sut.m32, 0, accuracy: 1e-15)
+        #expect(abs(sut.m11 - 1) <= 1e-15)
+        #expect(abs(sut.m12 - 1) <= 1e-15)
+        #expect(abs(sut.m21 - -1) <= 1e-15)
+        #expect(abs(sut.m22 - 1) <= 1e-15)
+        #expect(abs(sut.m31 - 0) <= 1e-15)
+        #expect(abs(sut.m32 - 0) <= 1e-15)
     }
 
-    func testInvert() {
+    @Test
+    func invert() {
         let result = Matrix.invert(makeSut())
 
-        XCTAssertEqual(result.m11, -2)
-        XCTAssertEqual(result.m12, 1)
-        XCTAssertEqual(result.m21, 1.5)
-        XCTAssertEqual(result.m22, -0.5)
-        XCTAssertEqual(result.m31, 1)
-        XCTAssertEqual(result.m32, -2)
+        #expect(result.m11 == -2)
+        #expect(result.m12 == 1)
+        #expect(result.m21 == 1.5)
+        #expect(result.m22 == -0.5)
+        #expect(result.m31 == 1)
+        #expect(result.m32 == -2)
     }
 
-    func testInvert_zeroDeterminant() {
+    @Test
+    func invert_zeroDeterminant() {
         let sut = Matrix3x2(m11: 0, m12: 0, m21: 0, m22: 0, m31: 0, m32: 0)
 
-        XCTAssertEqual(sut.inverted(), .identity)
+        #expect(sut.inverted() == .identity)
     }
 
-    func testAdd_operator() {
+    @Test
+    func add_operator() {
         let result = makeSut() + makeSut()
 
-        XCTAssertEqual(result.m11, 2)
-        XCTAssertEqual(result.m12, 4)
-        XCTAssertEqual(result.m21, 6)
-        XCTAssertEqual(result.m22, 8)
-        XCTAssertEqual(result.m31, 10)
-        XCTAssertEqual(result.m32, 12)
+        #expect(result.m11 == 2)
+        #expect(result.m12 == 4)
+        #expect(result.m21 == 6)
+        #expect(result.m22 == 8)
+        #expect(result.m31 == 10)
+        #expect(result.m32 == 12)
     }
 
-    func testAssert_operator() {
+    @Test
+    func assert_operator() {
         let result = +makeSut()
 
-        XCTAssertEqual(result.m11, 1)
-        XCTAssertEqual(result.m12, 2)
-        XCTAssertEqual(result.m21, 3)
-        XCTAssertEqual(result.m22, 4)
-        XCTAssertEqual(result.m31, 5)
-        XCTAssertEqual(result.m32, 6)
+        #expect(result.m11 == 1)
+        #expect(result.m12 == 2)
+        #expect(result.m21 == 3)
+        #expect(result.m22 == 4)
+        #expect(result.m31 == 5)
+        #expect(result.m32 == 6)
     }
 
-    func testSubtract_operator() {
+    @Test
+    func subtract_operator() {
         let result = makeSut() - makeSut()
 
-        XCTAssertEqual(result.m11, 0)
-        XCTAssertEqual(result.m12, 0)
-        XCTAssertEqual(result.m21, 0)
-        XCTAssertEqual(result.m22, 0)
-        XCTAssertEqual(result.m31, 0)
-        XCTAssertEqual(result.m32, 0)
+        #expect(result.m11 == 0)
+        #expect(result.m12 == 0)
+        #expect(result.m21 == 0)
+        #expect(result.m22 == 0)
+        #expect(result.m31 == 0)
+        #expect(result.m32 == 0)
     }
 
-    func testNegate_operator() {
+    @Test
+    func negate_operator() {
         let result = -makeSut()
 
-        XCTAssertEqual(result.m11, -1)
-        XCTAssertEqual(result.m12, -2)
-        XCTAssertEqual(result.m21, -3)
-        XCTAssertEqual(result.m22, -4)
-        XCTAssertEqual(result.m31, -5)
-        XCTAssertEqual(result.m32, -6)
+        #expect(result.m11 == -1)
+        #expect(result.m12 == -2)
+        #expect(result.m21 == -3)
+        #expect(result.m22 == -4)
+        #expect(result.m31 == -5)
+        #expect(result.m32 == -6)
     }
 
-    func testMultiplyScalar_operator() {
+    @Test
+    func multiplyScalar_operator() {
         let result = makeSut() * 3
 
-        XCTAssertEqual(result.m11, 3)
-        XCTAssertEqual(result.m12, 6)
-        XCTAssertEqual(result.m21, 9)
-        XCTAssertEqual(result.m22, 12)
-        XCTAssertEqual(result.m31, 15)
-        XCTAssertEqual(result.m32, 18)
+        #expect(result.m11 == 3)
+        #expect(result.m12 == 6)
+        #expect(result.m21 == 9)
+        #expect(result.m22 == 12)
+        #expect(result.m31 == 15)
+        #expect(result.m32 == 18)
     }
 
-    func testMultiplyScalar_operator_reversed() {
+    @Test
+    func multiplyScalar_operator_reversed() {
         let result = 3 * makeSut()
 
-        XCTAssertEqual(result.m11, 3)
-        XCTAssertEqual(result.m12, 6)
-        XCTAssertEqual(result.m21, 9)
-        XCTAssertEqual(result.m22, 12)
-        XCTAssertEqual(result.m31, 15)
-        XCTAssertEqual(result.m32, 18)
+        #expect(result.m11 == 3)
+        #expect(result.m12 == 6)
+        #expect(result.m21 == 9)
+        #expect(result.m22 == 12)
+        #expect(result.m31 == 15)
+        #expect(result.m32 == 18)
     }
 
-    func testMultiplyMatrix_operator() {
+    @Test
+    func multiplyMatrix_operator() {
         let result = makeSut() * makeSut()
 
-        XCTAssertEqual(result.m11, 7)
-        XCTAssertEqual(result.m12, 10)
-        XCTAssertEqual(result.m21, 15)
-        XCTAssertEqual(result.m22, 22)
-        XCTAssertEqual(result.m31, 28)
-        XCTAssertEqual(result.m32, 40)
+        #expect(result.m11 == 7)
+        #expect(result.m12 == 10)
+        #expect(result.m21 == 15)
+        #expect(result.m22 == 22)
+        #expect(result.m31 == 28)
+        #expect(result.m32 == 40)
     }
 
-    func testDivideScalar_operator() {
+    @Test
+    func divideScalar_operator() {
         let result = makeSut() / 3.0
 
-        XCTAssertEqual(result.m11, 0.3333333333333333, accuracy: 1e-15)
-        XCTAssertEqual(result.m12, 0.6666666666666666, accuracy: 1e-15)
-        XCTAssertEqual(result.m21, 1.0, accuracy: 1e-15)
-        XCTAssertEqual(result.m22, 1.3333333333333333, accuracy: 1e-15)
-        XCTAssertEqual(result.m31, 1.6666666666666665, accuracy: 1e-15)
-        XCTAssertEqual(result.m32, 2.0, accuracy: 1e-15)
+        #expect(abs(result.m11 - 0.3333333333333333) <= 1e-15)
+        #expect(abs(result.m12 - 0.6666666666666666) <= 1e-15)
+        #expect(abs(result.m21 - 1.0) <= 1e-15)
+        #expect(abs(result.m22 - 1.3333333333333333) <= 1e-15)
+        #expect(abs(result.m31 - 1.6666666666666665) <= 1e-15)
+        #expect(abs(result.m32 - 2.0) <= 1e-15)
     }
 
-    func testDivideMatrix_operator() {
+    @Test
+    func divideMatrix_operator() {
         let result = makeSut() / makeSut()
 
-        XCTAssertEqual(result.m11, 1)
-        XCTAssertEqual(result.m12, 1)
-        XCTAssertEqual(result.m21, 1)
-        XCTAssertEqual(result.m22, 1)
-        XCTAssertEqual(result.m31, 1)
-        XCTAssertEqual(result.m32, 1)
+        #expect(result.m11 == 1)
+        #expect(result.m12 == 1)
+        #expect(result.m21 == 1)
+        #expect(result.m22 == 1)
+        #expect(result.m31 == 1)
+        #expect(result.m32 == 1)
     }
 
-    func testTransformRect() {
+    @Test
+    func transformRect() {
         let sut = makeTransformSut()
         let rect = Rectangle2D(x: 3, y: 4, width: 10, height: 12)
 
         let result = sut.transform(rect)
 
-        XCTAssertEqual(result.x, -44, accuracy: 1e-15)
-        XCTAssertEqual(result.y, 11, accuracy: 1e-15)
-        XCTAssertEqual(result.width, 36, accuracy: 1e-15)
-        XCTAssertEqual(result.height, 20, accuracy: 1e-14)
+        #expect(abs(result.x - -44) <= 1e-15)
+        #expect(abs(result.y - 11) <= 1e-15)
+        #expect(abs(result.width - 36) <= 1e-15)
+        #expect(abs(result.height - 20) <= 1e-14)
     }
 
-    func testTransformPoint_instance() {
+    @Test
+    func transformPoint_instance() {
         let sut = makeTransformSut()
 
         let result = sut.transform(Vector2D(x: 13, y: 17))
 
-        XCTAssertEqual(result.x, -47, accuracy: 1e-15)
-        XCTAssertEqual(result.y, 31, accuracy: 1e-14)
+        #expect(abs(result.x - -47) <= 1e-15)
+        #expect(abs(result.y - 31) <= 1e-14)
     }
 
-    func testTransformPoints() {
+    @Test
+    func transformPoints() {
         let sut = makeTransformSut()
 
         let result = sut.transform(points: [
@@ -557,12 +608,13 @@ class Matrix3x2Tests: XCTestCase {
         assertEqual(result[2], .init(x: -20, y: 35), accuracy: 1e-14)
     }
 
-    func testTransformPoints_emptyArray() {
+    @Test
+    func transformPoints_emptyArray() {
         let sut = makeSut()
 
         let result = sut.transform(points: [Vector2D]())
 
-        XCTAssertEqual(result, [])
+        #expect(result == [])
     }
 }
 

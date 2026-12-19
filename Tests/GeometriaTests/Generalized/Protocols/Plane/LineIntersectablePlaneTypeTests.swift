@@ -1,8 +1,8 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class LineIntersectablePlaneTypeTests: XCTestCase {
+struct LineIntersectablePlaneTypeTests {
     typealias Vector = Vector3D
     typealias Plane = PointNormalPlane3<Vector>
     typealias Line = Line3<Vector>
@@ -12,7 +12,8 @@ class LineIntersectablePlaneTypeTests: XCTestCase {
     
     // MARK: Line - Plane intersection
 
-    func testUnclampedNormalMagnitudeForIntersection_line() {
+    @Test
+    func unclampedNormalMagnitudeForIntersection_line() {
         let sut = Plane(
             point: .init(x: 0, y: 0, z: 0),
             normal: .init(x: 0, y: 0, z: 1)
@@ -21,10 +22,11 @@ class LineIntersectablePlaneTypeTests: XCTestCase {
         
         let result = sut.unclampedNormalMagnitudeForIntersection(with: line)
         
-        XCTAssertEqual(result, 3.0)
+        #expect(result == 3.0)
     }
     
-    func testUnclampedNormalMagnitudeForIntersection_line_negativeMagnitude() {
+    @Test
+    func unclampedNormalMagnitudeForIntersection_line_negativeMagnitude() {
         let sut = Plane(
             point: .init(x: 0, y: 0, z: 0),
             normal: .init(x: 0, y: 0, z: 1)
@@ -33,22 +35,24 @@ class LineIntersectablePlaneTypeTests: XCTestCase {
         
         let result = sut.unclampedNormalMagnitudeForIntersection(with: line)
         
-        XCTAssertEqual(result, -2.0)
+        #expect(result == -2.0)
     }
     
-    func testUnclampedNormalMagnitudeForIntersection_line_parallel() {
+    @Test
+    func unclampedNormalMagnitudeForIntersection_line_parallel() {
         let sut = Plane(
             point: .init(x: 0, y: 0, z: 0),
             normal: .init(x: 0, y: 0, z: 1)
         )
         let line = Line(x1: 0, y1: 0, z1: 1, x2: 1, y2: 0, z2: 1)
         
-        XCTAssertNil(sut.unclampedNormalMagnitudeForIntersection(with: line))
+        #expect(sut.unclampedNormalMagnitudeForIntersection(with: line) == nil)
     }
     
     // MARK: Ray - Plane intersection
     
-    func testUnclampedNormalMagnitudeForIntersection_ray() {
+    @Test
+    func unclampedNormalMagnitudeForIntersection_ray() {
         let sut = Plane(
             point: .init(x: 0, y: 0, z: 0),
             normal: .init(x: 0, y: 0, z: 1)
@@ -57,10 +61,11 @@ class LineIntersectablePlaneTypeTests: XCTestCase {
         
         let result = sut.unclampedNormalMagnitudeForIntersection(with: line)
         
-        XCTAssertEqual(result, 3.0)
+        #expect(result == 3.0)
     }
     
-    func testUnclampedNormalMagnitudeForIntersection_ray_negativeMagnitude() {
+    @Test
+    func unclampedNormalMagnitudeForIntersection_ray_negativeMagnitude() {
         let sut = Plane(
             point: .init(x: 0, y: 0, z: 0),
             normal: .init(x: 0, y: 0, z: 1)
@@ -69,21 +74,22 @@ class LineIntersectablePlaneTypeTests: XCTestCase {
         
         let result = sut.unclampedNormalMagnitudeForIntersection(with: line)
         
-        XCTAssertEqual(result, -2.0)
+        #expect(result == -2.0)
     }
     
     // MARK: Vector
     
     // MARK: Line - Plane intersection
 
-    func testIntersection_line() throws {
+    @Test
+    func intersection_line() throws {
         let sut = Plane(
             point: .init(x: 0, y: 0, z: 0),
             normal: .init(x: 0, y: 0, z: 1)
         )
         let line = Line(x1: 0, y1: 0, z1: 3, x2: 1, y2: 1, z2: 2)
         
-        let result = try XCTUnwrap(sut.intersection(with: line))
+        let result = try #require(sut.intersection(with: line))
         
         assertEqual(
             result,
@@ -92,14 +98,15 @@ class LineIntersectablePlaneTypeTests: XCTestCase {
         )
     }
     
-    func testIntersection_line_negativeMagnitude() throws {
+    @Test
+    func intersection_line_negativeMagnitude() throws {
         let sut = Plane(
             point: .init(x: 0, y: 0, z: 0),
             normal: .init(x: 0, y: 0, z: 1)
         )
         let line = Line(x1: 0, y1: 0, z1: -2, x2: 1, y2: 1, z2: -3)
         
-        let result = try XCTUnwrap(sut.intersection(with: line))
+        let result = try #require(sut.intersection(with: line))
         
         assertEqual(
             result,
@@ -108,26 +115,28 @@ class LineIntersectablePlaneTypeTests: XCTestCase {
         )
     }
     
-    func testIntersection_line_parallel() {
+    @Test
+    func intersection_line_parallel() {
         let sut = Plane(
             point: .init(x: 0, y: 0, z: 0),
             normal: .init(x: 0, y: 0, z: 1)
         )
         let line = Line(x1: 0, y1: 0, z1: 1, x2: 0, y2: 0, z2: 1)
         
-        XCTAssertNil(sut.intersection(with: line))
+        #expect(sut.intersection(with: line) == nil)
     }
     
     // MARK: Ray - Plane intersection
     
-    func testIntersection_ray() throws {
+    @Test
+    func intersection_ray() throws {
         let sut = Plane(
             point: .init(x: 0, y: 0, z: 0),
             normal: .init(x: 0, y: 0, z: 1)
         )
         let line = Ray(x1: 0, y1: 0, z1: 3, x2: 1, y2: 1, z2: 2)
         
-        let result = try XCTUnwrap(sut.intersection(with: line))
+        let result = try #require(sut.intersection(with: line))
         
         assertEqual(
             result,
@@ -136,13 +145,14 @@ class LineIntersectablePlaneTypeTests: XCTestCase {
         )
     }
     
-    func testIntersection_ray_negativeMagnitude() {
+    @Test
+    func intersection_ray_negativeMagnitude() {
         let sut = Plane(
             point: .init(x: 0, y: 0, z: 0),
             normal: .init(x: 0, y: 0, z: 1)
         )
         let line = Ray(x1: 0, y1: 0, z1: -2, x2: 1, y2: 1, z2: -3)
         
-        XCTAssertNil(sut.intersection(with: line))
+        #expect(sut.intersection(with: line) == nil)
     }
 }

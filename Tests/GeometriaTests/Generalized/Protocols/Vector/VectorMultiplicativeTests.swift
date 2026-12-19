@@ -1,74 +1,66 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class VectorMultiplicativeTests: XCTestCase {
+struct VectorMultiplicativeTests {
     typealias Vector = Vector2D
     
-    func testDistanceSquared() {
+    @Test
+    func distanceSquared() {
         let v1 = Vector(x: 10, y: 20)
         let v2 = Vector(x: 30, y: 40)
         
-        XCTAssertEqual(v1.distanceSquared(to: v2), 800)
+        #expect(v1.distanceSquared(to: v2) == 800)
     }
     
-    func testDistanceSquared_zeroDistance() {
+    @Test
+    func distanceSquared_zeroDistance() {
         let vec = Vector2D(x: 10, y: 20)
         
-        XCTAssertEqual(vec.distanceSquared(to: vec), 0.0)
+        #expect(vec.distanceSquared(to: vec) == 0.0)
     }
     
-    func testLengthSquared() {
-        XCTAssertEqual(Vector2D(x: 3.0, y: 2.0).lengthSquared, 13.0)
+    @Test
+    func lengthSquared() {
+        #expect(Vector2D(x: 3.0, y: 2.0).lengthSquared == 13.0)
     }
     
-    func testDot() {
+    @Test
+    func dot() {
         let v1 = Vector2D(x: 2, y: -3)
         let v2 = Vector2D(x: 5, y: 7)
         
-        XCTAssertEqual(v1.dot(v2), -11.0)
+        #expect(v1.dot(v2) == -11.0)
     }
     
-    func testLerp() {
+    @Test
+    func lerp() {
         let v1 = Vector2D(x: 10, y: 20)
         let v2 = Vector2D(x: 30, y: 40)
         
-        XCTAssertEqual(
-            Vector2D.lerp(start: v1, end: v2, amount: -1),
-            Vector2D(x: -10, y: 0)
-        )
-        XCTAssertEqual(
-            Vector2D.lerp(start: v1, end: v2, amount: 0),
-            v1
-        )
-        XCTAssertEqual(
-            Vector2D.lerp(start: v1, end: v2, amount: 0.5),
-            Vector2D(x: 20, y: 30)
-        )
-        XCTAssertEqual(
-            Vector2D.lerp(start: v1, end: v2, amount: 1),
-            v2
-        )
-        XCTAssertEqual(
-            Vector2D.lerp(start: v1, end: v2, amount: 2),
-            Vector2D(x: 50, y: 60)
-        )
+        #expect(Vector2D.lerp(start: v1, end: v2, amount: -1) == Vector2D(x: -10, y: 0))
+        #expect(Vector2D.lerp(start: v1, end: v2, amount: 0) == v1)
+        #expect(Vector2D.lerp(start: v1, end: v2, amount: 0.5) == Vector2D(x: 20, y: 30))
+        #expect(Vector2D.lerp(start: v1, end: v2, amount: 1) == v2)
+        #expect(Vector2D.lerp(start: v1, end: v2, amount: 2) == Vector2D(x: 50, y: 60))
     }
 
-    func testMultiplication_inPlace() {
+    @Test
+    func multiplication_inPlace() {
         var vec1 = Vector(x: 1, y: 2)
         let vec2 = Vector(x: 3, y: 4)
         
         vec1 *= vec2
         
-        XCTAssertEqual(vec1, Vector(x: 3, y: 8))
+        #expect(vec1 == Vector(x: 3, y: 8))
     }
     
-    func testMultiplication_withScalar_inPlace() {
+    @Test
+    func multiplication_withScalar_inPlace() {
         var vec1 = Vector(x: 1, y: 2)
         
         vec1 *= 2
         
-        XCTAssertEqual(vec1, Vector(x: 2, y: 4))
+        #expect(vec1 == Vector(x: 2, y: 4))
     }
 }

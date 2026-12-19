@@ -1,11 +1,12 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class Capsule3Tests: XCTestCase {
+struct Capsule3Tests {
     typealias Capsule = Capsule3D
     
-    func testAsCylinder() {
+    @Test
+    func asCylinder() {
         let sut = Capsule(
             start: .init(x: 1, y: 2, z: 3),
             end: .init(x: 5, y: 7, z: 11),
@@ -14,12 +15,13 @@ class Capsule3Tests: XCTestCase {
         
         let result = sut.asCylinder
         
-        XCTAssertEqual(result.start, sut.start)
-        XCTAssertEqual(result.end, sut.end)
-        XCTAssertEqual(result.radius, sut.radius)
+        #expect(result.start == sut.start)
+        #expect(result.end == sut.end)
+        #expect(result.radius == sut.radius)
     }
     
-    func testSignedDistance_withinBounds() {
+    @Test
+    func signedDistance_withinBounds() {
         let sut = Capsule(
             start: .zero,
             end: .init(x: 10, y: 10, z: 10),
@@ -29,10 +31,11 @@ class Capsule3Tests: XCTestCase {
         
         let result = sut.signedDistance(to: vector)
         
-        XCTAssertEqual(result, -5)
+        #expect(result == -5)
     }
     
-    func testSignedDistance_outsideBounds() {
+    @Test
+    func signedDistance_outsideBounds() {
         let sut = Capsule(
             start: .zero,
             end: .init(x: 10, y: 10, z: 10),
@@ -42,10 +45,11 @@ class Capsule3Tests: XCTestCase {
         
         let result = sut.signedDistance(to: vector)
         
-        XCTAssertEqual(result, 3.164965809277259)
+        #expect(result == 3.164965809277259)
     }
     
-    func testSignedDistance_onEdge() {
+    @Test
+    func signedDistance_onEdge() {
         let sut = Capsule(
             start: .zero,
             end: .init(x: 10, y: 0, z: 0),
@@ -55,6 +59,6 @@ class Capsule3Tests: XCTestCase {
         
         let result = sut.signedDistance(to: vector)
         
-        XCTAssertEqual(result, 0.0)
+        #expect(result == 0.0)
     }
 }

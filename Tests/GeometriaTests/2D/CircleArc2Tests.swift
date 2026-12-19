@@ -1,12 +1,13 @@
-import XCTest
+import Testing
 import TestCommons
 
 @testable import Geometria
 
-class CircleArc2Tests: XCTestCase {
+struct CircleArc2Tests {
     typealias Sut = CircleArc2D
 
-    func testInitWithStartPointEndPointSweepAngle() {
+    @Test
+    func initWithStartPointEndPointSweepAngle() {
         let sut = Sut(
             startPoint: .init(x: -90, y: -31),
             endPoint: .init(x: -90, y: -110),
@@ -26,7 +27,8 @@ class CircleArc2Tests: XCTestCase {
         }
     }
 
-    func testInitWithCenterStartPointEndPoint() {
+    @Test
+    func initWithCenterStartPointEndPoint() {
         let sut = Sut(
             center: .init(x: -10, y: -70),
             startPoint: .init(x: -90, y: -30),
@@ -43,7 +45,8 @@ class CircleArc2Tests: XCTestCase {
         }
     }
 
-    func testInitWithCenterStartPointEndPoint_negativeSweep() {
+    @Test
+    func initWithCenterStartPointEndPoint_negativeSweep() {
         let sut = Sut(
             center: .init(x: -10, y: -70),
             startPoint: .init(x: -90, y: -110),
@@ -60,7 +63,8 @@ class CircleArc2Tests: XCTestCase {
         }
     }
 
-    func testArea() {
+    @Test
+    func area() {
         let sut = makeSut(
             center: .init(x: 1.0, y: 2.0),
             radius: 1.0,
@@ -71,7 +75,8 @@ class CircleArc2Tests: XCTestCase {
         assertEqual(sut.area, 0.7853981633974483)
     }
 
-    func testArcLength() {
+    @Test
+    func arcLength() {
         let sut = makeSut(
             center: .init(x: 1.0, y: 2.0),
             radius: 1.0,
@@ -82,7 +87,8 @@ class CircleArc2Tests: XCTestCase {
         assertEqual(sut.arcLength, .pi / 2)
     }
 
-    func testChordLength() {
+    @Test
+    func chordLength() {
         let sut = makeSut(
             center: .init(x: 1.0, y: 2.0),
             radius: 1.5,
@@ -93,7 +99,8 @@ class CircleArc2Tests: XCTestCase {
         assertEqual(sut.chordLength, 2.1213203435596424, accuracy: 1e-14)
     }
 
-    func testChordLength_piOverThree() {
+    @Test
+    func chordLength_piOverThree() {
         let sut = makeSut(
             center: .init(x: 1.0, y: 2.0),
             radius: 2.0,
@@ -104,7 +111,8 @@ class CircleArc2Tests: XCTestCase {
         assertEqual(sut.chordLength, 2.0, accuracy: 1e-14)
     }
 
-    func testStartPoint() {
+    @Test
+    func startPoint() {
         let sut = makeSut(
             center: .init(x: 10.0, y: 20.0),
             radius: 150.0,
@@ -122,7 +130,8 @@ class CircleArc2Tests: XCTestCase {
         }
     }
 
-    func testEndPoint() {
+    @Test
+    func endPoint() {
         let sut = makeSut(
             center: .init(x: 10.0, y: 20.0),
             radius: 150.0,
@@ -140,7 +149,8 @@ class CircleArc2Tests: XCTestCase {
         }
     }
 
-    func testContainsAngle_subStart_subSweep() {
+    @Test
+    func containsAngle_subStart_subSweep() {
         let sut = makeSut(
             center: .init(x: 1.0, y: 2.0),
             radius: 1.0,
@@ -148,16 +158,17 @@ class CircleArc2Tests: XCTestCase {
             sweepAngle: .pi / 3
         )
 
-        XCTAssertTrue(sut.contains(Angle.pi / 4.0))
-        XCTAssertTrue(sut.contains(Angle.pi / 2.0))
-        XCTAssertTrue(sut.contains(Angle.pi / 4.0 + Angle.pi / 3.0))
-        XCTAssertFalse(sut.contains((.pi / 4).nextDown))
-        XCTAssertFalse(sut.contains((.pi / 4 + .pi / 3).nextUp))
-        XCTAssertFalse(sut.contains(Double.pi))
-        XCTAssertFalse(sut.contains(0.0))
+        #expect(sut.contains(Angle.pi / 4.0))
+        #expect(sut.contains(Angle.pi / 2.0))
+        #expect(sut.contains(Angle.pi / 4.0 + Angle.pi / 3.0))
+        #expect(!sut.contains((.pi / 4).nextDown))
+        #expect(!sut.contains((.pi / 4 + .pi / 3).nextUp))
+        #expect(!sut.contains(Double.pi))
+        #expect(!sut.contains(0.0))
     }
 
-    func testContainsAngle_overStart_subSweep() {
+    @Test
+    func containsAngle_overStart_subSweep() {
         let sut = makeSut(
             center: .zero,
             radius: 1.0,
@@ -165,14 +176,15 @@ class CircleArc2Tests: XCTestCase {
             sweepAngle: .pi / 3
         )
 
-        XCTAssertTrue(sut.contains(Double.pi))
-        XCTAssertTrue(sut.contains(Double.pi + .pi / 3))
-        XCTAssertFalse(sut.contains(.pi.nextDown))
-        XCTAssertFalse(sut.contains((.pi + .pi / 3).nextUp))
-        XCTAssertFalse(sut.contains(0.0))
+        #expect(sut.contains(Double.pi))
+        #expect(sut.contains(Double.pi + .pi / 3))
+        #expect(!sut.contains(.pi.nextDown))
+        #expect(!sut.contains((.pi + .pi / 3).nextUp))
+        #expect(!sut.contains(0.0))
     }
 
-    func testContainsAngle_subStart_overSweep() {
+    @Test
+    func containsAngle_subStart_overSweep() {
         let sut = makeSut(
             center: .zero,
             radius: 1.0,
@@ -180,17 +192,18 @@ class CircleArc2Tests: XCTestCase {
             sweepAngle: .pi * 1.5
         )
 
-        XCTAssertTrue(sut.contains(Double.pi))
-        XCTAssertTrue(sut.contains(Angle.pi / 4.0))
-        XCTAssertTrue(sut.contains(Angle.pi / 2.0))
-        XCTAssertTrue(sut.contains(Angle.pi / 4.0 + Angle.pi * 1.5))
-        XCTAssertFalse(sut.contains((Double.pi / 4).nextDown))
-        XCTAssertFalse(sut.contains((Double.pi / 4 + Double.pi * 1.5).nextUp))
-        XCTAssertFalse(sut.contains(Angle.pi * 1.9))
-        XCTAssertFalse(sut.contains(0.0))
+        #expect(sut.contains(Double.pi))
+        #expect(sut.contains(Angle.pi / 4.0))
+        #expect(sut.contains(Angle.pi / 2.0))
+        #expect(sut.contains(Angle.pi / 4.0 + Angle.pi * 1.5))
+        #expect(!sut.contains((Double.pi / 4).nextDown))
+        #expect(!sut.contains((Double.pi / 4 + Double.pi * 1.5).nextUp))
+        #expect(!sut.contains(Angle.pi * 1.9))
+        #expect(!sut.contains(0.0))
     }
 
-    func testContainsAngle_overStart_overSweep() {
+    @Test
+    func containsAngle_overStart_overSweep() {
         let sut = makeSut(
             center: .zero,
             radius: 1.0,
@@ -198,17 +211,18 @@ class CircleArc2Tests: XCTestCase {
             sweepAngle: .pi * 1.5
         )
 
-        XCTAssertTrue(sut.contains(0.0))
-        XCTAssertTrue(sut.contains(Angle.pi * 1.2))
-        XCTAssertTrue(sut.contains(Angle.pi * 1.8))
-        XCTAssertTrue(sut.contains(Angle.pi * 2.0))
-        XCTAssertTrue(sut.contains(Angle.pi * 1.2 + Angle.pi * 1.5))
-        XCTAssertFalse(sut.contains((.pi * 1.2).nextDown))
-        XCTAssertFalse(sut.contains((.pi * 1.2 + .pi * 1.5).nextUp))
-        XCTAssertFalse(sut.contains(Double.pi))
+        #expect(sut.contains(0.0))
+        #expect(sut.contains(Angle.pi * 1.2))
+        #expect(sut.contains(Angle.pi * 1.8))
+        #expect(sut.contains(Angle.pi * 2.0))
+        #expect(sut.contains(Angle.pi * 1.2 + Angle.pi * 1.5))
+        #expect(!sut.contains((.pi * 1.2).nextDown))
+        #expect(!sut.contains((.pi * 1.2 + .pi * 1.5).nextUp))
+        #expect(!sut.contains(Double.pi))
     }
 
-    func testContainsAngle_negativeSweep() {
+    @Test
+    func containsAngle_negativeSweep() {
         let sut = makeSut(
             center: .zero,
             radius: 1.0,
@@ -216,16 +230,17 @@ class CircleArc2Tests: XCTestCase {
             sweepAngle: -(.pi / 3)
         )
 
-        XCTAssertTrue(sut.contains(Angle.pi / 4.0))
-        XCTAssertTrue(sut.contains(Angle.pi / 2.0))
-        XCTAssertTrue(sut.contains(Angle.pi / 4.0 + Angle.pi / 3.0))
-        XCTAssertFalse(sut.contains((.pi / 4).nextDown))
-        XCTAssertFalse(sut.contains((.pi / 4 + .pi / 3).nextUp))
-        XCTAssertFalse(sut.contains(Double.pi))
-        XCTAssertFalse(sut.contains(0.0))
+        #expect(sut.contains(Angle.pi / 4.0))
+        #expect(sut.contains(Angle.pi / 2.0))
+        #expect(sut.contains(Angle.pi / 4.0 + Angle.pi / 3.0))
+        #expect(!sut.contains((.pi / 4).nextDown))
+        #expect(!sut.contains((.pi / 4 + .pi / 3).nextUp))
+        #expect(!sut.contains(Double.pi))
+        #expect(!sut.contains(0.0))
     }
 
-    func testContainsAngle_negativeSweep_overOrigin() {
+    @Test
+    func containsAngle_negativeSweep_overOrigin() {
         let sut = makeSut(
             center: .zero,
             radius: 1.0,
@@ -233,31 +248,32 @@ class CircleArc2Tests: XCTestCase {
             sweepAngle: -.pi / 2
         )
 
-        XCTAssertTrue(sut.contains(0.0))
-        XCTAssertTrue(sut.contains(Double.pi / 4))
-        XCTAssertTrue(sut.contains(Angle.pi / 4.0 - Angle.pi / 2.0))
-        XCTAssertFalse(sut.contains((Double.pi / 4).nextUp))
-        XCTAssertFalse(sut.contains((Double.pi / 4 - Double.pi / 2) - 0.01)) // .nextDown rounds up due to floating-point imprecision
-        XCTAssertFalse(sut.contains(Double.pi))
+        #expect(sut.contains(0.0))
+        #expect(sut.contains(Double.pi / 4))
+        #expect(sut.contains(Angle.pi / 4.0 - Angle.pi / 2.0))
+        #expect(!sut.contains((Double.pi / 4).nextUp))
+        #expect(!sut.contains((Double.pi / 4 - Double.pi / 2) - 0.01)) // .nextDown rounds up due to floating-point imprecision
+        #expect(!sut.contains(Double.pi))
     }
 
-    func testContainsAngle_overSweep_scanning() {
+    @Test
+    func containsAngle_overSweep_scanning() {
         var failureCount = 0
-        func assertTrue(_ value: Bool, line: UInt = #line) {
+        func assertTrue(_ value: Bool, sourceLocation: SourceLocation = #_sourceLocation) {
             guard !value else { return }
 
             guard failureCount < 10 else { return }
             defer { failureCount += 1 }
 
-            XCTAssertTrue(value, line: line)
+            #expect(value, sourceLocation: sourceLocation)
         }
-        func assertFalse(_ value: Bool, line: UInt = #line) {
+        func assertFalse(_ value: Bool, sourceLocation: SourceLocation = #_sourceLocation) {
             guard value else { return }
 
             guard failureCount < 10 else { return }
             defer { failureCount += 1 }
 
-            XCTAssertFalse(value, line: line)
+            #expect(!value, sourceLocation: sourceLocation)
         }
 
         let sweepAngle = Double.pi * 1.8
@@ -277,23 +293,24 @@ class CircleArc2Tests: XCTestCase {
         }
     }
 
-    func testContainsAngle_negativeSweep_scanning() {
+    @Test
+    func containsAngle_negativeSweep_scanning() {
         var failureCount = 0
-        func assertTrue(_ value: Bool, line: UInt = #line) {
+        func assertTrue(_ value: Bool, sourceLocation: SourceLocation = #_sourceLocation) {
             guard !value else { return }
 
             guard failureCount < 10 else { return }
             defer { failureCount += 1 }
 
-            XCTAssertTrue(value, line: line)
+            #expect(value, sourceLocation: sourceLocation)
         }
-        func assertFalse(_ value: Bool, line: UInt = #line) {
+        func assertFalse(_ value: Bool, sourceLocation: SourceLocation = #_sourceLocation) {
             guard value else { return }
 
             guard failureCount < 10 else { return }
             defer { failureCount += 1 }
 
-            XCTAssertFalse(value, line: line)
+            #expect(!value, sourceLocation: sourceLocation)
         }
 
         let sweepAngle = -Double.pi * 1.8
@@ -319,7 +336,8 @@ class CircleArc2Tests: XCTestCase {
 // MARK: LineIntersectableType Conformance Tests
 
 extension CircleArc2Tests {
-    func testIntersections() {
+    @Test
+    func intersections() {
         let sut = makeSut(
             center: .init(x: 30, y: -50),
             radius: 150,
@@ -353,7 +371,8 @@ extension CircleArc2Tests {
         }
     }
 
-    func testIntersections_wrappedAround_positiveSweep() {
+    @Test
+    func intersections_wrappedAround_positiveSweep() {
         let sut = makeSut(
             center: .init(x: 30, y: -50),
             radius: 150,
@@ -387,7 +406,8 @@ extension CircleArc2Tests {
         }
     }
 
-    func testIntersections_wrappedAround_negativeSweep() {
+    @Test
+    func intersections_wrappedAround_negativeSweep() {
         let sut = makeSut(
             center: .init(x: 30, y: -50),
             radius: 150,
@@ -421,7 +441,8 @@ extension CircleArc2Tests {
         }
     }
 
-    func testIntersections_doubleIntersection() {
+    @Test
+    func intersections_doubleIntersection() {
         let sut = makeSut(
             center: .init(x: 30, y: -50),
             radius: 150,
@@ -462,7 +483,8 @@ extension CircleArc2Tests {
         }
     }
 
-    func testIntersections_fullCircle() {
+    @Test
+    func intersections_fullCircle() {
         let sut = makeSut(
             center: Vector2<Double>(x: 0.0, y: 0.0),
             radius: 80.0,
@@ -495,7 +517,8 @@ extension CircleArc2Tests {
 }
 
 extension CircleArc2Tests {
-    func testBounds_exactHalfQuadrant() {
+    @Test
+    func bounds_exactHalfQuadrant() {
         let sut = makeSut(
             center: .init(x: 30, y: -50),
             radius: 150,
@@ -518,7 +541,8 @@ extension CircleArc2Tests {
         }
     }
 
-    func testBounds_fourQuadrants() {
+    @Test
+    func bounds_fourQuadrants() {
         let sut = makeSut(
             center: .init(x: 30, y: -50),
             radius: 150,
@@ -541,7 +565,8 @@ extension CircleArc2Tests {
         }
     }
 
-    func testBounds_overOrigin() {
+    @Test
+    func bounds_overOrigin() {
         let sut = makeSut(
             center: .init(x: 30, y: -50),
             radius: 150,
@@ -564,7 +589,8 @@ extension CircleArc2Tests {
         }
     }
 
-    func testQuadrants_exactHalfQuadrant() {
+    @Test
+    func quadrants_exactHalfQuadrant() {
         let sut = makeSut(
             center: .init(x: 30, y: -50),
             radius: 150,
@@ -585,7 +611,8 @@ extension CircleArc2Tests {
         }
     }
 
-    func testQuadrants_rotatedHalfQuadrant() {
+    @Test
+    func quadrants_rotatedHalfQuadrant() {
         let sut = makeSut(
             center: .init(x: 30, y: -50),
             radius: 150,
@@ -605,7 +632,8 @@ extension CircleArc2Tests {
         }
     }
 
-    func testQuadrants_negativeSweep_exactHalfQuadrant() {
+    @Test
+    func quadrants_negativeSweep_exactHalfQuadrant() {
         let sut = makeSut(
             center: .init(x: 30, y: -50),
             radius: 150,
@@ -626,7 +654,8 @@ extension CircleArc2Tests {
         }
     }
 
-    func testQuadrants_fourQuadrants() {
+    @Test
+    func quadrants_fourQuadrants() {
         let sut = makeSut(
             center: .init(x: 30, y: -50),
             radius: 150,
@@ -649,7 +678,8 @@ extension CircleArc2Tests {
         }
     }
 
-    func testProject() {
+    @Test
+    func project() {
         let sut = makeSut(
             center: .init(x: 30, y: -50),
             radius: 150,
@@ -672,7 +702,8 @@ extension CircleArc2Tests {
         }
     }
 
-    func testProject_wrappedAround_positiveSweep() {
+    @Test
+    func project_wrappedAround_positiveSweep() {
         let sut = makeSut(
             center: .init(x: 30, y: -50),
             radius: 150,
@@ -695,7 +726,8 @@ extension CircleArc2Tests {
         }
     }
 
-    func testProject_wrappedAround_negativeSweep() {
+    @Test
+    func project_wrappedAround_negativeSweep() {
         let sut = makeSut(
             center: .init(x: 30, y: -50),
             radius: 150,
@@ -720,7 +752,8 @@ extension CircleArc2Tests {
         }
     }
 
-    func testProject_outside() {
+    @Test
+    func project_outside() {
         let sut = makeSut(
             center: .init(x: 30, y: -50),
             radius: 150,
@@ -745,7 +778,8 @@ extension CircleArc2Tests {
         }
     }
 
-    func testDistanceSquaredTo() {
+    @Test
+    func distanceSquaredTo() {
         let sut = makeSut(
             center: .init(x: 30, y: -50),
             radius: 150,
@@ -768,7 +802,8 @@ extension CircleArc2Tests {
         }
     }
 
-    func testDistanceSquaredTo_wrappedAround_positiveSweep() {
+    @Test
+    func distanceSquaredTo_wrappedAround_positiveSweep() {
         let sut = makeSut(
             center: .init(x: 30, y: -50),
             radius: 150,
@@ -791,7 +826,8 @@ extension CircleArc2Tests {
         }
     }
 
-    func testDistanceSquaredTo_wrappedAround_negativeSweep() {
+    @Test
+    func distanceSquaredTo_wrappedAround_negativeSweep() {
         let sut = makeSut(
             center: .init(x: 30, y: -50),
             radius: 150,
@@ -816,7 +852,8 @@ extension CircleArc2Tests {
         }
     }
 
-    func testDistanceSquaredTo_outside_positiveSweep() {
+    @Test
+    func distanceSquaredTo_outside_positiveSweep() {
         let sut = makeSut(
             center: .init(x: 30, y: -50),
             radius: 150,
@@ -841,7 +878,8 @@ extension CircleArc2Tests {
         }
     }
 
-    func testDistanceSquaredTo_outside_negativeSweep() {
+    @Test
+    func distanceSquaredTo_outside_negativeSweep() {
         let sut = makeSut(
             center: .init(x: 30, y: -50),
             radius: 150,
@@ -905,12 +943,11 @@ private extension AssertionWrapperType where Value == CircleArc2Tests.Sut {
         _ vector: Vector2D,
         expected: Vector2D,
         accuracy: Double,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) -> Self {
         let result = value.project(vector)
 
-        if !fixture.assertEquals(result, expected, accuracy: accuracy, file: file, line: line) {
+        if !fixture.assertEquals(result, expected, accuracy: accuracy, sourceLocation: sourceLocation) {
             visualize()
             fixture.add(vector)
         }
@@ -923,12 +960,11 @@ private extension AssertionWrapperType where Value == CircleArc2Tests.Sut {
         _ vector: Vector2D,
         _ expected: Double,
         accuracy: Double,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) -> Self {
         let result = value.distanceSquared(to: vector)
 
-        if fixture.assertEquals(result, expected, accuracy: accuracy, file: file, line: line) {
+        if fixture.assertEquals(result, expected, accuracy: accuracy, sourceLocation: sourceLocation) {
             visualize()
             fixture.add(vector)
 

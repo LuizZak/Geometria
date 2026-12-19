@@ -1,55 +1,59 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class Rectangle2Tests: XCTestCase {
+struct Rectangle2Tests {
     typealias Rectangle = Rectangle2D
 
-    func testDescription() {
-        XCTAssertEqual(
-            Rectangle(x: 0, y: 1, width: 2, height: 3).description,
-            "NRectangle<Vector2<Double>>(x: 0.0, y: 1.0, width: 2.0, height: 3.0)"
-        )
+    @Test
+    func description() {
+        #expect(Rectangle(x: 0, y: 1, width: 2, height: 3).description == "NRectangle<Vector2<Double>>(x: 0.0, y: 1.0, width: 2.0, height: 3.0)")
     }
 }
 
 // MARK: VectorAdditive Conformance
 
 extension Rectangle2Tests {
-    func testRight() {
+    @Test
+    func right() {
         let sut = Rectangle(x: 1, y: 2, width: 3, height: 4)
 
-        XCTAssertEqual(sut.right, 4)
+        #expect(sut.right == 4)
     }
 
-    func testBottom() {
+    @Test
+    func bottom() {
         let sut = Rectangle(x: 1, y: 2, width: 3, height: 4)
 
-        XCTAssertEqual(sut.bottom, 6)
+        #expect(sut.bottom == 6)
     }
 
-    func testTopRight() {
+    @Test
+    func topRight() {
         let sut = Rectangle(x: 1, y: 2, width: 3, height: 4)
 
-        XCTAssertEqual(sut.topRight, .init(x: 4, y: 2))
+        #expect(sut.topRight == .init(x: 4, y: 2))
     }
 
-    func testBottomLeft() {
+    @Test
+    func bottomLeft() {
         let sut = Rectangle(x: 1, y: 2, width: 3, height: 4)
 
-        XCTAssertEqual(sut.bottomLeft, .init(x: 1, y: 6))
+        #expect(sut.bottomLeft == .init(x: 1, y: 6))
     }
 
-    func testBottomRight() {
+    @Test
+    func bottomRight() {
         let sut = Rectangle(x: 1, y: 2, width: 3, height: 4)
 
-        XCTAssertEqual(sut.bottomRight, .init(x: 4, y: 6))
+        #expect(sut.bottomRight == .init(x: 4, y: 6))
     }
 
-    func testCorners() {
+    @Test
+    func corners() {
         let sut = Rectangle(x: 1, y: 2, width: 3, height: 4)
 
-        XCTAssertEqual(sut.corners, [
+        #expect(sut.corners == [
             .init(x: 1, y: 2),
             .init(x: 4, y: 2),
             .init(x: 4, y: 6),
@@ -57,81 +61,90 @@ extension Rectangle2Tests {
         ])
     }
 
-    func testInitWithLeftTopRightBottom() {
+    @Test
+    func initWithLeftTopRightBottom() {
         let sut = Rectangle(left: 1, top: 2, right: 3, bottom: 5)
 
-        XCTAssertEqual(sut.location, .init(x: 1, y: 2))
-        XCTAssertEqual(sut.size, .init(x: 2, y: 3))
+        #expect(sut.location == .init(x: 1, y: 2))
+        #expect(sut.size == .init(x: 2, y: 3))
     }
 
-    func testMovingRightTo() {
+    @Test
+    func movingRightTo() {
         let sut = Rectangle(x: 1, y: 2, width: 3, height: 4)
 
         let result = sut.movingRight(to: 11)
 
-        XCTAssertEqual(result.location, .init(x: 8, y: 2))
-        XCTAssertEqual(result.size, .init(x: 3, y: 4))
+        #expect(result.location == .init(x: 8, y: 2))
+        #expect(result.size == .init(x: 3, y: 4))
     }
 
-    func testMovingBottomTo() {
+    @Test
+    func movingBottomTo() {
         let sut = Rectangle(x: 1, y: 2, width: 3, height: 4)
 
         let result = sut.movingBottom(to: 11)
 
-        XCTAssertEqual(result.location, .init(x: 1, y: 7))
-        XCTAssertEqual(result.size, .init(x: 3, y: 4))
+        #expect(result.location == .init(x: 1, y: 7))
+        #expect(result.size == .init(x: 3, y: 4))
     }
 
-    func testStretchingLeftTo() {
+    @Test
+    func stretchingLeftTo() {
         let sut = Rectangle(x: 1, y: 2, width: 3, height: 4)
 
         let result = sut.stretchingLeft(to: 0)
 
-        XCTAssertEqual(result.location, .init(x: 0, y: 2))
-        XCTAssertEqual(result.size, .init(x: 4, y: 4))
+        #expect(result.location == .init(x: 0, y: 2))
+        #expect(result.size == .init(x: 4, y: 4))
     }
 
-    func testStretchingTopTo() {
+    @Test
+    func stretchingTopTo() {
         let sut = Rectangle(x: 1, y: 2, width: 3, height: 4)
 
         let result = sut.stretchingTop(to: 0)
 
-        XCTAssertEqual(result.location, .init(x: 1, y: 0))
-        XCTAssertEqual(result.size, .init(x: 3, y: 6))
+        #expect(result.location == .init(x: 1, y: 0))
+        #expect(result.size == .init(x: 3, y: 6))
     }
 
-    func testStretchingRightTo() {
+    @Test
+    func stretchingRightTo() {
         let sut = Rectangle(x: 1, y: 2, width: 3, height: 4)
 
         let result = sut.stretchingRight(to: 7)
 
-        XCTAssertEqual(result.location, .init(x: 1, y: 2))
-        XCTAssertEqual(result.size, .init(x: 6, y: 4))
+        #expect(result.location == .init(x: 1, y: 2))
+        #expect(result.size == .init(x: 6, y: 4))
     }
 
-    func testStretchingBottomTo() {
+    @Test
+    func stretchingBottomTo() {
         let sut = Rectangle(x: 1, y: 2, width: 3, height: 4)
 
         let result = sut.stretchingBottom(to: 11)
 
-        XCTAssertEqual(result.location, .init(x: 1, y: 2))
-        XCTAssertEqual(result.size, .init(x: 3, y: 9))
+        #expect(result.location == .init(x: 1, y: 2))
+        #expect(result.size == .init(x: 3, y: 9))
     }
 
-    func testInset() {
+    @Test
+    func inset() {
         let sut = Rectangle(x: 1, y: 2, width: 13, height: 17)
 
         let result = sut.inset(.init(left: 1, top: 2, right: 3, bottom: 5))
 
-        XCTAssertEqual(result.location, .init(x: 2, y: 4))
-        XCTAssertEqual(result.size, .init(x: 9, y: 10))
+        #expect(result.location == .init(x: 2, y: 4))
+        #expect(result.size == .init(x: 9, y: 10))
     }
 }
 
 // MARK: VectorReal
 
 extension Rectangle2Tests {
-    func testTransformedBounds_scale() {
+    @Test
+    func transformedBounds_scale() {
         let sut = Rectangle(x: 1, y: 2, width: 3, height: 4)
         let matrix = Matrix3x2D.transformation(
             xScale: 2,
@@ -143,11 +156,12 @@ extension Rectangle2Tests {
 
         let result = sut.transformedBounds(matrix)
 
-        XCTAssertEqual(result.location, .init(x: 2, y: 6))
-        XCTAssertEqual(result.size, .init(x: 6, y: 12))
+        #expect(result.location == .init(x: 2, y: 6))
+        #expect(result.size == .init(x: 6, y: 12))
     }
 
-    func testTransformedBounds_rotation() {
+    @Test
+    func transformedBounds_rotation() {
         let sut = Rectangle(x: 1, y: 2, width: 3, height: 4)
         let matrix = Matrix3x2D.transformation(
             xScale: 1,
@@ -163,7 +177,8 @@ extension Rectangle2Tests {
         assertEqual(result.size, .init(x: 4, y: 3), accuracy: 1.0e-15)
     }
 
-    func testTransformedBounds_translate() {
+    @Test
+    func transformedBounds_translate() {
         let sut = Rectangle(x: 1, y: 2, width: 3, height: 4)
         let matrix = Matrix3x2D.transformation(
             xScale: 1,
@@ -179,7 +194,8 @@ extension Rectangle2Tests {
         assertEqual(result.size, .init(x: 3, y: 4), accuracy: 1.0e-15)
     }
 
-    func testTransformedBounds_scaleRotation() {
+    @Test
+    func transformedBounds_scaleRotation() {
         let sut = Rectangle(x: 1, y: 2, width: 3, height: 4)
         let matrix = Matrix3x2D.transformation(
             xScale: 2,
@@ -195,7 +211,8 @@ extension Rectangle2Tests {
         assertEqual(result.size, .init(x: 12, y: 6), accuracy: 1.0e-14)
     }
 
-    func testTransformedBounds_rotationTranslation() {
+    @Test
+    func transformedBounds_rotationTranslation() {
         let sut = Rectangle(x: 1, y: 2, width: 3, height: 4)
         let matrix = Matrix3x2D.transformation(
             xScale: 1,
@@ -211,7 +228,8 @@ extension Rectangle2Tests {
         assertEqual(result.size, .init(x: 4, y: 3), accuracy: 1.0e-15)
     }
 
-    func testTransformedBounds_scaleRotationTranslation() {
+    @Test
+    func transformedBounds_scaleRotationTranslation() {
         let sut = Rectangle(x: 1, y: 2, width: 3, height: 4)
         let matrix = Matrix3x2D.transformation(
             xScale: 2,
@@ -231,41 +249,44 @@ extension Rectangle2Tests {
 // MARK: VectorAdditive & VectorComparable Conformance
 
 extension Rectangle2Tests {
-    func testContainsXY() {
+    @Test
+    func containsXY() {
         let sut = Rectangle(x: 1, y: 2, width: 3, height: 4)
 
-        XCTAssertTrue(sut.contains(x: 2, y: 3))
-        XCTAssertTrue(sut.contains(x: 1, y: 2))
-        XCTAssertTrue(sut.contains(x: 4, y: 2))
-        XCTAssertTrue(sut.contains(x: 4, y: 6))
-        XCTAssertTrue(sut.contains(x: 1, y: 6))
-        XCTAssertFalse(sut.contains(x: 0.9, y: 2))
-        XCTAssertFalse(sut.contains(x: 4.1, y: 2))
-        XCTAssertFalse(sut.contains(x: 4, y: 6.1))
-        XCTAssertFalse(sut.contains(x: 1, y: 6.1))
+        #expect(sut.contains(x: 2, y: 3))
+        #expect(sut.contains(x: 1, y: 2))
+        #expect(sut.contains(x: 4, y: 2))
+        #expect(sut.contains(x: 4, y: 6))
+        #expect(sut.contains(x: 1, y: 6))
+        #expect(!sut.contains(x: 0.9, y: 2))
+        #expect(!sut.contains(x: 4.1, y: 2))
+        #expect(!sut.contains(x: 4, y: 6.1))
+        #expect(!sut.contains(x: 1, y: 6.1))
     }
 }
 
 // MARK: Vector: VectorMultiplicative Conformance
 
 extension Rectangle2Tests {
-    func testScaledByXY() {
+    @Test
+    func scaledByXY() {
         let sut = Rectangle(x: 1, y: 2, width: 3, height: 4)
 
         let result = sut.scaledBy(x: 5, y: 7)
 
-        XCTAssertEqual(result.location, .init(x: 1, y: 2))
-        XCTAssertEqual(result.size, .init(x: 15, y: 28))
+        #expect(result.location == .init(x: 1, y: 2))
+        #expect(result.size == .init(x: 15, y: 28))
     }
 }
 
 // MARK: Scalar: FloatingPoint Conformance
 
 extension Rectangle2Tests {
-    func testFloatingPointInitWithBinaryInteger() {
+    @Test
+    func floatingPointInitWithBinaryInteger() {
         let sut = Rectangle2D(x: 1, y: 2, width: 3, height: 4)
 
-        XCTAssertEqual(sut.location, .init(x: 1, y: 2))
-        XCTAssertEqual(sut.size, .init(x: 3, y: 4))
+        #expect(sut.location == .init(x: 1, y: 2))
+        #expect(sut.size == .init(x: 3, y: 4))
     }
 }

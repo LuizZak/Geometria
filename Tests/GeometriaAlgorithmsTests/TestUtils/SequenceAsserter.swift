@@ -1,4 +1,4 @@
-import XCTest
+import Testing
 
 /// Aids in asserting that sequences feature a set of expected elements, with
 /// options to assert exact element count and out-of-order (for Set<> structures)
@@ -23,8 +23,7 @@ class SequenceAsserter<T: Hashable> {
 
     func assert<S: Sequence>(
         equals expected: S,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) where S.Element == T {
 
         let expected = _options.ignoreRepeated ? _deduplicateStable(expected) : Array(expected)
@@ -33,7 +32,7 @@ class SequenceAsserter<T: Hashable> {
         var lastIndexVerified = -1
         for (i, next) in expected.enumerated() {
             guard let nextIndex = _verifyItem(next) else {
-                XCTFail(
+                Issue.record(
                     """
                     Expected element \(next) not in actual sequence:
 
@@ -45,8 +44,7 @@ class SequenceAsserter<T: Hashable> {
 
                     \(expected)
                     """,
-                    file: file,
-                    line: line
+                    sourceLocation: sourceLocation
                 )
 
                 return
@@ -54,7 +52,7 @@ class SequenceAsserter<T: Hashable> {
 
             if _options.orderSensitive {
                 if nextIndex != lastIndexVerified + 1 {
-                    XCTFail(
+                    Issue.record(
                         """
                         Unexpected element at index \(i):
 
@@ -66,8 +64,7 @@ class SequenceAsserter<T: Hashable> {
 
                         \(next)
                         """,
-                        file: file,
-                        line: line
+                        sourceLocation: sourceLocation
                     )
 
                     return
@@ -80,7 +77,7 @@ class SequenceAsserter<T: Hashable> {
         // Assert elements that where unaccounted for
         let remaining = self.remaining
         if _options.exactElementCount, !remaining.isEmpty {
-            XCTFail(
+            Issue.record(
                 """
                 Unexpected elements remaining in actual sequence:
 
@@ -94,8 +91,7 @@ class SequenceAsserter<T: Hashable> {
 
                 \(expected)
                 """,
-                file: file,
-                line: line
+                sourceLocation: sourceLocation
             )
         }
     }

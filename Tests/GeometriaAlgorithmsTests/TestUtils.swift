@@ -1,4 +1,4 @@
-import XCTest
+import Testing
 import Geometria
 
 // MARK: FloatingPoint equality
@@ -9,16 +9,14 @@ func assertEqual<T: FloatingPoint>(
     _ v2: T,
     accuracy: T? = nil,
     _ messagePrefix: @escaping @autoclosure () -> String = "",
-    file: StaticString = #file,
-    line: UInt = #line
+    sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool {
-
     if let accuracy = accuracy {
-        XCTAssertEqual(v1, v2, accuracy: accuracy, "\(messagePrefix())", file: file, line: line)
+        #expect(abs(v1 - v2) <= accuracy, "\(messagePrefix())", sourceLocation: sourceLocation)
 
         return v1.isApproximatelyEqual(to: v2, absoluteTolerance: accuracy)
     } else {
-        XCTAssertEqual(v1, v2, "\(messagePrefix())", file: file, line: line)
+        #expect(v1 == v2, "\(messagePrefix())", sourceLocation: sourceLocation)
 
         return v1 == v2
     }
@@ -32,12 +30,10 @@ func assertEqual<V: Vector2Type>(
     _ vec2: V,
     accuracy: V.Scalar,
     messagePrefix: @escaping @autoclosure () -> String = "",
-    file: StaticString = #file,
-    line: UInt = #line
+    sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool where V.Scalar: FloatingPoint {
-
-    assertEqual(vec1.x, vec2.x, accuracy: accuracy, "\(messagePrefix())x", file: file, line: line) &&
-    assertEqual(vec1.y, vec2.y, accuracy: accuracy, "\(messagePrefix())y", file: file, line: line)
+    assertEqual(vec1.x, vec2.x, accuracy: accuracy, "\(messagePrefix())x", sourceLocation: sourceLocation) &&
+    assertEqual(vec1.y, vec2.y, accuracy: accuracy, "\(messagePrefix())y", sourceLocation: sourceLocation)
 }
 
 @discardableResult
@@ -46,13 +42,11 @@ func assertEqual<V: Vector3Type>(
     _ vec2: V,
     accuracy: V.Scalar,
     messagePrefix: @escaping @autoclosure () -> String = "",
-    file: StaticString = #file,
-    line: UInt = #line
+    sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool where V.Scalar: FloatingPoint {
-
-    assertEqual(vec1.x, vec2.x, accuracy: accuracy, "\(messagePrefix())x", file: file, line: line) &&
-    assertEqual(vec1.y, vec2.y, accuracy: accuracy, "\(messagePrefix())y", file: file, line: line) &&
-    assertEqual(vec1.z, vec2.z, accuracy: accuracy, "\(messagePrefix())z", file: file, line: line)
+    assertEqual(vec1.x, vec2.x, accuracy: accuracy, "\(messagePrefix())x", sourceLocation: sourceLocation) &&
+    assertEqual(vec1.y, vec2.y, accuracy: accuracy, "\(messagePrefix())y", sourceLocation: sourceLocation) &&
+    assertEqual(vec1.z, vec2.z, accuracy: accuracy, "\(messagePrefix())z", sourceLocation: sourceLocation)
 }
 
 @discardableResult
@@ -61,14 +55,12 @@ func assertEqual<V: Vector4Type>(
     _ vec2: V,
     accuracy: V.Scalar,
     messagePrefix: @escaping @autoclosure () -> String = "",
-    file: StaticString = #file,
-    line: UInt = #line
+    sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool where V.Scalar: FloatingPoint {
-
-    assertEqual(vec1.x, vec2.x, accuracy: accuracy, "\(messagePrefix())x", file: file, line: line) &&
-    assertEqual(vec1.y, vec2.y, accuracy: accuracy, "\(messagePrefix())y", file: file, line: line) &&
-    assertEqual(vec1.z, vec2.z, accuracy: accuracy, "\(messagePrefix())z", file: file, line: line) &&
-    assertEqual(vec1.w, vec2.w, accuracy: accuracy, "\(messagePrefix())w", file: file, line: line)
+    assertEqual(vec1.x, vec2.x, accuracy: accuracy, "\(messagePrefix())x", sourceLocation: sourceLocation) &&
+    assertEqual(vec1.y, vec2.y, accuracy: accuracy, "\(messagePrefix())y", sourceLocation: sourceLocation) &&
+    assertEqual(vec1.z, vec2.z, accuracy: accuracy, "\(messagePrefix())z", sourceLocation: sourceLocation) &&
+    assertEqual(vec1.w, vec2.w, accuracy: accuracy, "\(messagePrefix())w", sourceLocation: sourceLocation)
 }
 
 // MARK: FloatingPoint array equality
@@ -78,17 +70,15 @@ func assertEqual<T>(
     _ values1: [T],
     _ values2: [T],
     accuracy: T,
-    file: StaticString = #file,
-    line: UInt = #line
+    sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool where T: FloatingPoint {
-
     var success = true
 
     zip(values1, values2).enumerated().forEach { tuple in
         let index = tuple.offset
         let (v1, v2) = tuple.element
 
-        success = assertEqual(v1, v2, accuracy: accuracy, "\(index)", file: file, line: line) && success
+        success = assertEqual(v1, v2, accuracy: accuracy, "\(index)", sourceLocation: sourceLocation) && success
     }
 
     return success
@@ -101,24 +91,22 @@ func assertEqual<T>(
     _ values1: (T, T),
     _ values2: (T, T),
     accuracy: T,
-    file: StaticString = #file,
-    line: UInt = #line
+    sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool where T: FloatingPoint {
 
-    assertEqual(values1.0, values2.0, accuracy: accuracy, "\(values1) != \(values2)", file: file, line: line) &&
-    assertEqual(values1.1, values2.1, accuracy: accuracy, "\(values1) != \(values2)", file: file, line: line)
+    assertEqual(values1.0, values2.0, accuracy: accuracy, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
+    assertEqual(values1.1, values2.1, accuracy: accuracy, "\(values1) != \(values2)", sourceLocation: sourceLocation)
 }
 
 @discardableResult
 func assertEqual<T>(
     _ values1: (T, T),
     _ values2: (T, T),
-    file: StaticString = #file,
-    line: UInt = #line
+    sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool where T: FloatingPoint {
 
-    assertEqual(values1.0, values2.0, "\(values1) != \(values2)", file: file, line: line) &&
-    assertEqual(values1.1, values2.1, "\(values1) != \(values2)", file: file, line: line)
+    assertEqual(values1.0, values2.0, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
+    assertEqual(values1.1, values2.1, "\(values1) != \(values2)", sourceLocation: sourceLocation)
 }
 
 @discardableResult
@@ -126,26 +114,24 @@ func assertEqual<T>(
     _ values1: (T, T, T),
     _ values2: (T, T, T),
     accuracy: T,
-    file: StaticString = #file,
-    line: UInt = #line
+    sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool where T: FloatingPoint {
 
-    assertEqual(values1.0, values2.0, accuracy: accuracy, "\(values1) != \(values2)", file: file, line: line) &&
-    assertEqual(values1.1, values2.1, accuracy: accuracy, "\(values1) != \(values2)", file: file, line: line) &&
-    assertEqual(values1.2, values2.2, accuracy: accuracy, "\(values1) != \(values2)", file: file, line: line)
+    assertEqual(values1.0, values2.0, accuracy: accuracy, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
+    assertEqual(values1.1, values2.1, accuracy: accuracy, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
+    assertEqual(values1.2, values2.2, accuracy: accuracy, "\(values1) != \(values2)", sourceLocation: sourceLocation)
 }
 
 @discardableResult
 func assertEqual<T>(
     _ values1: (T, T, T),
     _ values2: (T, T, T),
-    file: StaticString = #file,
-    line: UInt = #line
+    sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool where T: FloatingPoint {
 
-    assertEqual(values1.0, values2.0, "\(values1) != \(values2)", file: file, line: line) &&
-    assertEqual(values1.1, values2.1, "\(values1) != \(values2)", file: file, line: line) &&
-    assertEqual(values1.2, values2.2, "\(values1) != \(values2)", file: file, line: line)
+    assertEqual(values1.0, values2.0, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
+    assertEqual(values1.1, values2.1, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
+    assertEqual(values1.2, values2.2, "\(values1) != \(values2)", sourceLocation: sourceLocation)
 }
 
 @discardableResult
@@ -153,28 +139,25 @@ func assertEqual<T>(
     _ values1: (T, T, T, T),
     _ values2: (T, T, T, T),
     accuracy: T,
-    file: StaticString = #file,
-    line: UInt = #line
+    sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool where T: FloatingPoint {
 
-    assertEqual(values1.0, values2.0, accuracy: accuracy, "\(values1) != \(values2)", file: file, line: line) &&
-    assertEqual(values1.1, values2.1, accuracy: accuracy, "\(values1) != \(values2)", file: file, line: line) &&
-    assertEqual(values1.2, values2.2, accuracy: accuracy, "\(values1) != \(values2)", file: file, line: line) &&
-    assertEqual(values1.3, values2.3, accuracy: accuracy, "\(values1) != \(values2)", file: file, line: line)
+    assertEqual(values1.0, values2.0, accuracy: accuracy, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
+    assertEqual(values1.1, values2.1, accuracy: accuracy, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
+    assertEqual(values1.2, values2.2, accuracy: accuracy, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
+    assertEqual(values1.3, values2.3, accuracy: accuracy, "\(values1) != \(values2)", sourceLocation: sourceLocation)
 }
 
 @discardableResult
 func assertEqual<T>(
     _ values1: (T, T, T, T),
     _ values2: (T, T, T, T),
-    file: StaticString = #file,
-    line: UInt = #line
+    sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool where T: FloatingPoint {
-
-    assertEqual(values1.0, values2.0, "\(values1) != \(values2)", file: file, line: line) &&
-    assertEqual(values1.1, values2.1, "\(values1) != \(values2)", file: file, line: line) &&
-    assertEqual(values1.2, values2.2, "\(values1) != \(values2)", file: file, line: line) &&
-    assertEqual(values1.3, values2.3, "\(values1) != \(values2)", file: file, line: line)
+    assertEqual(values1.0, values2.0, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
+    assertEqual(values1.1, values2.1, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
+    assertEqual(values1.2, values2.2, "\(values1) != \(values2)", sourceLocation: sourceLocation) &&
+    assertEqual(values1.3, values2.3, "\(values1) != \(values2)", sourceLocation: sourceLocation)
 }
 
 // MARK: SIMD3 equality
@@ -187,13 +170,11 @@ func assertEqual<T>(
     _ simd1: SIMD3<T>,
     _ simd2: SIMD3<T>,
     accuracy: T,
-    file: StaticString = #file,
-    line: UInt = #line
+    sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool where T: FloatingPoint {
-
-    assertEqual(simd1.x, simd2.x, accuracy: accuracy, "x", file: file, line: line) &&
-    assertEqual(simd1.y, simd2.y, accuracy: accuracy, "y", file: file, line: line) &&
-    assertEqual(simd1.z, simd2.z, accuracy: accuracy, "z", file: file, line: line)
+    assertEqual(simd1.x, simd2.x, accuracy: accuracy, "x", sourceLocation: sourceLocation) &&
+    assertEqual(simd1.y, simd2.y, accuracy: accuracy, "y", sourceLocation: sourceLocation) &&
+    assertEqual(simd1.z, simd2.z, accuracy: accuracy, "z", sourceLocation: sourceLocation)
 }
 
 #endif // #if canImport(simd)
@@ -205,11 +186,9 @@ func assertEqual<T>(
 func assertEqual<T: Vector2FloatingPoint>(
     _ actual: ConvexLineIntersection<T>,
     _ expected: ConvexLineIntersection<T>,
-    file: StaticString = #file,
-    line: UInt = #line
+    sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool {
-
-    _assertEqual(actual, expected, file: file, line: line) { point -> String in
+    _assertEqual(actual, expected, sourceLocation: sourceLocation) { point -> String in
         ".init(x: \(point.x), y: \(point.y))"
     }
 }
@@ -218,11 +197,9 @@ func assertEqual<T: Vector2FloatingPoint>(
 func assertEqual<T: Vector3FloatingPoint>(
     _ actual: ConvexLineIntersection<T>,
     _ expected: ConvexLineIntersection<T>,
-    file: StaticString = #file,
-    line: UInt = #line
+    sourceLocation: SourceLocation = #_sourceLocation
 ) -> Bool {
-
-    return _assertEqual(actual, expected, file: file, line: line) { point -> String in
+    return _assertEqual(actual, expected, sourceLocation: sourceLocation) { point -> String in
         ".init(x: \(point.x), y: \(point.y), z: \(point.z))"
     }
 }
@@ -231,8 +208,7 @@ func assertEqual<T: Vector3FloatingPoint>(
 func _assertEqual<T: VectorFloatingPoint>(
     _ act: ConvexLineIntersection<T>,
     _ exp: ConvexLineIntersection<T>,
-    file: StaticString,
-    line: UInt,
+    sourceLocation: SourceLocation = #_sourceLocation,
     printPoint: @escaping (T) -> String
 ) -> Bool {
 
@@ -240,7 +216,7 @@ func _assertEqual<T: VectorFloatingPoint>(
         return true
     }
 
-    XCTFail("\(act) is not equal to \(exp)", file: file, line: line)
+    Issue.record("\(act) is not equal to \(exp)", sourceLocation: sourceLocation)
 
     let printPointNormal: (LineIntersectionPointNormal<T>) -> String = { pn in
         """

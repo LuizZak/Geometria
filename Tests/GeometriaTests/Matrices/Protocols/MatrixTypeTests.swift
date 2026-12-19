@@ -1,10 +1,11 @@
-import XCTest
+import Testing
 import RealModule
 import Geometria
 import TestCommons
 
-class MatrixTypeTests: XCTestCase {
-    func testInitWithRowMajorValues() {
+struct MatrixTypeTests {
+    @Test
+    func initWithRowMajorValues() {
         let values = [
             0.0, 1.0,  2.0,  3.0,
             4.0, 5.0,  6.0,  7.0,
@@ -12,16 +13,15 @@ class MatrixTypeTests: XCTestCase {
         ]
         let sut = TestMatrix4x4(rowMajorValues: values)
 
-        XCTAssertEqual(
-            sut.values, [
+        #expect(sut.values == [
                 0.0, 1.0,  2.0,  3.0,
                 4.0, 5.0,  6.0,  7.0,
                 8.0, 9.0, 10.0, 11.0,
-            ]
-        )
+            ])
     }
 
-    func testInitWithColumnMajorValues() {
+    @Test
+    func initWithColumnMajorValues() {
         let values = [
             0.0, 4.0,  8.0,
             1.0, 5.0,  9.0,
@@ -30,42 +30,38 @@ class MatrixTypeTests: XCTestCase {
         ]
         let sut = TestMatrix4x4(columnMajorValues: values)
 
-        XCTAssertEqual(
-            sut.values, [
+        #expect(sut.values == [
                 0.0, 1.0,  2.0,  3.0,
                 4.0, 5.0,  6.0,  7.0,
                 8.0, 9.0, 10.0, 11.0,
-            ]
-        )
+            ])
     }
 
-    func testRowMajorValues() {
+    @Test
+    func rowMajorValues() {
         let sut = TestMatrix4x4()
 
         let result = sut.rowMajorValues()
 
-        XCTAssertEqual(
-            result, [
+        #expect(result == [
                 0.0, 1.0,  2.0,  3.0,
                 4.0, 5.0,  6.0,  7.0,
                 8.0, 9.0, 10.0, 11.0,
-            ]
-        )
+            ])
     }
 
-    func testColumnMajorValues() {
+    @Test
+    func columnMajorValues() {
         let sut = TestMatrix4x4()
 
         let result = sut.columnMajorValues()
 
-        XCTAssertEqual(
-            result, [
+        #expect(result == [
                  0.0, 4.0,  8.0,
                  1.0, 5.0,  9.0,
                  2.0, 6.0, 10.0,
                  3.0, 7.0, 11.0,
-            ]
-        )
+            ])
     }
 }
 

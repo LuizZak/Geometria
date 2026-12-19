@@ -1,12 +1,14 @@
-import XCTest
+import Foundation
+import Testing
 import Geometria
 import TestCommons
 
-class AABBTests: XCTestCase {
+struct AABBTests {
     typealias Box = AABB2D
     typealias AABB3 = AABB3D
 
-    func testCodable() throws {
+    @Test
+    func codable() throws {
         let sut = Box(
             minimum: .init(x: 1, y: 2),
             maximum: .init(x: 3, y: 4)
@@ -17,33 +19,36 @@ class AABBTests: XCTestCase {
         let data = try encoder.encode(sut)
         let result = try decoder.decode(Box.self, from: data)
 
-        XCTAssertEqual(sut, result)
+        #expect(sut == result)
     }
 
-    func testInitWithMinimumMaximum() {
+    @Test
+    func initWithMinimumMaximum() {
         let sut = Box(
             minimum: .init(x: 1, y: 2),
             maximum: .init(x: 3, y: 4)
         )
 
-        XCTAssertEqual(sut.minimum, .init(x: 1, y: 2))
-        XCTAssertEqual(sut.maximum, .init(x: 3, y: 4))
+        #expect(sut.minimum == .init(x: 1, y: 2))
+        #expect(sut.maximum == .init(x: 3, y: 4))
     }
 
-    func testLocation() {
+    @Test
+    func location() {
         let sut = Box(
             minimum: .init(x: 1, y: 2),
             maximum: .init(x: 3, y: 4)
         )
 
-        XCTAssertEqual(sut.location, .init(x: 1, y: 2))
+        #expect(sut.location == .init(x: 1, y: 2))
     }
 }
 
 // MARK: BoundableType Conformance
 
 extension AABBTests {
-    func testBounds() {
+    @Test
+    func bounds() {
         let sut = Box(
             minimum: .init(x: 1, y: 2),
             maximum: .init(x: 3, y: 6)
@@ -51,129 +56,124 @@ extension AABBTests {
 
         let result = sut.bounds
 
-        XCTAssertEqual(result.minimum, .init(x: 1, y: 2))
-        XCTAssertEqual(result.maximum, .init(x: 3, y: 6))
+        #expect(result.minimum == .init(x: 1, y: 2))
+        #expect(result.maximum == .init(x: 3, y: 6))
     }
 }
 
 // MARK: Equatable Conformance
 
 extension AABBTests {
-    func testEquality() {
-        XCTAssertEqual(
-            Box(
+    @Test
+    func equality() {
+        #expect(Box(
                 minimum: .init(x: 1, y: 2),
                 maximum: .init(x: 3, y: 4)
-            ),
-            Box(
+            ) == Box(
                 minimum: .init(x: 1, y: 2),
                 maximum: .init(x: 3, y: 4)
-            )
-        )
+            ))
     }
 
-    func testUnequality() {
-        XCTAssertNotEqual(
-            Box(
+    @Test
+    func unequality() {
+        #expect(Box(
                 minimum: .init(x: 999, y: 2),
                 maximum: .init(x: 3, y: 4)
-            ),
-            Box(minimum: .init(x: 1, y: 2),
+            ) != Box(minimum: .init(x: 1, y: 2),
                 maximum: .init(x: 3, y: 4)
-            )
-        )
+            ))
 
-        XCTAssertNotEqual(
-            Box(
+        #expect(Box(
                 minimum: .init(x: 1, y: 999),
                 maximum: .init(x: 3, y: 4)
-            ),
-            Box(
+            ) != Box(
                 minimum: .init(x: 1, y: 2),
                 maximum: .init(x: 3, y: 4)
-            )
-        )
+            ))
 
-        XCTAssertNotEqual(
-            Box(
+        #expect(Box(
                 minimum: .init(x: 1, y: 2),
                 maximum: .init(x: 999, y: 4)
-            ),
-            Box(
+            ) != Box(
                 minimum: .init(x: 1, y: 2),
                 maximum: .init(x: 3, y: 4)
-            )
-        )
+            ))
 
-        XCTAssertNotEqual(
-            Box(
+        #expect(Box(
                 minimum: .init(x: 1, y: 2),
                 maximum: .init(x: 3, y: 999)
-            ),
-            Box(
+            ) != Box(
                 minimum: .init(x: 1, y: 2),
                 maximum: .init(x: 3, y: 4)
-            )
-        )
+            ))
     }
 
-    func testIsSizeZero_zeroArea() {
+    @Test
+    func isSizeZero_zeroArea() {
         let sut = Box(minimum: .init(x: 0, y: 0), maximum: .init(x: 0, y: 0))
 
-        XCTAssertTrue(sut.isSizeZero)
+        #expect(sut.isSizeZero)
     }
 
-    func testIsSizeZero_zeroWidth() {
+    @Test
+    func isSizeZero_zeroWidth() {
         let sut = Box(minimum: .init(x: 0, y: 0), maximum: .init(x: 0, y: 1))
 
-        XCTAssertFalse(sut.isSizeZero)
+        #expect(!sut.isSizeZero)
     }
 
-    func testIsSizeZero_zeroHeight() {
+    @Test
+    func isSizeZero_zeroHeight() {
         let sut = Box(minimum: .init(x: 0, y: 0), maximum: .init(x: 1, y: 0))
 
-        XCTAssertFalse(sut.isSizeZero)
+        #expect(!sut.isSizeZero)
     }
 
-    func testIsSizeZero_nonZeroArea() {
+    @Test
+    func isSizeZero_nonZeroArea() {
         let sut = Box(minimum: .init(x: 0, y: 0), maximum: .init(x: 1, y: 1))
 
-        XCTAssertFalse(sut.isSizeZero)
+        #expect(!sut.isSizeZero)
     }
 }
 
 // MARK: VectorComparable Conformance
 
 extension AABBTests {
-    func testIsValid() {
-        XCTAssertTrue(Box(minimum: .zero, maximum: .zero).isValid)
-        XCTAssertTrue(Box(minimum: .zero, maximum: .one).isValid)
-        XCTAssertTrue(Box(minimum: .zero, maximum: .init(x: 0, y: 1)).isValid)
-        XCTAssertTrue(Box(minimum: .zero, maximum: .init(x: 1, y: 0)).isValid)
-        XCTAssertFalse(Box(minimum: .init(x: 0, y: 1), maximum: .zero).isValid)
-        XCTAssertFalse(Box(minimum: .init(x: 1, y: 0), maximum: .zero).isValid)
-        XCTAssertFalse(Box(minimum: .one, maximum: .zero).isValid)
+    @Test
+    func isValid() {
+        #expect(Box(minimum: .zero, maximum: .zero).isValid)
+        #expect(Box(minimum: .zero, maximum: .one).isValid)
+        #expect(Box(minimum: .zero, maximum: .init(x: 0, y: 1)).isValid)
+        #expect(Box(minimum: .zero, maximum: .init(x: 1, y: 0)).isValid)
+        #expect(!Box(minimum: .init(x: 0, y: 1), maximum: .zero).isValid)
+        #expect(!Box(minimum: .init(x: 1, y: 0), maximum: .zero).isValid)
+        #expect(!Box(minimum: .one, maximum: .zero).isValid)
     }
 
-    func testInitOfPoints_2Points() {
+    @Test
+    func initOfPoints_2Points() {
         let result = Box(of: .init(x: -5, y: 6), .init(x: 3, y: -2))
 
-        XCTAssertEqual(result.minimum, .init(x: -5, y: -2))
-        XCTAssertEqual(result.maximum, .init(x: 3, y: 6))
+        #expect(result.minimum == .init(x: -5, y: -2))
+        #expect(result.maximum == .init(x: 3, y: 6))
     }
 
-    func testInitOfPoints_3Points() {
+    @Test
+    func initOfPoints_3Points() {
         let result =
         Box(of: .init(x: -5, y: 4),
             .init(x: 3, y: -2),
             .init(x: 2, y: 6)
         )
 
-        XCTAssertEqual(result.minimum, .init(x: -5, y: -2))
-        XCTAssertEqual(result.maximum, .init(x: 3, y: 6))
+        #expect(result.minimum == .init(x: -5, y: -2))
+        #expect(result.maximum == .init(x: 3, y: 6))
     }
 
-    func testInitOfPoints_4Points() {
+    @Test
+    func initOfPoints_4Points() {
         let result =
         Box(of: .init(x: -5, y: 4),
             .init(x: 3, y: -2),
@@ -181,197 +181,218 @@ extension AABBTests {
             .init(x: 2, y: 6)
         )
 
-        XCTAssertEqual(result.minimum, .init(x: -5, y: -2))
-        XCTAssertEqual(result.maximum, .init(x: 3, y: 6))
+        #expect(result.minimum == .init(x: -5, y: -2))
+        #expect(result.maximum == .init(x: 3, y: 6))
     }
 
-    func testExpandToIncludePoint() {
+    @Test
+    func expandToIncludePoint() {
         var sut = Box.zero
 
         sut.expand(toInclude: .init(x: -1, y: 2))
         sut.expand(toInclude: .init(x: 3, y: -5))
 
-        XCTAssertEqual(sut.minimum, .init(x: -1, y: -5))
-        XCTAssertEqual(sut.maximum, .init(x: 3, y: 2))
+        #expect(sut.minimum == .init(x: -1, y: -5))
+        #expect(sut.maximum == .init(x: 3, y: 2))
     }
 
-    func testExpandToIncludePoints() {
+    @Test
+    func expandToIncludePoints() {
         var sut = Box.zero
 
         sut.expand(toInclude: [.init(x: -1, y: 2), .init(x: 3, y: -5)])
 
-        XCTAssertEqual(sut.minimum, .init(x: -1, y: -5))
-        XCTAssertEqual(sut.maximum, .init(x: 3, y: 2))
+        #expect(sut.minimum == .init(x: -1, y: -5))
+        #expect(sut.maximum == .init(x: 3, y: 2))
     }
 
-    func testClamp_outOfBounds() {
+    @Test
+    func clamp_outOfBounds() {
         let sut = Box(minimum: .init(x: 2, y: 3), maximum: .init(x: 7, y: 11))
 
-        XCTAssertEqual(sut.clamp(.init(x: 0, y: 0)), .init(x: 2, y: 3))
-        XCTAssertEqual(sut.clamp(.init(x: 12, y: 12)), .init(x: 7, y: 11))
-        XCTAssertEqual(sut.clamp(.init(x: 0, y: 5)), .init(x: 2, y: 5))
-        XCTAssertEqual(sut.clamp(.init(x: 5, y: 1)), .init(x: 5, y: 3))
+        #expect(sut.clamp(.init(x: 0, y: 0)) == .init(x: 2, y: 3))
+        #expect(sut.clamp(.init(x: 12, y: 12)) == .init(x: 7, y: 11))
+        #expect(sut.clamp(.init(x: 0, y: 5)) == .init(x: 2, y: 5))
+        #expect(sut.clamp(.init(x: 5, y: 1)) == .init(x: 5, y: 3))
     }
 
-    func testClamp_withinBounds() {
+    @Test
+    func clamp_withinBounds() {
         let sut = Box(minimum: .init(x: 2, y: 3), maximum: .init(x: 7, y: 11))
 
-        XCTAssertEqual(sut.clamp(.init(x: 3, y: 5)), .init(x: 3, y: 5))
+        #expect(sut.clamp(.init(x: 3, y: 5)) == .init(x: 3, y: 5))
     }
 
-    func testContainsPoint() {
+    @Test
+    func containsPoint() {
         let sut = Box(minimum: .init(x: 0, y: 1), maximum: .init(x: 5, y: 8))
 
-        XCTAssertTrue(sut.contains(.init(x: 0, y: 1)))
-        XCTAssertTrue(sut.contains(.init(x: 5, y: 1)))
-        XCTAssertTrue(sut.contains(.init(x: 5, y: 7)))
-        XCTAssertTrue(sut.contains(.init(x: 5, y: 1)))
-        XCTAssertTrue(sut.contains(.init(x: 3, y: 3)))
-        XCTAssertFalse(sut.contains(.init(x: -1, y: 1)))
-        XCTAssertFalse(sut.contains(.init(x: 6, y: 1)))
-        XCTAssertFalse(sut.contains(.init(x: 6, y: 7)))
-        XCTAssertFalse(sut.contains(.init(x: 5, y: 0)))
+        #expect(sut.contains(.init(x: 0, y: 1)))
+        #expect(sut.contains(.init(x: 5, y: 1)))
+        #expect(sut.contains(.init(x: 5, y: 7)))
+        #expect(sut.contains(.init(x: 5, y: 1)))
+        #expect(sut.contains(.init(x: 3, y: 3)))
+        #expect(!sut.contains(.init(x: -1, y: 1)))
+        #expect(!sut.contains(.init(x: 6, y: 1)))
+        #expect(!sut.contains(.init(x: 6, y: 7)))
+        #expect(!sut.contains(.init(x: 5, y: 0)))
     }
 }
 
 // MARK: SelfIntersectableRectangleType Conformance
 
 extension AABBTests {
-    func testContainsAABB() {
+    @Test
+    func containsAABB() {
         let sut = Box(x: 0, y: 1, width: 5, height: 7)
 
-        XCTAssertTrue(sut.contains(Box(x: 1, y: 2, width: 3, height: 4)))
-        XCTAssertFalse(sut.contains(Box(x: -1, y: 2, width: 3, height: 4)))
-        XCTAssertFalse(sut.contains(Box(x: 1, y: -2, width: 3, height: 4)))
-        XCTAssertFalse(sut.contains(Box(x: 1, y: 2, width: 5, height: 4)))
-        XCTAssertFalse(sut.contains(Box(x: 1, y: 2, width: 3, height: 7)))
+        #expect(sut.contains(Box(x: 1, y: 2, width: 3, height: 4)))
+        #expect(!sut.contains(Box(x: -1, y: 2, width: 3, height: 4)))
+        #expect(!sut.contains(Box(x: 1, y: -2, width: 3, height: 4)))
+        #expect(!sut.contains(Box(x: 1, y: 2, width: 5, height: 4)))
+        #expect(!sut.contains(Box(x: 1, y: 2, width: 3, height: 7)))
     }
 
-    func testContainsAABB_returnsTrueForEqualBox() {
+    @Test
+    func containsAABB_returnsTrueForEqualBox() {
         let sut = Box(x: 0, y: 1, width: 5, height: 7)
 
-        XCTAssertTrue(sut.contains(sut))
+        #expect(sut.contains(sut))
     }
 
-    func testIntersectsAABB() {
+    @Test
+    func intersectsAABB() {
         let sut = Box(x: 0, y: 0, width: 3, height: 3)
 
-        XCTAssertTrue(sut.intersects(Box(x: -1, y: -1, width: 2, height: 2)))
-        XCTAssertFalse(sut.intersects(Box(x: -3, y: 0, width: 2, height: 2)))
-        XCTAssertFalse(sut.intersects(Box(x: 0, y: -3, width: 2, height: 2)))
-        XCTAssertFalse(sut.intersects(Box(x: 4, y: 0, width: 2, height: 2)))
-        XCTAssertFalse(sut.intersects(Box(x: 0, y: 4, width: 2, height: 2)))
+        #expect(sut.intersects(Box(x: -1, y: -1, width: 2, height: 2)))
+        #expect(!sut.intersects(Box(x: -3, y: 0, width: 2, height: 2)))
+        #expect(!sut.intersects(Box(x: 0, y: -3, width: 2, height: 2)))
+        #expect(!sut.intersects(Box(x: 4, y: 0, width: 2, height: 2)))
+        #expect(!sut.intersects(Box(x: 0, y: 4, width: 2, height: 2)))
     }
 
-    func testIntersectsAABB_edgeIntersections() {
+    @Test
+    func intersectsAABB_edgeIntersections() {
         let sut = Box(x: 0, y: 0, width: 3, height: 3)
 
-        XCTAssertTrue(sut.intersects(Box(x: -2, y: -2, width: 2, height: 2)))
-        XCTAssertTrue(sut.intersects(Box(x: -2, y: 3, width: 2, height: 2)))
-        XCTAssertTrue(sut.intersects(Box(x: 3, y: -2, width: 2, height: 2)))
-        XCTAssertTrue(sut.intersects(Box(x: 3, y: 3, width: 2, height: 2)))
+        #expect(sut.intersects(Box(x: -2, y: -2, width: 2, height: 2)))
+        #expect(sut.intersects(Box(x: -2, y: 3, width: 2, height: 2)))
+        #expect(sut.intersects(Box(x: 3, y: -2, width: 2, height: 2)))
+        #expect(sut.intersects(Box(x: 3, y: 3, width: 2, height: 2)))
     }
 
-    func testUnion() {
+    @Test
+    func union() {
         let sut = Box(x: 1, y: 2, width: 3, height: 5)
 
         let result = sut.union(.init(x: 7, y: 13, width: 17, height: 19))
 
-        XCTAssertEqual(result.location, .init(x: 1, y: 2))
-        XCTAssertEqual(result.size, .init(x: 23, y: 30))
+        #expect(result.location == .init(x: 1, y: 2))
+        #expect(result.size == .init(x: 23, y: 30))
     }
 
-    func testIntersection_sameAABB() {
+    @Test
+    func intersection_sameAABB() {
         let rect = Box(x: 1, y: 2, width: 3, height: 4)
 
         let result = rect.intersection(rect)
 
-        XCTAssertEqual(result, rect)
+        #expect(result == rect)
     }
 
-    func testIntersection_overlappingAABB() {
+    @Test
+    func intersection_overlappingAABB() {
         let rect1 = Box(x: 1, y: 2, width: 3, height: 4)
         let rect2 = Box(x: -1, y: 1, width: 3, height: 4)
 
         let result = rect1.intersection(rect2)
 
-        XCTAssertEqual(result, Box(x: 1, y: 2, width: 1, height: 3))
+        #expect(result == Box(x: 1, y: 2, width: 1, height: 3))
     }
 
-    func testIntersection_edgeOnly() {
+    @Test
+    func intersection_edgeOnly() {
         let rect1 = Box(x: 1, y: 2, width: 3, height: 4)
         let rect2 = Box(x: -2, y: 2, width: 3, height: 4)
 
         let result = rect1.intersection(rect2)
 
-        XCTAssertEqual(result, Box(x: 1, y: 2, width: 0, height: 4))
+        #expect(result == Box(x: 1, y: 2, width: 0, height: 4))
     }
 
-    func testIntersection_cornerOnly() {
+    @Test
+    func intersection_cornerOnly() {
         let rect1 = Box(x: 1, y: 2, width: 3, height: 4)
         let rect2 = Box(x: -2, y: -2, width: 3, height: 4)
 
         let result = rect1.intersection(rect2)
 
-        XCTAssertEqual(result, Box(x: 1, y: 2, width: 0, height: 0))
+        #expect(result == Box(x: 1, y: 2, width: 0, height: 0))
     }
 
-    func testIntersection_noIntersection() {
+    @Test
+    func intersection_noIntersection() {
         let rect1 = Box(x: 1, y: 2, width: 3, height: 4)
         let rect2 = Box(x: -3, y: -3, width: 3, height: 4)
 
         let result = rect1.intersection(rect2)
 
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
 }
 
 // MARK: VectorAdditive Conformance
 
 extension AABBTests {
-    func testSize() {
+    @Test
+    func size() {
         let sut = Box(minimum: .init(x: 0, y: 1), maximum: .init(x: 2, y: 4))
 
-        XCTAssertEqual(sut.size, .init(x: 2, y: 3))
+        #expect(sut.size == .init(x: 2, y: 3))
     }
 
-    func testIsZero() {
-        XCTAssertTrue(Box(minimum: .zero, maximum: .zero).isZero)
-        XCTAssertFalse(Box(minimum: .zero, maximum: .one).isZero)
-        XCTAssertFalse(Box(minimum: .zero, maximum: .init(x: 0, y: 1)).isZero)
-        XCTAssertFalse(Box(minimum: .zero, maximum: .init(x: 1, y: 0)).isZero)
-        XCTAssertFalse(Box(minimum: .init(x: 0, y: 1), maximum: .zero).isZero)
-        XCTAssertFalse(Box(minimum: .init(x: 1, y: 0), maximum: .zero).isZero)
-        XCTAssertFalse(Box(minimum: .one, maximum: .zero).isZero)
+    @Test
+    func isZero() {
+        #expect(Box(minimum: .zero, maximum: .zero).isZero)
+        #expect(!Box(minimum: .zero, maximum: .one).isZero)
+        #expect(!Box(minimum: .zero, maximum: .init(x: 0, y: 1)).isZero)
+        #expect(!Box(minimum: .zero, maximum: .init(x: 1, y: 0)).isZero)
+        #expect(!Box(minimum: .init(x: 0, y: 1), maximum: .zero).isZero)
+        #expect(!Box(minimum: .init(x: 1, y: 0), maximum: .zero).isZero)
+        #expect(!Box(minimum: .one, maximum: .zero).isZero)
     }
 
-    func testAsRectangle() {
+    @Test
+    func asRectangle() {
         let sut = Box(minimum: .init(x: 0, y: 1), maximum: .init(x: 2, y: 4))
 
         let result = sut.asRectangle
 
-        XCTAssertEqual(result, NRectangle(x: 0, y: 1, width: 2, height: 3))
+        #expect(result == NRectangle(x: 0, y: 1, width: 2, height: 3))
     }
 
-    func testInitEmpty() {
+    @Test
+    func initEmpty() {
         let sut = Box()
 
-        XCTAssertEqual(sut.minimum, .zero)
-        XCTAssertEqual(sut.maximum, .zero)
+        #expect(sut.minimum == .zero)
+        #expect(sut.maximum == .zero)
     }
 
-    func testInitWithLocationSize() {
+    @Test
+    func initWithLocationSize() {
         let sut = Box(location: .init(x: 1, y: 2), size: .init(x: 3, y: 4))
 
-        XCTAssertEqual(sut.minimum, .init(x: 1, y: 2))
-        XCTAssertEqual(sut.maximum, .init(x: 4, y: 6))
+        #expect(sut.minimum == .init(x: 1, y: 2))
+        #expect(sut.maximum == .init(x: 4, y: 6))
     }
 }
 
 // MARK: VectorAdditive & VectorComparable Conformance
 
 extension AABBTests {
-    func testInitOfPoints_variadic() {
+    @Test
+    func initOfPoints_variadic() {
         let result =
             Box(of:
                 .init(x: -5, y: 4),
@@ -381,11 +402,12 @@ extension AABBTests {
                 .init(x: 2, y: 6)
             )
 
-        XCTAssertEqual(result.minimum, .init(x: -5, y: -2))
-        XCTAssertEqual(result.maximum, .init(x: 3, y: 6))
+        #expect(result.minimum == .init(x: -5, y: -2))
+        #expect(result.maximum == .init(x: 3, y: 6))
     }
 
-    func testInitPoints() {
+    @Test
+    func initPoints() {
         let result = Box(points: [
             .init(x: -5, y: 4),
             .init(x: 3, y: -2),
@@ -394,18 +416,20 @@ extension AABBTests {
             .init(x: 2, y: 6),
         ])
 
-        XCTAssertEqual(result.minimum, .init(x: -5, y: -2))
-        XCTAssertEqual(result.maximum, .init(x: 3, y: 6))
+        #expect(result.minimum == .init(x: -5, y: -2))
+        #expect(result.maximum == .init(x: 3, y: 6))
     }
 
-    func testInitPoints_empty() {
+    @Test
+    func initPoints_empty() {
         let result = Box(points: [])
 
-        XCTAssertEqual(result.minimum, .zero)
-        XCTAssertEqual(result.maximum, .zero)
+        #expect(result.minimum == .zero)
+        #expect(result.maximum == .zero)
     }
 
-    func testInitAABBs() {
+    @Test
+    func initAABBs() {
         let aabb1 = Box(
             minimum: .init(x: -5, y: -2),
             maximum: .init(x: 3, y: 4)
@@ -421,11 +445,12 @@ extension AABBTests {
 
         let result = Box(aabbs: [aabb1, aabb2, aabb3])
 
-        XCTAssertEqual(result.minimum, .init(x: -5, y: -2))
-        XCTAssertEqual(result.maximum, .init(x: 7, y: 12))
+        #expect(result.minimum == .init(x: -5, y: -2))
+        #expect(result.maximum == .init(x: 7, y: 12))
     }
 
-    func testInitAABBs_singleAABB() {
+    @Test
+    func initAABBs_singleAABB() {
         let aabb1 = Box(
             minimum: .init(x: -25, y: -16),
             maximum: .init(x: -15, y: -20)
@@ -433,33 +458,36 @@ extension AABBTests {
 
         let result = Box(aabbs: [aabb1])
 
-        XCTAssertEqual(result.minimum, .init(x: -25, y: -20))
-        XCTAssertEqual(result.maximum, .init(x: -15, y: -16))
+        #expect(result.minimum == .init(x: -25, y: -20))
+        #expect(result.maximum == .init(x: -15, y: -16))
     }
 
-    func testInitAABBs_empty() {
+    @Test
+    func initAABBs_empty() {
         let result = Box(aabbs: [])
 
-        XCTAssertEqual(result.minimum, .zero)
-        XCTAssertEqual(result.maximum, .zero)
+        #expect(result.minimum == .zero)
+        #expect(result.maximum == .zero)
     }
 }
 
 // MARK: Vector: VectorMultiplicative Tests
 
 extension AABBTests {
-    func testUnit() {
+    @Test
+    func unit() {
         let sut = Box.unit
 
-        XCTAssertEqual(sut.minimum, .zero)
-        XCTAssertEqual(sut.maximum, .one)
+        #expect(sut.minimum == .zero)
+        #expect(sut.maximum == .one)
     }
 }
 
 // MARK: DivisibleRectangleType where Vector: VectorDivisible & VectorComparable Tests
 
 extension AABBTests {
-    func testSubdivided_2D() {
+    @Test
+    func subdivided_2D() {
         TestFixture.beginFixture(lineScale: 5, renderScale: 20) { fixture in
             let sut = Box(
                 minimum: .init(x: -5, y: -2),
@@ -479,7 +507,8 @@ extension AABBTests {
         }
     }
 
-    func testSubdivided_3D() {
+    @Test
+    func subdivided_3D() {
         TestFixture.beginFixture(lineScale: 1.0, renderScale: 20.0) { fixture in
             let sut = AABB3(
                 minimum: .init(x: -5, y: -2, z: -1),
@@ -511,135 +540,154 @@ extension AABBTests {
 extension AABBTests {
     // MARK: intersects(line:)
 
-    func testIntersectsLine_2d_line() {
+    @Test
+    func intersectsLine_2d_line() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 2, y1: 9, x2: 15, y2: 5)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_line_alongEdge_returnsTrue() {
+    @Test
+    func intersectsLine_2d_line_alongEdge_returnsTrue() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 0, y1: 3, x2: 1, y2: 3)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_line_outsideLineLimits_returnsTrue() {
+    @Test
+    func intersectsLine_2d_line_outsideLineLimits_returnsTrue() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 0, y1: 9, x2: 1, y2: 8)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_line_noIntersection_bottom_returnsFalse() {
+    @Test
+    func intersectsLine_2d_line_noIntersection_bottom_returnsFalse() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 12, y1: 9, x2: 13, y2: 9)
 
-        XCTAssertFalse(sut.intersects(line: line))
+        #expect(!sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_line_noIntersection_returnsFalse() {
+    @Test
+    func intersectsLine_2d_line_noIntersection_returnsFalse() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 9, y1: 9, x2: 15, y2: 7)
 
-        XCTAssertFalse(sut.intersects(line: line))
+        #expect(!sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_lineSegment_outsideLineLimits_returnsFalse() {
+    @Test
+    func intersectsLine_2d_lineSegment_outsideLineLimits_returnsFalse() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = LineSegment2D(x1: 0, y1: 9, x2: 1, y2: 8)
 
-        XCTAssertFalse(sut.intersects(line: line))
+        #expect(!sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_lineSegment_alongEdge_returnsTrue() {
+    @Test
+    func intersectsLine_2d_lineSegment_alongEdge_returnsTrue() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = LineSegment2D(x1: 1, y1: 3, x2: 13, y2: 3)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_lineSegment_alongEdge_startsAfterEdge_returnsFalse() {
+    @Test
+    func intersectsLine_2d_lineSegment_alongEdge_startsAfterEdge_returnsFalse() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = LineSegment2D(x1: 12, y1: 3, x2: 13, y2: 3)
 
-        XCTAssertFalse(sut.intersects(line: line))
+        #expect(!sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_ray() {
+    @Test
+    func intersectsLine_2d_ray() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Ray2D(x1: 2, y1: 9, x2: 15, y2: 5)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_ray_intersectsBeforeRayStart_returnsFalse() {
+    @Test
+    func intersectsLine_2d_ray_intersectsBeforeRayStart_returnsFalse() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Ray2D(x1: 2, y1: 10, x2: 15, y2: 11)
 
-        XCTAssertFalse(sut.intersects(line: line))
+        #expect(!sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_ray_intersectsAfterRayStart_returnsTrue() {
+    @Test
+    func intersectsLine_2d_ray_intersectsAfterRayStart_returnsTrue() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Ray2D(x1: 0, y1: 0, x2: 1, y2: 1)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_ray_startsWithinAABB_returnsTrue() {
+    @Test
+    func intersectsLine_2d_ray_startsWithinAABB_returnsTrue() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Ray2D(x1: 3, y1: 4, x2: 4, y2: 5)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_ray_alongEdge_returnsTrue() {
+    @Test
+    func intersectsLine_2d_ray_alongEdge_returnsTrue() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Ray2D(x1: 0, y1: 3, x2: 1, y2: 3)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_directionalRay_intersectsBeforeRayStart_returnsFalse() {
+    @Test
+    func intersectsLine_2d_directionalRay_intersectsBeforeRayStart_returnsFalse() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = DirectionalRay2D(x1: 2, y1: 10, x2: 15, y2: 11)
 
-        XCTAssertFalse(sut.intersects(line: line))
+        #expect(!sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_directionalRay_intersectsAfterRayStart_returnsTrue() {
+    @Test
+    func intersectsLine_2d_directionalRay_intersectsAfterRayStart_returnsTrue() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = DirectionalRay2D(x1: 0, y1: 0, x2: 1, y2: 1)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_directionalRay_startsWithinAABB_returnsTrue() {
+    @Test
+    func intersectsLine_2d_directionalRay_startsWithinAABB_returnsTrue() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = DirectionalRay2D(x1: 3, y1: 4, x2: 4, y2: 5)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_directionalRay_alongEdge_returnsTrue() {
+    @Test
+    func intersectsLine_2d_directionalRay_alongEdge_returnsTrue() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = DirectionalRay2D(x1: 1, y1: 3, x2: 13, y2: 3)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_fullyContained_returnsTrue() {
+    @Test
+    func intersectsLine_2d_fullyContained_returnsTrue() {
         let sut = Box(left: 2, top: 3, right: 13, bottom: 17)
         let line = LineSegment2D(x1: 3, y1: 4, x2: 5, y2: 6)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
     // MARK: intersection(with:)
 
-    func testIntersectionWith_2d_line_across_horizontal() {
+    @Test
+    func intersectionWith_2d_line_across_horizontal() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 0, y1: 5, x2: 12, y2: 5)
 
@@ -660,7 +708,8 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_2d_line_contained_horizontal() {
+    @Test
+    func intersectionWith_2d_line_contained_horizontal() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 3, y1: 5, x2: 7, y2: 5)
 
@@ -681,7 +730,8 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_2d_line_fromTop_pointingDown() {
+    @Test
+    func intersectionWith_2d_line_fromTop_pointingDown() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 5, y1: 0, x2: 5, y2: 1)
 
@@ -702,7 +752,8 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_2d_line_fromTop_pointingUp() {
+    @Test
+    func intersectionWith_2d_line_fromTop_pointingUp() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 5, y1: 1, x2: 5, y2: 0)
 
@@ -723,7 +774,8 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_2d_line_fromLeft_pointingRight() {
+    @Test
+    func intersectionWith_2d_line_fromLeft_pointingRight() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 0, y1: 5, x2: 1, y2: 5)
 
@@ -744,7 +796,8 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_2d_line_fromLeft_pointingLeft() {
+    @Test
+    func intersectionWith_2d_line_fromLeft_pointingLeft() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 1, y1: 5, x2: 0, y2: 5)
 
@@ -765,7 +818,8 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_2d_line_fromRight_pointingLeft() {
+    @Test
+    func intersectionWith_2d_line_fromRight_pointingLeft() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 13, y1: 5, x2: 12, y2: 5)
 
@@ -786,7 +840,8 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_2d_line_fromRight_pointingRight() {
+    @Test
+    func intersectionWith_2d_line_fromRight_pointingRight() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 12, y1: 5, x2: 13, y2: 5)
 
@@ -807,7 +862,8 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_2d_line_fromBottom_pointingUp() {
+    @Test
+    func intersectionWith_2d_line_fromBottom_pointingUp() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 5, y1: 9, x2: 5, y2: 8)
 
@@ -828,7 +884,8 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_2d_line_fromBottom_pointingDown() {
+    @Test
+    func intersectionWith_2d_line_fromBottom_pointingDown() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 5, y1: 8, x2: 5, y2: 9)
 
@@ -849,7 +906,8 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_2d_line_outsideLineLimits() {
+    @Test
+    func intersectionWith_2d_line_outsideLineLimits() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 0, y1: 8, x2: 1, y2: 7)
 
@@ -870,56 +928,64 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_2d_line_noIntersection() {
+    @Test
+    func intersectionWith_2d_line_noIntersection() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 9, y1: 9, x2: 15, y2: 7)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_line_noIntersection_top_horizontal() {
+    @Test
+    func intersectionWith_2d_line_noIntersection_top_horizontal() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 3, y1: 2, x2: 5, y2: 2)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_line_noIntersection_top_horizontal_long_line() {
+    @Test
+    func intersectionWith_2d_line_noIntersection_top_horizontal_long_line() {
         let sut = Box(left: 2, top: 3, right: 4, bottom: 7)
         let line = Line2D(x1: -50, y1: 2.5, x2: 50, y2: 2.5)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_line_noIntersection_left_vertical() {
+    @Test
+    func intersectionWith_2d_line_noIntersection_left_vertical() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 1, y1: 2, x2: 1, y2: 3)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_line_noIntersection_right_vertical() {
+    @Test
+    func intersectionWith_2d_line_noIntersection_right_vertical() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 12, y1: 2, x2: 12, y2: 3)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_line_noIntersection_bottom_horizontal() {
+    @Test
+    func intersectionWith_2d_line_noIntersection_bottom_horizontal() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 3, y1: 9, x2: 5, y2: 9)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_line_noIntersection_bottomRight_horizontal() {
+    @Test
+    func intersectionWith_2d_line_noIntersection_bottomRight_horizontal() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 12, y1: 9, x2: 13, y2: 9)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_line_alongEdge() {
+    @Test
+    func intersectionWith_2d_line_alongEdge() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 1, y1: 3, x2: 13, y2: 3)
 
@@ -940,14 +1006,16 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_2d_lineSegment_outsideLineLimits() {
+    @Test
+    func intersectionWith_2d_lineSegment_outsideLineLimits() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = LineSegment2D(x1: 0, y1: 9, x2: 1, y2: 8)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_lineSegment_exitOnly() {
+    @Test
+    func intersectionWith_2d_lineSegment_exitOnly() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = LineSegment2D(x1: 5, y1: 4, x2: 12, y2: 4)
 
@@ -963,7 +1031,8 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_2d_lineSegment_endsWithinAABB() {
+    @Test
+    func intersectionWith_2d_lineSegment_endsWithinAABB() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = LineSegment2D(x1: 2, y1: 4, x2: 5, y2: 4)
 
@@ -979,7 +1048,8 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_2d_lineSegment_alongEdge() {
+    @Test
+    func intersectionWith_2d_lineSegment_alongEdge() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 1, y1: 3, x2: 13, y2: 3)
 
@@ -1000,14 +1070,16 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_2d_line_contained() {
+    @Test
+    func intersectionWith_2d_line_contained() {
         let sut = Box(left: 0, top: 0, right: 20, bottom: 20)
         let line = LineSegment2D(start: .one, end: .init(x: 10, y: 10))
 
         assertEqual(sut.intersection(with: line), .contained)
     }
 
-    func testIntersectionWith_2d_ray() {
+    @Test
+    func intersectionWith_2d_ray() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Ray2D(x1: 2, y1: 9, x2: 15, y2: 5)
 
@@ -1028,14 +1100,16 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_2d_ray_intersectsBeforeRayStart() {
+    @Test
+    func intersectionWith_2d_ray_intersectsBeforeRayStart() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Ray2D(x1: 10, y1: 10, x2: 15, y2: 11)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_ray_intersectsAfterRayStart() {
+    @Test
+    func intersectionWith_2d_ray_intersectsAfterRayStart() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Ray2D(x1: 0, y1: 0, x2: 1, y2: 1)
 
@@ -1056,7 +1130,8 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_2d_ray_startsWithinAABB() {
+    @Test
+    func intersectionWith_2d_ray_startsWithinAABB() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Ray2D(x1: 3, y1: 4, x2: 4, y2: 5)
 
@@ -1072,7 +1147,8 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_2d_ray_alongEdge() {
+    @Test
+    func intersectionWith_2d_ray_alongEdge() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = Ray2D(x1: 0, y1: 3, x2: 1, y2: 3)
 
@@ -1093,14 +1169,16 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_2d_directionalRay_intersectsBeforeRayStart() {
+    @Test
+    func intersectionWith_2d_directionalRay_intersectsBeforeRayStart() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = DirectionalRay2D(x1: 2, y1: 10, x2: 15, y2: 11)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_directionalRay_intersectsAfterRayStart() {
+    @Test
+    func intersectionWith_2d_directionalRay_intersectsAfterRayStart() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = DirectionalRay2D(x1: 0, y1: 0, x2: 1, y2: 1)
 
@@ -1121,7 +1199,8 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_2d_directionalRay_startsWithinAABB() {
+    @Test
+    func intersectionWith_2d_directionalRay_startsWithinAABB() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = DirectionalRay2D(x1: 3, y1: 4, x2: 4, y2: 5)
 
@@ -1137,7 +1216,8 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_2d_directionalRay_alongEdge() {
+    @Test
+    func intersectionWith_2d_directionalRay_alongEdge() {
         let sut = Box(left: 2, top: 3, right: 11, bottom: 7)
         let line = DirectionalRay2D(x1: 0, y1: 3, x2: 1, y2: 3)
 
@@ -1160,7 +1240,8 @@ extension AABBTests {
 
     // MARK: -
 
-    func testIntersectionWith_2d_lineSegment_bug1() {
+    @Test
+    func intersectionWith_2d_lineSegment_bug1() {
         // Verify that the intersection point containment check doesn't fail due
         // to rounding errors in the produced intersection points
 
@@ -1193,31 +1274,34 @@ extension AABBTests {
 extension AABBTests {
     // MARK: intersects(line:)
 
-    func testIntersectsLine_3d_line_acrossTopQuadrant() {
+    @Test
+    func intersectsLine_3d_line_acrossTopQuadrant() {
         let sut = AABB3(
             minimum: .init(x: 0, y: 0, z: 0),
             maximum: .init(x: 10, y: 10, z: 10)
         )
         let line = Line3D(x1: -5, y1: 5, z1: 7, x2: 15, y2: 5, z2: 7)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_3d_line_zeroDepth_headOn() {
+    @Test
+    func intersectsLine_3d_line_zeroDepth_headOn() {
         let sut = AABB3(
             minimum: .init(x: 0, y: 5, z: 0),
             maximum: .init(x: 10, y: 5, z: 10)
         )
         let line = Line3D(x1: 5, y1: -5, z1: 7, x2: 5, y2: 5, z2: 7)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
     // MARK: intersection(with:)
 
     // MARK: X - Positive
 
-    func testIntersectionWith_3d_line_acrossTopQuadrant_xPositive() {
+    @Test
+    func intersectionWith_3d_line_acrossTopQuadrant_xPositive() {
         // Run a line on a rectangular-shaped AABB of dimensions (x30 y20 z10),
         // along the X coordinate through the top (Y: 10, Z: 7) quadrant.
 
@@ -1244,7 +1328,8 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_3d_line_acrossFarQuadrant_xPositive() {
+    @Test
+    func intersectionWith_3d_line_acrossFarQuadrant_xPositive() {
         // Run a line on a rectangular-shaped AABB of dimensions (x30 y20 z10),
         // along the X coordinate through the far (Y: 12, Z: 10) quadrant.
 
@@ -1271,7 +1356,8 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_3d_line_acrossBottomQuadrant_xPositive() {
+    @Test
+    func intersectionWith_3d_line_acrossBottomQuadrant_xPositive() {
         // Run a line on a rectangular-shaped AABB of dimensions (x30 y20 z10),
         // along the X coordinate through the bottom (Y: 10, Z: 3) quadrant.
 
@@ -1298,7 +1384,8 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_3d_line_acrossNearQuadrant_xPositive() {
+    @Test
+    func intersectionWith_3d_line_acrossNearQuadrant_xPositive() {
         // Run a line on a rectangular-shaped AABB of dimensions (x30 y20 z10),
         // along the X coordinate through the near (Y: 7, Z: 10) quadrant.
 
@@ -1327,7 +1414,8 @@ extension AABBTests {
 
     // MARK: X - Negative
 
-    func testIntersectionWith_3d_line_acrossTopQuadrant_xNegative() {
+    @Test
+    func intersectionWith_3d_line_acrossTopQuadrant_xNegative() {
         // Run a line on a rectangular-shaped AABB of dimensions (x30 y20 z10),
         // along the X coordinate through the top (Y: 10, Z: 7) quadrant.
 
@@ -1354,7 +1442,8 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_3d_line_acrossFarQuadrant_xNegative() {
+    @Test
+    func intersectionWith_3d_line_acrossFarQuadrant_xNegative() {
         // Run a line on a rectangular-shaped AABB of dimensions (x30 y20 z10),
         // along the X coordinate through the far (Y: 12, Z: 10) quadrant.
 
@@ -1381,7 +1470,8 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_3d_line_acrossBottomQuadrant_xNegative() {
+    @Test
+    func intersectionWith_3d_line_acrossBottomQuadrant_xNegative() {
         // Run a line on a rectangular-shaped AABB of dimensions (x30 y20 z10),
         // along the X coordinate through the bottom (Y: 10, Z: 3) quadrant.
 
@@ -1408,7 +1498,8 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_3d_line_acrossNearQuadrant_xNegative() {
+    @Test
+    func intersectionWith_3d_line_acrossNearQuadrant_xNegative() {
         // Run a line on a rectangular-shaped AABB of dimensions (x30 y20 z10),
         // along the X coordinate through the near (Y: 7, Z: 10) quadrant.
 
@@ -1437,7 +1528,8 @@ extension AABBTests {
 
     // MARK: Y - Positive - Zero-depth AABB
 
-    func testIntersectionWith_3d_line_zeroDepth_headOn() {
+    @Test
+    func intersectionWith_3d_line_zeroDepth_headOn() {
         let sut = AABB3(
             minimum: .init(x: 0, y: 5, z: 0),
             maximum: .init(x: 10, y: 5, z: 10)
@@ -1463,7 +1555,8 @@ extension AABBTests {
 
     // MARK: Y - Positive - Angled
 
-    func testIntersectionWith_3d_ray_acrossTopQuadrant_yPositiveAngled() {
+    @Test
+    func intersectionWith_3d_ray_acrossTopQuadrant_yPositiveAngled() {
         // Run a line on a rectangular-shaped AABB of dimensions (x30 y20 z10),
         // along the Y coordinate through the near (X: 20, Z: 7) quadrant, with
         // a downward slope that cuts to the far bottom (X: 20, Z: 3) quadrant.
@@ -1491,7 +1584,8 @@ extension AABBTests {
         )
     }
 
-    func testIntersectionWith_3d_ray_offset_acrossTopQuadrant_yPositiveAngled() {
+    @Test
+    func intersectionWith_3d_ray_offset_acrossTopQuadrant_yPositiveAngled() {
         // Run a line on a rectangular-shaped AABB of dimensions (x30 y20 z10)
         // with an offset from origin of (x2, y3, z4), along the Y coordinate
         // through the near (X: 20, Z: 7) quadrant, with a downward slope that
@@ -1523,7 +1617,8 @@ extension AABBTests {
     #if ENABLE_SIMD
     #if canImport(simd)
 
-    func testIntersectionWith_3d_ray_normalBug1() {
+    @Test
+    func intersectionWith_3d_ray_normalBug1() {
         // From GeometriaApp commit 8bf1b3021ef3fd133c46ca6c3e959c90a84df2f5
         // at pixel coord: (x: 174, y: 160)
         // Original AABB:
@@ -1572,51 +1667,59 @@ extension AABBTests {
 // MARK: SignedDistanceMeasurableType Conformance
 
 extension AABBTests {
-    func testSignedDistanceTo_center() {
+    @Test
+    func signedDistanceTo_center() {
         let sut = Box(minimum: .init(x: 1, y: 2), maximum: .init(x: 5, y: 7))
 
-        XCTAssertEqual(sut.signedDistance(to: sut.center), -2.0)
+        #expect(sut.signedDistance(to: sut.center) == -2.0)
     }
 
-    func testSignedDistanceTo_onEdge_left() {
+    @Test
+    func signedDistanceTo_onEdge_left() {
         let sut = Box(minimum: .init(x: 1, y: 2), maximum: .init(x: 5, y: 7))
 
-        XCTAssertEqual(sut.signedDistance(to: .init(x: 1, y: 5)), 0.0)
+        #expect(sut.signedDistance(to: .init(x: 1, y: 5)) == 0.0)
     }
 
-    func testSignedDistanceTo_onEdge_top() {
+    @Test
+    func signedDistanceTo_onEdge_top() {
         let sut = Box(minimum: .init(x: 1, y: 2), maximum: .init(x: 5, y: 7))
 
-        XCTAssertEqual(sut.signedDistance(to: .init(x: 3, y: 7)), 0.0)
+        #expect(sut.signedDistance(to: .init(x: 3, y: 7)) == 0.0)
     }
 
-    func testSignedDistanceTo_onEdge_right() {
+    @Test
+    func signedDistanceTo_onEdge_right() {
         let sut = Box(minimum: .init(x: 1, y: 2), maximum: .init(x: 5, y: 7))
 
-        XCTAssertEqual(sut.signedDistance(to: .init(x: 5, y: 5)), 0.0)
+        #expect(sut.signedDistance(to: .init(x: 5, y: 5)) == 0.0)
     }
 
-    func testSignedDistanceTo_onEdge_bottom() {
+    @Test
+    func signedDistanceTo_onEdge_bottom() {
         let sut = Box(minimum: .init(x: 1, y: 2), maximum: .init(x: 5, y: 7))
 
-        XCTAssertEqual(sut.signedDistance(to: .init(x: 3, y: 2)), 0.0)
+        #expect(sut.signedDistance(to: .init(x: 3, y: 2)) == 0.0)
     }
 
-    func testSignedDistanceTo_outside_bottomEdge() {
+    @Test
+    func signedDistanceTo_outside_bottomEdge() {
         let sut = Box(minimum: .init(x: 1, y: 2), maximum: .init(x: 5, y: 7))
 
-        XCTAssertEqual(sut.signedDistance(to: .init(x: 3, y: 0)), 2.0)
+        #expect(sut.signedDistance(to: .init(x: 3, y: 0)) == 2.0)
     }
 
-    func testSignedDistanceTo_outside_rightEdge() {
+    @Test
+    func signedDistanceTo_outside_rightEdge() {
         let sut = Box(minimum: .init(x: 1, y: 2), maximum: .init(x: 5, y: 7))
 
-        XCTAssertEqual(sut.signedDistance(to: .init(x: 7, y: 5)), 2.0)
+        #expect(sut.signedDistance(to: .init(x: 7, y: 5)) == 2.0)
     }
 
-    func testSignedDistanceTo_outside_bottomLeftEdge() {
+    @Test
+    func signedDistanceTo_outside_bottomLeftEdge() {
         let sut = Box(minimum: .init(x: 1, y: 2), maximum: .init(x: 5, y: 7))
 
-        XCTAssertEqual(sut.signedDistance(to: .init(x: 0, y: 0)), 2.23606797749979)
+        #expect(sut.signedDistance(to: .init(x: 0, y: 0)) == 2.23606797749979)
     }
 }

@@ -1,8 +1,8 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class ConvexLineIntersectionTests: XCTestCase {
+struct ConvexLineIntersectionTests {
     typealias Vector = Vector2D
     typealias Sut = ConvexLineIntersection<Vector>
     typealias PointNormal = Geometria.LineIntersectionPointNormal<Vector>
@@ -14,25 +14,28 @@ class ConvexLineIntersectionTests: XCTestCase {
 
     // MARK: mappingPointNormals
 
-    func testMappingPointNormals_noIntersection() {
+    @Test
+    func mappingPointNormals_noIntersection() {
         let sut = Sut.noIntersection
         var kinds: [Sut.LineIntersectionPointNormalKind] = []
         let mapper: Mapper = { (pn, k) in kinds.append(k); return pn }
 
-        XCTAssertEqual(sut.mappingPointNormals(mapper), .noIntersection)
-        XCTAssertEqual(kinds, [])
+        #expect(sut.mappingPointNormals(mapper) == .noIntersection)
+        #expect(kinds == [])
     }
 
-    func testMappingPointNormals_contained() {
+    @Test
+    func mappingPointNormals_contained() {
         let sut = Sut.contained
         var kinds: [Sut.LineIntersectionPointNormalKind] = []
         let mapper: Mapper = { (pn, k) in kinds.append(k); return pn }
 
-        XCTAssertEqual(sut.mappingPointNormals(mapper), .contained)
-        XCTAssertEqual(kinds, [])
+        #expect(sut.mappingPointNormals(mapper) == .contained)
+        #expect(kinds == [])
     }
 
-    func testMappingPointNormals_singlePoint() {
+    @Test
+    func mappingPointNormals_singlePoint() {
         let sut = Sut.singlePoint(.init(normalizedMagnitude: 0.0, point: .init(x: 1, y: 2), normal: .init(x: 3, y: 4)))
         var kinds: [Sut.LineIntersectionPointNormalKind] = []
         let mapper: Mapper = { (pn, k) in
@@ -50,10 +53,11 @@ class ConvexLineIntersectionTests: XCTestCase {
                 )
             )
         )
-        XCTAssertEqual(kinds, [.singlePoint])
+        #expect(kinds == [.singlePoint])
     }
 
-    func testMappingPointNormals_enter() {
+    @Test
+    func mappingPointNormals_enter() {
         let sut = Sut.enter(.init(normalizedMagnitude: 0.0, point: .init(x: 1, y: 2), normal: .init(x: 3, y: 4)))
         var kinds: [Sut.LineIntersectionPointNormalKind] = []
         let mapper: Mapper = { (pn, k) in
@@ -71,10 +75,11 @@ class ConvexLineIntersectionTests: XCTestCase {
                 )
             )
         )
-        XCTAssertEqual(kinds, [.enter])
+        #expect(kinds == [.enter])
     }
 
-    func testMappingPointNormals_exit() {
+    @Test
+    func mappingPointNormals_exit() {
         let sut = Sut.exit(.init(normalizedMagnitude: 0.0, point: .init(x: 1, y: 2), normal: .init(x: 3, y: 4)))
         var kinds: [Sut.LineIntersectionPointNormalKind] = []
         let mapper: Mapper = { (pn, k) in
@@ -92,10 +97,11 @@ class ConvexLineIntersectionTests: XCTestCase {
                 )
             )
         )
-        XCTAssertEqual(kinds, [.exit])
+        #expect(kinds == [.exit])
     }
 
-    func testMappingPointNormals_enterExit() {
+    @Test
+    func mappingPointNormals_enterExit() {
         let sut = Sut.enterExit(
             .init(
                 normalizedMagnitude: 0.0,
@@ -128,30 +134,33 @@ class ConvexLineIntersectionTests: XCTestCase {
                 )
             )
         )
-        XCTAssertEqual(kinds, [.enter, .exit])
+        #expect(kinds == [.enter, .exit])
     }
 
     // MARK: replacingPointNormals
 
-    func testReplacingPointNormals_noIntersection() {
+    @Test
+    func replacingPointNormals_noIntersection() {
         let sut = Sut.noIntersection
         var kinds: [Sut.LineIntersectionPointNormalKind] = []
         let mapper: Transformer = { (pn, k) in kinds.append(k); return transform(pn) }
 
-        XCTAssertEqual(sut.replacingPointNormals(mapper), .noIntersection)
-        XCTAssertEqual(kinds, [])
+        #expect(sut.replacingPointNormals(mapper) == .noIntersection)
+        #expect(kinds == [])
     }
 
-    func testReplacingPointNormals_contained() {
+    @Test
+    func replacingPointNormals_contained() {
         let sut = Sut.contained
         var kinds: [Sut.LineIntersectionPointNormalKind] = []
         let mapper: Transformer = { (pn, k) in kinds.append(k); return transform(pn) }
 
-        XCTAssertEqual(sut.replacingPointNormals(mapper), .contained)
-        XCTAssertEqual(kinds, [])
+        #expect(sut.replacingPointNormals(mapper) == .contained)
+        #expect(kinds == [])
     }
 
-    func testReplacingPointNormals_singlePoint() {
+    @Test
+    func replacingPointNormals_singlePoint() {
         let sut = Sut.singlePoint(.init(normalizedMagnitude: 0.0, point: .init(x: 1, y: 2), normal: .init(x: 3, y: 4)))
         var kinds: [Sut.LineIntersectionPointNormalKind] = []
         let mapper: Transformer = { (pn, k) in
@@ -169,10 +178,11 @@ class ConvexLineIntersectionTests: XCTestCase {
                 )
             )
         )
-        XCTAssertEqual(kinds, [.singlePoint])
+        #expect(kinds == [.singlePoint])
     }
 
-    func testReplacingPointNormals_enter() {
+    @Test
+    func replacingPointNormals_enter() {
         let sut = Sut.enter(.init(normalizedMagnitude: 0.0, point: .init(x: 1, y: 2), normal: .init(x: 3, y: 4)))
         var kinds: [Sut.LineIntersectionPointNormalKind] = []
         let mapper: Transformer = { (pn, k) in
@@ -190,10 +200,11 @@ class ConvexLineIntersectionTests: XCTestCase {
                 )
             )
         )
-        XCTAssertEqual(kinds, [.enter])
+        #expect(kinds == [.enter])
     }
 
-    func testReplacingPointNormals_exit() {
+    @Test
+    func replacingPointNormals_exit() {
         let sut = Sut.exit(.init(normalizedMagnitude: 0.0, point: .init(x: 1, y: 2), normal: .init(x: 3, y: 4)))
         var kinds: [Sut.LineIntersectionPointNormalKind] = []
         let mapper: Transformer = { (pn, k) in
@@ -211,10 +222,11 @@ class ConvexLineIntersectionTests: XCTestCase {
                 )
             )
         )
-        XCTAssertEqual(kinds, [.exit])
+        #expect(kinds == [.exit])
     }
 
-    func testReplacingPointNormals_enterExit() {
+    @Test
+    func replacingPointNormals_enterExit() {
         let sut = Sut.enterExit(
             .init(
                 normalizedMagnitude: 0.0,
@@ -247,7 +259,7 @@ class ConvexLineIntersectionTests: XCTestCase {
                 )
             )
         )
-        XCTAssertEqual(kinds, [.enter, .exit])
+        #expect(kinds == [.enter, .exit])
     }
 }
 

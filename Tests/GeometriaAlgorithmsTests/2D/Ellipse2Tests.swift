@@ -1,10 +1,11 @@
-import XCTest
+import Testing
 import Geometria
 
 @testable import GeometriaAlgorithms
 
-class Ellipse2Tests: XCTestCase {
-    func testProjectApproximate_centerPoint() {
+struct Ellipse2Tests {
+    @Test
+    func projectApproximate_centerPoint() {
         let sut = makeSut(center: .zero, radius: .init(x: 10, y: 10))
         let point = Vector2D(x: 0, y: 0)
 
@@ -13,7 +14,8 @@ class Ellipse2Tests: XCTestCase {
         assertEqual(result, .init(x: 9.510565162951535, y: 3.090169943749474), accuracy: 0.001)
     }
 
-    func testProjectApproximate_circleEquivalent() {
+    @Test
+    func projectApproximate_circleEquivalent() {
         let sut = makeSut(center: .zero, radius: .init(x: 10, y: 10))
         let circle = Circle2D(center: .zero, radius: 10)
         let point = Vector2D(x: 3, y: 4)
@@ -24,7 +26,8 @@ class Ellipse2Tests: XCTestCase {
         assertEqual(result, onCircle, accuracy: 0.001)
     }
 
-    func testProjectApproximate_nonCircleEquivalent() {
+    @Test
+    func projectApproximate_nonCircleEquivalent() {
         let sut = makeSut(center: .init(x: 2, y: 3), radius: .init(x: 12, y: 7))
         let point = Vector2D(x: 5, y: 7)
 

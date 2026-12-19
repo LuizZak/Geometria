@@ -1,14 +1,15 @@
 import Geometria
 import TestCommons
-import XCTest
+import Testing
 
 @testable import GeometriaClipping
 
-class Circle2ParametricTests: XCTestCase {
+struct Circle2ParametricTests {
     typealias Sut = Circle2Parametric<Vector2D>
     let accuracy: Double = 1e-12
 
-    func testEphemeral() {
+    @Test
+    func ephemeral() {
         let sut = Sut(
             center: .init(x: 10, y: 20),
             radius: 150.0,
@@ -76,7 +77,8 @@ class Circle2ParametricTests: XCTestCase {
         }
     }
 
-    func testClamped() {
+    @Test
+    func clamped() {
         let sut = Sut(
             center: .zero,
             radius: 100,

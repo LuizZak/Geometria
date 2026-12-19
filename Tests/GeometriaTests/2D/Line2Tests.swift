@@ -1,16 +1,17 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class Line2Tests: XCTestCase {
+struct Line2Tests {
     typealias Line = Line2D
     
-    func testInitWithCoordinates() {
+    @Test
+    func initWithCoordinates() {
         let sut = Line(x1: 1, y1: 2, x2: 3, y2: 5)
         
-        XCTAssertEqual(sut.a.x, 1)
-        XCTAssertEqual(sut.a.y, 2)
-        XCTAssertEqual(sut.b.x, 3)
-        XCTAssertEqual(sut.b.y, 5)
+        #expect(sut.a.x == 1)
+        #expect(sut.a.y == 2)
+        #expect(sut.b.x == 3)
+        #expect(sut.b.y == 5)
     }
 }

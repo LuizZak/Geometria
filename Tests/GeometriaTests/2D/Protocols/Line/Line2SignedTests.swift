@@ -1,10 +1,11 @@
-import XCTest
+import Testing
 import TestCommons
 
 @testable import Geometria
 
-class Line2SignedTests: XCTestCase {
-    func testIsCollinear_vector_endPoints() {
+struct Line2SignedTests {
+    @Test
+    func isCollinear_vector_endPoints() {
         let sut = makeSut(start: .init(x: 10, y: 20), end: .init(x: 200, y: 250))
 
         TestFixture.beginFixture { fixture in
@@ -15,7 +16,8 @@ class Line2SignedTests: XCTestCase {
         }
     }
 
-    func testIsCollinear_vector_collinear() {
+    @Test
+    func isCollinear_vector_collinear() {
         let sut = makeSut(start: .init(x: 10, y: 20), end: .init(x: 200, y: 250))
         let point1 = sut.projectedNormalizedMagnitude(-0.5)
         let point2 = sut.projectedNormalizedMagnitude(1.5)
@@ -30,7 +32,8 @@ class Line2SignedTests: XCTestCase {
         }
     }
 
-    func testIsCollinear_vector_notCollinear() {
+    @Test
+    func isCollinear_vector_notCollinear() {
         let sut = makeSut(start: .init(x: 10, y: 20), end: .init(x: 200, y: 250))
         let point1 = sut.projectedNormalizedMagnitude(-0.5) + sut.lineSlope.rightRotated()
         let point2 = sut.projectedNormalizedMagnitude(1.5) + sut.lineSlope.rightRotated()
@@ -45,7 +48,8 @@ class Line2SignedTests: XCTestCase {
         }
     }
 
-    func testIsCollinear_line_sameLine() {
+    @Test
+    func isCollinear_line_sameLine() {
         let sut = makeSut(start: .init(x: 10, y: 20), end: .init(x: 200, y: 250))
 
         TestFixture.beginFixture { fixture in
@@ -55,7 +59,8 @@ class Line2SignedTests: XCTestCase {
         }
     }
 
-    func testIsCollinear_line_collinear_beforeStart() {
+    @Test
+    func isCollinear_line_collinear_beforeStart() {
         let sut = makeSut(start: .init(x: 10, y: 20), end: .init(x: 200, y: 250))
         let line = makeSut(
             start: sut.projectedNormalizedMagnitude(-1.0),
@@ -70,7 +75,8 @@ class Line2SignedTests: XCTestCase {
         }
     }
 
-    func testIsCollinear_line_collinear_afterEnd() {
+    @Test
+    func isCollinear_line_collinear_afterEnd() {
         let sut = makeSut(start: .init(x: 10, y: 20), end: .init(x: 200, y: 250))
         let line = makeSut(
             start: sut.projectedNormalizedMagnitude(1.0),
@@ -85,7 +91,8 @@ class Line2SignedTests: XCTestCase {
         }
     }
 
-    func testIsCollinear_line_collinear_reversed() {
+    @Test
+    func isCollinear_line_collinear_reversed() {
         let sut = makeSut(start: .init(x: 10, y: 20), end: .init(x: 200, y: 250))
         let line = makeSut(
             start: sut.end,
@@ -100,7 +107,8 @@ class Line2SignedTests: XCTestCase {
         }
     }
 
-    func testIsCollinear_line_coincidentStart_nonCollinear() {
+    @Test
+    func isCollinear_line_coincidentStart_nonCollinear() {
         let sut = makeSut(start: .init(x: 10, y: 20), end: .init(x: 200, y: 250))
         let line = makeSut(
             start: sut.start,
@@ -115,7 +123,8 @@ class Line2SignedTests: XCTestCase {
         }
     }
 
-    func testIsCollinear_line_coincidentEnd_nonCollinear() {
+    @Test
+    func isCollinear_line_coincidentEnd_nonCollinear() {
         let sut = makeSut(start: .init(x: 10, y: 20), end: .init(x: 200, y: 250))
         let line = makeSut(
             start: sut.start + sut.lineSlope.rightRotated(),
@@ -130,7 +139,8 @@ class Line2SignedTests: XCTestCase {
         }
     }
 
-    func testIsCollinear_line_intersecting_nonCollinear() {
+    @Test
+    func isCollinear_line_intersecting_nonCollinear() {
         let sut = makeSut(start: .init(x: 10, y: 20), end: .init(x: 200, y: 250))
         let line = makeSut(
             start: sut.start - sut.lineSlope.rightRotated(),

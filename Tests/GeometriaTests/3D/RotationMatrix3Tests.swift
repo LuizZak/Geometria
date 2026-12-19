@@ -1,8 +1,8 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class RotationMatrix3Tests: XCTestCase {
+struct RotationMatrix3Tests {
     typealias RotationMatrix = RotationMatrix3D
     typealias Vector = Vector3D
 
@@ -10,7 +10,8 @@ class RotationMatrix3Tests: XCTestCase {
 
     // MARK: Full 3-axis rotations
 
-    func testMake3DRotation_xyz_rightHanded() {
+    @Test
+    func make3DRotation_xyz_rightHanded() {
         let sut =
         RotationMatrix
         .make3DRotation(
@@ -26,7 +27,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, (-0.7071067811865475,  0.7071067811865476,  3.0616169978683836e-17))
     }
 
-    func testMake3DRotation_xyz_leftHanded() {
+    @Test
+    func make3DRotation_xyz_leftHanded() {
         let sut =
         RotationMatrix
         .make3DRotation(
@@ -42,7 +44,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, (-0.7071067811865475 , -0.7071067811865476 ,  3.0616169978683836e-17))
     }
 
-    func testMake3DRotation_xzy_rightHanded() {
+    @Test
+    func make3DRotation_xzy_rightHanded() {
         let sut =
         RotationMatrix
         .make3DRotation(
@@ -58,7 +61,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, (-0.6123724356957946 , 0.5000000000000001     , -0.6123724356957945))
     }
 
-    func testMake3DRotation_xzy_leftHanded() {
+    @Test
+    func make3DRotation_xzy_leftHanded() {
         let sut =
         RotationMatrix
         .make3DRotation(
@@ -74,7 +78,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, (-0.6123724356957946 , -0.5000000000000001    ,  0.6123724356957945))
     }
 
-    func testMake3DRotation_yxz_rightHanded() {
+    @Test
+    func make3DRotation_yxz_rightHanded() {
         let sut =
         RotationMatrix
         .make3DRotation(
@@ -90,7 +95,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, (-0.7071067811865476 , -0.7071067811865475 ,  3.0616169978683836e-17))
     }
 
-    func testMake3DRotation_yxz_leftHanded() {
+    @Test
+    func make3DRotation_yxz_leftHanded() {
         let sut =
         RotationMatrix
         .make3DRotation(
@@ -106,7 +112,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, ( 0.7071067811865476, -0.7071067811865475 ,  3.0616169978683836e-17))
     }
 
-    func testMake3DRotation_yzx_rightHanded() {
+    @Test
+    func make3DRotation_yzx_rightHanded() {
         let sut =
         RotationMatrix
         .make3DRotation(
@@ -122,7 +129,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, (-0.5000000000000001    , -0.6123724356957946 ,  0.6123724356957945))
     }
 
-    func testMake3DRotation_yzx_leftHanded() {
+    @Test
+    func make3DRotation_yzx_leftHanded() {
         let sut =
         RotationMatrix
         .make3DRotation(
@@ -138,7 +146,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, (0.5000000000000001    , -0.6123724356957946, -0.6123724356957945))
     }
 
-    func testMake3DRotation_zxy_rightHanded() {
+    @Test
+    func make3DRotation_zxy_rightHanded() {
         let sut =
         RotationMatrix
         .make3DRotation(
@@ -154,7 +163,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, (-0.3535533905932738, 0.8660254037844386    ,  0.35355339059327384))
     }
 
-    func testMake3DRotation_zxy_leftHanded() {
+    @Test
+    func make3DRotation_zxy_leftHanded() {
         let sut =
         RotationMatrix
         .make3DRotation(
@@ -170,7 +180,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, ( 0.3535533905932738, -0.8660254037844386    ,  0.35355339059327384))
     }
 
-    func testMake3DRotation_zyx_rightHanded() {
+    @Test
+    func make3DRotation_zyx_rightHanded() {
         let sut =
         RotationMatrix
         .make3DRotation(
@@ -186,7 +197,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, (-0.8660254037844386    ,  0.3535533905932738,  0.35355339059327384))
     }
 
-    func testMake3DRotation_zyx_leftHanded() {
+    @Test
+    func make3DRotation_zyx_leftHanded() {
         let sut =
         RotationMatrix
         .make3DRotation(
@@ -202,7 +214,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, (0.8660254037844386    , -0.3535533905932738,  0.35355339059327384))
     }
 
-    func testMake3DRotation_zxz_rightHanded() {
+    @Test
+    func make3DRotation_zxz_rightHanded() {
         let sut =
         RotationMatrix
         .make3DRotation(
@@ -218,7 +231,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, (-0.6123724356957945 ,  0.6123724356957946,  0.5000000000000001   ))
     }
 
-    func testMake3DRotation_zxz_leftHanded() {
+    @Test
+    func make3DRotation_zxz_leftHanded() {
         let sut =
         RotationMatrix
         .make3DRotation(
@@ -234,7 +248,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, (-0.6123724356957945 , -0.6123724356957946,  0.5000000000000001   ))
     }
 
-    func testMake3DRotation_xzx_rightHanded() {
+    @Test
+    func make3DRotation_xzx_rightHanded() {
         let sut =
         RotationMatrix
         .make3DRotation(
@@ -250,7 +265,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, (-0.8660254037844386   ,  0.3535533905932739, -0.35355339059327373))
     }
 
-    func testMake3DRotation_xzx_leftHanded() {
+    @Test
+    func make3DRotation_xzx_leftHanded() {
         let sut =
         RotationMatrix
         .make3DRotation(
@@ -266,7 +282,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, (-0.8660254037844386   , -0.3535533905932739, -0.35355339059327373))
     }
 
-    func testMake3DRotation_yxy_rightHanded() {
+    @Test
+    func make3DRotation_yxy_rightHanded() {
         let sut =
         RotationMatrix
         .make3DRotation(
@@ -282,7 +299,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, (-0.7071067811865476 , 5.302876193624534e-17, -0.7071067811865475))
     }
 
-    func testMake3DRotation_yxy_leftHanded() {
+    @Test
+    func make3DRotation_yxy_leftHanded() {
         let sut =
         RotationMatrix
         .make3DRotation(
@@ -298,7 +316,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, ( 0.7071067811865476 , -5.302876193624534e-17, -0.7071067811865475))
     }
 
-    func testMake3DRotation_xyx_rightHanded() {
+    @Test
+    func make3DRotation_xyx_rightHanded() {
         let sut =
         RotationMatrix
         .make3DRotation(
@@ -314,7 +333,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, (-5.302876193624534e-17,  0.7071067811865476 , -0.7071067811865475))
     }
 
-    func testMake3DRotation_xyx_leftHanded() {
+    @Test
+    func make3DRotation_xyx_leftHanded() {
         let sut =
         RotationMatrix
         .make3DRotation(
@@ -330,7 +350,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, (5.302876193624534e-17, -0.7071067811865476    , -0.7071067811865475))
     }
 
-    func testMake3DRotation_zyz_rightHanded() {
+    @Test
+    func make3DRotation_zyz_rightHanded() {
         let sut =
         RotationMatrix
         .make3DRotation(
@@ -346,7 +367,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, (-0.6123724356957946, -0.6123724356957945 ,  0.5000000000000001   ))
     }
 
-    func testMake3DRotation_zyz_leftHanded() {
+    @Test
+    func make3DRotation_zyz_leftHanded() {
         let sut =
         RotationMatrix
         .make3DRotation(
@@ -362,7 +384,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, ( 0.6123724356957946, -0.6123724356957945 ,  0.5000000000000001   ))
     }
 
-    func testMake3DRotation_yzy_rightHanded() {
+    @Test
+    func make3DRotation_yzy_rightHanded() {
         let sut =
         RotationMatrix
         .make3DRotation(
@@ -378,7 +401,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, (-0.3535533905932739, -0.8660254037844386   , -0.35355339059327373))
     }
 
-    func testMake3DRotation_yzy_leftHanded() {
+    @Test
+    func make3DRotation_yzy_leftHanded() {
         let sut = RotationMatrix
             .make3DRotation(
                 .pi / 2,
@@ -395,7 +419,8 @@ class RotationMatrix3Tests: XCTestCase {
 
     // MARK: Individual axis rotations
 
-    func testMake3DRotationX_rightHanded() {
+    @Test
+    func make3DRotationX_rightHanded() {
         let sut = RotationMatrix
             .make3DRotationX(
                 .pi / 2,
@@ -407,7 +432,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, (0.0, 1.0                  ,  6.123233995736766e-17))
     }
 
-    func testMake3DRotationX_leftHanded() {
+    @Test
+    func make3DRotationX_leftHanded() {
         let sut = RotationMatrix
             .make3DRotationX(
                 .pi / 2,
@@ -419,7 +445,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, (0.0, -1.0                  , 6.123233995736766e-17))
     }
 
-    func testMake3DRotationY_rightHanded() {
+    @Test
+    func make3DRotationY_rightHanded() {
         let sut = RotationMatrix
             .make3DRotationY(
                 .pi / 2,
@@ -431,7 +458,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, (-1.0                  , 0.0, 6.123233995736766e-17))
     }
 
-    func testMake3DRotationY_leftHanded() {
+    @Test
+    func make3DRotationY_leftHanded() {
         let sut = RotationMatrix
             .make3DRotationY(
                 .pi / 2,
@@ -443,7 +471,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, (1.0                  , 0.0,  6.123233995736766e-17))
     }
 
-    func testMake3DRotationZ_rightHanded() {
+    @Test
+    func make3DRotationZ_rightHanded() {
         let sut = RotationMatrix
             .make3DRotationY(
                 .pi / 2,
@@ -455,7 +484,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, (-1.0                  , 0.0, 6.123233995736766e-17))
     }
 
-    func testMake3DRotationZ_leftHanded() {
+    @Test
+    func make3DRotationZ_leftHanded() {
         let sut = RotationMatrix
             .make3DRotationY(
                 .pi / 2,
@@ -469,7 +499,8 @@ class RotationMatrix3Tests: XCTestCase {
 
     // MARK: Axis-angle rotation
 
-    func testMake3DRotationFromAxisAngle_rightHanded() {
+    @Test
+    func make3DRotationFromAxisAngle_rightHanded() {
         let sut =
         RotationMatrix
         .make3DRotationFromAxisAngle(
@@ -483,7 +514,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, (-0.3202367695391345 ,  0.6958326704838529 , 0.6428571428571429 ))
     }
 
-    func testMake3DRotationFromAxisAngle_leftHanded() {
+    @Test
+    func make3DRotationFromAxisAngle_leftHanded() {
         let sut =
         RotationMatrix
         .make3DRotationFromAxisAngle(
@@ -499,7 +531,8 @@ class RotationMatrix3Tests: XCTestCase {
 
     // MARK: Angle between vectors rotation
 
-    func testMake3DRotationBetween_axialVectors_rightHanded() {
+    @Test
+    func make3DRotationBetween_axialVectors_rightHanded() {
         let a = Vector(x: 1, y: 0, z: 0)
         let b = Vector(x: 0, y: 1, z: 0)
 
@@ -512,7 +545,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, (0.0                  ,  0.0                  , 1.0))
     }
 
-    func testMake3DRotationBetween_axialVectors_leftHanded() {
+    @Test
+    func make3DRotationBetween_axialVectors_leftHanded() {
         let a = Vector(x: 1, y: 0, z: 0)
         let b = Vector(x: 0, y: 1, z: 0)
 
@@ -525,16 +559,18 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, ( 0.0                  , 0.0                  , 1.0))
     }
 
-    func testMake3DRotationBetween_equalDirectionVectors() {
+    @Test
+    func make3DRotationBetween_equalDirectionVectors() {
         let a = Vector(x: 1, y: 0, z: 0)
         let b = Vector(x: 2, y: 0, z: 0)
 
         let sut = RotationMatrix.make3DRotationBetween(a, b, orientation: .rightHanded)
 
-        XCTAssertEqual(sut, .identity)
+        #expect(sut == .identity)
     }
 
-    func testMake3DRotationBetween_oppositeDirectionVectors_rightHanded() {
+    @Test
+    func make3DRotationBetween_oppositeDirectionVectors_rightHanded() {
         let a = Vector(x: 1, y: 0, z: 0)
         let b = Vector(x: -1, y: 0, z: 0)
 
@@ -547,7 +583,8 @@ class RotationMatrix3Tests: XCTestCase {
         assertEqual(sut.r2, ( 0.0,  0.0, -1.0))
     }
 
-    func testMake3DRotationBetween_oppositeDirectionVectors_leftHanded() {
+    @Test
+    func make3DRotationBetween_oppositeDirectionVectors_leftHanded() {
         let a = Vector(x: 1, y: 0, z: 0)
         let b = Vector(x: -1, y: 0, z: 0)
 

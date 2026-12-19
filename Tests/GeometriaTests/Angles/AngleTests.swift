@@ -1,57 +1,53 @@
-import XCTest
+import Foundation
+import Testing
 
 @testable import Geometria
 
-class AngleTests: XCTestCase {
+class AngleTests {
     typealias Sut = Angle<Double>
 
     private var _failureCount: Int = 0
 
-    override func setUp() {
-        super.setUp()
-
-        _failureCount = 0
-    }
-
-    func testIsEquivalentTo() {
-        XCTAssertTrue(
+    @Test
+    func isEquivalentTo() {
+        #expect(
             Sut(radians: .pi).isEquivalent(
                 to: Sut(radians: .pi)
             )
         )
     }
 
-    func testIsEquivalent_afterNormalization() {
-        XCTAssertTrue(
+    @Test
+    func isEquivalent_afterNormalization() {
+        #expect(
             Sut(radians: .pi * 2).isEquivalent(
                 to: Sut(radians: 0.0)
             )
         )
-        XCTAssertTrue(
+        #expect(
             Sut(radians: .pi * 2).isEquivalent(
                 to: Sut(radians: .pi * 2)
             )
         )
-        XCTAssertTrue(
+        #expect(
             Sut(radians: 0.0).isEquivalent(
                 to: Sut(radians: .pi * 2)
             )
         )
-        XCTAssertTrue(
+        #expect(
             Sut(radians: .pi).isEquivalent(
                 to: Sut(radians: .pi * 3)
             )
         )
-        XCTAssertTrue(
+        #expect(
             Sut(radians: -.pi / 2).isEquivalent(
                 to: Sut(radians: .pi * 3 / 2)
             )
         )
     }
 
-    func testNormalizeRadians() {
-        self.continueAfterFailure = false
-
+    @Test
+    func normalizeRadians() {
         let twopi: Double = 2 * .pi
 
         for a: Double in stride(from: -15.0, through: 15.0, by: 0.1) {
@@ -67,7 +63,8 @@ class AngleTests: XCTestCase {
         }
     }
 
-    func testNormalizeAroundZero() {
+    @Test
+    func normalizeAroundZero() {
         let value: Double = 5 * .pi / 4
         let expected: Double = .pi * (1 / 4 - 1)
         let actual: Double = Sut(radians: value).normalized(from: -.pi) //Angle.Rad.WITHIN_MINUS_PI_AND_PI.applyAsDouble(value)
@@ -76,7 +73,8 @@ class AngleTests: XCTestCase {
         assertEqual(expected, actual, accuracy: tol)
     }
 
-    func testNormalizeVeryCloseToBounds() {
+    @Test
+    func normalizeVeryCloseToBounds() {
         let nZero = { (a: Double) -> Double in
             Sut(radians: a).normalized(from: -.pi)
         }
@@ -103,7 +101,8 @@ class AngleTests: XCTestCase {
         assertEqual(-pi, nZero(pi + tiny))
     }
 
-    func testNormalizeRetainsInputPrecision() {
+    @Test
+    func normalizeRetainsInputPrecision() {
         let nZero = { (a: Double) -> Double in
             Sut(radians: a).normalized(from: -.pi)
         }
@@ -121,7 +120,8 @@ class AngleTests: XCTestCase {
         assertEqual(0, nPi(belowZero))
     }
 
-    func testRelativeAngles_unequal() {
+    @Test
+    func relativeAngles_unequal() {
         let angle1 = Sut(radians: .pi * 0.3)
         let angle2 = Sut(radians: .pi * 0.6)
 
@@ -131,7 +131,8 @@ class AngleTests: XCTestCase {
         assertEqual(high.radians, -.pi * 1.7)
     }
 
-    func testRelativeAngles_unequal_greaterAngle1() {
+    @Test
+    func relativeAngles_unequal_greaterAngle1() {
         let angle1 = Sut(radians: .pi * 0.6)
         let angle2 = Sut(radians: .pi * 0.3)
 
@@ -141,7 +142,8 @@ class AngleTests: XCTestCase {
         assertEqual(high.radians, .pi * 1.7)
     }
 
-    func testRelativeAngles_equal() {
+    @Test
+    func relativeAngles_equal() {
         let angle1 = Sut(radians: .pi * 0.3)
         let angle2 = Sut(radians: .pi * 0.3)
 
@@ -151,7 +153,8 @@ class AngleTests: XCTestCase {
         assertEqual(high.radians, -.pi * 2)
     }
 
-    func testRelativeAngles_nonNormalized() {
+    @Test
+    func relativeAngles_nonNormalized() {
         let angle1 = Sut(radians: -.pi * 20.3)
         let angle2 = Sut(radians: .pi * 6.3)
 
@@ -161,73 +164,85 @@ class AngleTests: XCTestCase {
         assertEqual(high.radians, -4.398229715025714)
     }
 
-    func testCos() {
+    @Test
+    func cos() {
         let sut = Sut(radians: .pi / 4.0)
 
         assertEqual(sut.cos, 0.7071067811865476)
     }
 
-    func testSin() {
+    @Test
+    func sin() {
         let sut = Sut(radians: .pi / 4.0)
 
         assertEqual(sut.sin, 0.7071067811865475)
     }
 
-    func testTan() {
+    @Test
+    func tan() {
         let sut = Sut(radians: .pi / 4.0)
 
         assertEqual(sut.tan, 0.9999999999999999)
     }
 
-    func testAcos() {
+    @Test
+    func acos() {
         let sut = Sut(radians: .pi / 4.0)
 
         assertEqual(sut.acos, 0.6674572160283838)
     }
 
-    func testAsin() {
+    @Test
+    func asin() {
         let sut = Sut(radians: .pi / 4.0)
 
         assertEqual(sut.asin, 0.9033391107665127)
     }
 
-    func testAtan() {
+    @Test
+    func atan() {
         let sut = Sut(radians: .pi / 4.0)
 
         assertEqual(sut.atan, 0.6657737500283538)
     }
 
-    func testCosh() {
+    @Test
+    func cosh() {
         let sut = Sut(radians: .pi / 4.0)
 
         assertEqual(sut.cosh, 1.3246090892520057)
     }
 
-    func testSinh() {
+    @Test
+    func sinh() {
         let sut = Sut(radians: .pi / 4.0)
 
         assertEqual(sut.sinh, 0.8686709614860095)
     }
 
-    func testTanh() {
+    @Test
+    func tanh() {
         let sut = Sut(radians: .pi / 4.0)
 
         assertEqual(sut.tanh, 0.6557942026326724)
     }
 
-    func testAcosh() {
+    @Test
+    func acosh() {
         let sut = Sut(radians: .pi / 2.0)
 
         assertEqual(sut.acosh, 1.0232274785475506)
     }
 
-    func testAsinh() {
+    @Test
+    func asinh() {
         let sut = Sut(radians: .pi / 4.0)
 
         assertEqual(sut.asinh, 0.7212254887267797, accuracy: 1e-10)
     }
 
-    func testAtanh() {
+    @Test
+    func atanh() {
         let sut = Sut(radians: .pi / 4.0)
 
         assertEqual(sut.atanh, 1.0593061708232432)
@@ -238,26 +253,24 @@ class AngleTests: XCTestCase {
     private func assertLessThanOrEqual<T: Comparable>(
         _ lhs: T,
         _ rhs: T,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) {
         guard _failureCount < 10 else { return }
         if lhs <= rhs { return }
 
-        XCTAssertLessThanOrEqual(lhs, rhs, file: file, line: line)
+        #expect(lhs < rhs, sourceLocation: sourceLocation)
         _failureCount += 1
     }
 
     private func assertEqual<T: FloatingPoint>(
         _ lhs: T,
         _ rhs: T,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) {
         guard _failureCount < 10 else { return }
         if lhs == rhs { return }
 
-        XCTFail("\(lhs) != \(rhs)", file: file, line: line)
+        Issue.record("\(lhs) != \(rhs)", sourceLocation: sourceLocation)
         _failureCount += 1
     }
 
@@ -265,13 +278,12 @@ class AngleTests: XCTestCase {
         _ lhs: T,
         _ rhs: T,
         accuracy: T,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) {
         guard _failureCount < 10 else { return }
         if rhs.isApproximatelyEqual(to: rhs, absoluteTolerance: accuracy) { return }
 
-        XCTFail("\(lhs) != \(rhs) +/- \(accuracy)", file: file, line: line)
+        Issue.record("\(lhs) != \(rhs) +/- \(accuracy)", sourceLocation: sourceLocation)
         _failureCount += 1
     }
 }

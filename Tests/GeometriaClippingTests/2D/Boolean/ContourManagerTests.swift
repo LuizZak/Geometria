@@ -1,11 +1,12 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
 @testable import GeometriaClipping
 
-class ContourManagerTests: XCTestCase {
-    func testAppend_mergeAdjacentCircularArcs() {
+struct ContourManagerTests {
+    @Test
+    func append_mergeAdjacentCircularArcs() {
         let sut = makeSut()
         let simplex1 = makeCircularArcSimplex(
             center: .zero,
@@ -63,7 +64,8 @@ class ContourManagerTests: XCTestCase {
         }
     }
 
-    func testAppend_mergeAdjacentCircularArcs_splitCircularArc() {
+    @Test
+    func append_mergeAdjacentCircularArcs_splitCircularArc() {
         let sut = makeSut()
         let circularArc = makeCircularArcSimplex(
             center: .zero,

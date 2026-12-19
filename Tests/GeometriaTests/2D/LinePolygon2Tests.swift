@@ -1,17 +1,18 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class LinePolygon2Tests: XCTestCase {
+struct LinePolygon2Tests {
     typealias LinePolygon = LinePolygon2D
 
-    func testAddVertexXY() {
+    @Test
+    func addVertexXY() {
         var sut = LinePolygon(vertices: [])
 
         sut.addVertex(x: 1, y: 2)
         sut.addVertex(x: 3, y: 5)
 
-        XCTAssertEqual(sut.vertices, [
+        #expect(sut.vertices == [
             .init(x: 1, y: 2),
             .init(x: 3, y: 5),
         ])
@@ -21,93 +22,102 @@ class LinePolygon2Tests: XCTestCase {
 // MARK: Vector2Multiplicative Conformance
 
 extension LinePolygon2Tests {
-    func testWinding_clockwise() {
+    @Test
+    func winding_clockwise() {
         let sut = LinePolygon(vertices: [
             .init(x: 3, y: 0),
             .init(x: 3, y: 3),
             .init(x: 0, y: 0),
         ])
 
-        XCTAssertEqual(sut.winding(), 9.0)
+        #expect(sut.winding() == 9.0)
     }
 
-    func testWinding_counterClockwise() {
+    @Test
+    func winding_counterClockwise() {
         let sut = LinePolygon(vertices: [
             .init(x: 0, y: 0),
             .init(x: 3, y: 3),
             .init(x: 3, y: 0),
         ])
 
-        XCTAssertEqual(sut.winding(), -9.0)
+        #expect(sut.winding() == -9.0)
     }
 
-    func testWinding_twoPoints() {
+    @Test
+    func winding_twoPoints() {
         let sut = LinePolygon(vertices: [
             .init(x: 3, y: 0),
             .init(x: 3, y: 3),
         ])
 
-        XCTAssertEqual(sut.winding(), 0.0)
+        #expect(sut.winding() == 0.0)
     }
 }
 
 // MARK: Vector2Multiplicative, Scalar: DivisibleArithmetic Conformance
 
 extension LinePolygon2Tests {
-    func testArea_clockwise() {
+    @Test
+    func area_clockwise() {
         let sut = LinePolygon(vertices: [
             .init(x: 3, y: 0),
             .init(x: 3, y: 3),
             .init(x: 0, y: 0),
         ])
 
-        XCTAssertEqual(sut.area(), 4.5)
+        #expect(sut.area() == 4.5)
     }
 
-    func testArea_counterClockwise() {
+    @Test
+    func area_counterClockwise() {
         let sut = LinePolygon(vertices: [
             .init(x: 0, y: 0),
             .init(x: 3, y: 3),
             .init(x: 3, y: 0),
         ])
 
-        XCTAssertEqual(sut.area(), -4.5)
+        #expect(sut.area() == -4.5)
     }
 
-    func testArea_twoPoints() {
+    @Test
+    func area_twoPoints() {
         let sut = LinePolygon(vertices: [
             .init(x: 3, y: 0),
             .init(x: 3, y: 3),
         ])
 
-        XCTAssertEqual(sut.area(), 0.0)
+        #expect(sut.area() == 0.0)
     }
 }
 
 // MARK: Vector2Multiplicative & VectorComparable Conformance
 
 extension LinePolygon2Tests {
-    func testIsConvex_triangle() {
+    @Test
+    func isConvex_triangle() {
         let sut = LinePolygon(vertices: [
             .init(x: 0, y: 0),
             .init(x: 3, y: 3),
             .init(x: 3, y: 0),
         ])
 
-        XCTAssertTrue(sut.isConvex())
+        #expect(sut.isConvex())
     }
 
-    func testIsConvex_reversedTriangle() {
+    @Test
+    func isConvex_reversedTriangle() {
         let sut = LinePolygon(vertices: [
             .init(x: 3, y: 0),
             .init(x: 3, y: 3),
             .init(x: 0, y: 0),
         ])
 
-        XCTAssertTrue(sut.isConvex())
+        #expect(sut.isConvex())
     }
 
-    func testIsConvex_arrow_returnsFalse() {
+    @Test
+    func isConvex_arrow_returnsFalse() {
         let sut = LinePolygon(vertices: [
             .init(x: 0, y: 0),
             .init(x: 3, y: 3),
@@ -115,33 +125,37 @@ extension LinePolygon2Tests {
             .init(x: 3, y: 0),
         ])
 
-        XCTAssertFalse(sut.isConvex())
+        #expect(!sut.isConvex())
     }
 
-    func testIsConvex_lineSegment_returnsFalse() {
+    @Test
+    func isConvex_lineSegment_returnsFalse() {
         let sut = LinePolygon(vertices: [
             .init(x: 0, y: 0),
             .init(x: 3, y: 3),
         ])
 
-        XCTAssertFalse(sut.isConvex())
+        #expect(!sut.isConvex())
     }
 
-    func testIsConvex_point_returnsFalse() {
+    @Test
+    func isConvex_point_returnsFalse() {
         let sut = LinePolygon(vertices: [
             .init(x: 0, y: 0),
         ])
 
-        XCTAssertFalse(sut.isConvex())
+        #expect(!sut.isConvex())
     }
 
-    func testIsConvex_empty_returnsFalse() {
+    @Test
+    func isConvex_empty_returnsFalse() {
         let sut = LinePolygon()
 
-        XCTAssertFalse(sut.isConvex())
+        #expect(!sut.isConvex())
     }
 
-    func testIsConvex_selfIntersectingWindingShape_doubleXFlip_returnsFalse() {
+    @Test
+    func isConvex_selfIntersectingWindingShape_doubleXFlip_returnsFalse() {
         let sut = LinePolygon(vertices: [
             .init(x: 0, y: 15),
             .init(x: 6, y: 10),
@@ -154,10 +168,11 @@ extension LinePolygon2Tests {
             .init(x: 3, y: 17),
         ])
 
-        XCTAssertFalse(sut.isConvex())
+        #expect(!sut.isConvex())
     }
 
-    func testIsConvex_selfIntersectingWindingShape_doubleYFlip_returnsFalse() {
+    @Test
+    func isConvex_selfIntersectingWindingShape_doubleYFlip_returnsFalse() {
         let sut = LinePolygon(vertices: [
             .init(x: -15.0, y: 0),
             .init(x: -10.0, y: 6),
@@ -170,32 +185,36 @@ extension LinePolygon2Tests {
             .init(x: -17.0, y: 3.0),
         ])
 
-        XCTAssertFalse(sut.isConvex())
+        #expect(!sut.isConvex())
     }
 }
 
 // MARK: VolumetricType Conformance
 
 extension LinePolygon2Tests {
-    func testContains_emptyPolygon() {
+    @Test
+    func contains_emptyPolygon() {
         let sut = LinePolygon()
 
-        XCTAssertFalse(sut.contains(x: 0, y: 0))
+        #expect(!sut.contains(x: 0, y: 0))
     }
 
-    func testContains_singlePointPolygon() {
+    @Test
+    func contains_singlePointPolygon() {
         let sut = LinePolygon(vertices: [.zero])
 
-        XCTAssertFalse(sut.contains(x: 0, y: 0))
+        #expect(!sut.contains(x: 0, y: 0))
     }
 
-    func testContains_dualPointPolygon() {
+    @Test
+    func contains_dualPointPolygon() {
         let sut = LinePolygon(vertices: [.zero, .one])
 
-        XCTAssertFalse(sut.contains(x: 0, y: 0))
+        #expect(!sut.contains(x: 0, y: 0))
     }
 
-    func testContains_convex() {
+    @Test
+    func contains_convex() {
         let sut = LinePolygon(vertices: [
             .init(x: 0, y: 0),
             .init(x: 2, y: 0),
@@ -203,13 +222,14 @@ extension LinePolygon2Tests {
             .init(x: 0, y: 2),
         ])
 
-        XCTAssertTrue(sut.contains(x: 0.5, y: 0.5))
-        XCTAssertTrue(sut.contains(x: 1, y: 0.5))
-        XCTAssertTrue(sut.contains(x: 1, y: 1))
-        XCTAssertTrue(sut.contains(x: 0.5, y: 1))
+        #expect(sut.contains(x: 0.5, y: 0.5))
+        #expect(sut.contains(x: 1, y: 0.5))
+        #expect(sut.contains(x: 1, y: 1))
+        #expect(sut.contains(x: 0.5, y: 1))
     }
 
-    func testContains_outsideAABB() {
+    @Test
+    func contains_outsideAABB() {
         let sut = LinePolygon(vertices: [
             .init(x: 0, y: 0),
             .init(x: 2, y: 0),
@@ -217,13 +237,14 @@ extension LinePolygon2Tests {
             .init(x: 0, y: 2),
         ])
 
-        XCTAssertFalse(sut.contains(x: -1, y: -1))
-        XCTAssertFalse(sut.contains(x: 3, y: -1))
-        XCTAssertFalse(sut.contains(x: 3, y: 3))
-        XCTAssertFalse(sut.contains(x: -1, y: 3))
+        #expect(!sut.contains(x: -1, y: -1))
+        #expect(!sut.contains(x: 3, y: -1))
+        #expect(!sut.contains(x: 3, y: 3))
+        #expect(!sut.contains(x: -1, y: 3))
     }
 
-    func testContains_concave() {
+    @Test
+    func contains_concave() {
         /// Create a square shape with a triangle-shaped wedge on the top edge:
         ///
         /// ┌╲    ╱┐
@@ -238,19 +259,20 @@ extension LinePolygon2Tests {
             .init(x: 0, y: 2),
         ])
 
-        XCTAssertTrue(sut.contains(x: 0.5, y: 0.5))
-        XCTAssertTrue(sut.contains(x: 0.2, y: 0.5))
-        XCTAssertFalse(sut.contains(x: 1, y: 0.5))
-        XCTAssertTrue(sut.contains(x: 1.8, y: 0.5))
-        XCTAssertTrue(sut.contains(x: 1, y: 1))
-        XCTAssertTrue(sut.contains(x: 0.5, y: 1))
+        #expect(sut.contains(x: 0.5, y: 0.5))
+        #expect(sut.contains(x: 0.2, y: 0.5))
+        #expect(!sut.contains(x: 1, y: 0.5))
+        #expect(sut.contains(x: 1.8, y: 0.5))
+        #expect(sut.contains(x: 1, y: 1))
+        #expect(sut.contains(x: 0.5, y: 1))
     }
 }
 
 // MARK: Vector: VectorFloatingPoint Conformance
 
 extension LinePolygon2Tests {
-    func testIsPointOnEdge() {
+    @Test
+    func isPointOnEdge() {
         let sut = LinePolygon(vertices: [
             .init(x: 0, y: 0),
             .init(x: 1, y: 1),

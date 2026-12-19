@@ -1,4 +1,5 @@
 import Foundation
+import Testing
 import MiniP5Printer
 import Geometria
 
@@ -224,56 +225,56 @@ extension P5Printer {
         """#)
     }
 
-    func add<Vector: Vector2Real>(_ simplexGraph: Simplex2Graph<Vector>, category: String, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where Vector.Scalar: CustomStringConvertible {
+    func add<Vector: Vector2Real>(_ simplexGraph: Simplex2Graph<Vector>, category: String, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where Vector.Scalar: CustomStringConvertible {
         for edge in simplexGraph.edges {
             for geometry in edge.geometry {
                 let simplex = edge.materialize(startPeriod: geometry.startPeriod, endPeriod: geometry.endPeriod)
-                add(simplex, category: category, style: style, file: file, line: line)
+                add(simplex, category: category, style: style, sourceLocation: sourceLocation)
             }
         }
     }
 
     #if DEBUG
 
-    func add<Vector: Vector2Real>(_ contourManager: ContourManager<Vector>, category: String, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where Vector.Scalar: CustomStringConvertible {
+    func add<Vector: Vector2Real>(_ contourManager: ContourManager<Vector>, category: String, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where Vector.Scalar: CustomStringConvertible {
         for contour in contourManager.inputContours {
-            add(contour.contour, category: category, style: style, file: file, line: line)
+            add(contour.contour, category: category, style: style, sourceLocation: sourceLocation)
         }
     }
 
     #endif
 
-    func add<Parametric: ParametricClip2Geometry>(_ parametric: Parametric, category: String, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where Parametric.Vector.Scalar: CustomStringConvertible {
-        add(parametric.allContours(), category: category, style: style, file: file, line: line)
+    func add<Parametric: ParametricClip2Geometry>(_ parametric: Parametric, category: String, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where Parametric.Vector.Scalar: CustomStringConvertible {
+        add(parametric.allContours(), category: category, style: style, sourceLocation: sourceLocation)
     }
 
-    func add<Vector: Vector2Real>(_ contours: [Parametric2Contour<Vector>], category: String, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where Vector.Scalar: CustomStringConvertible {
+    func add<Vector: Vector2Real>(_ contours: [Parametric2Contour<Vector>], category: String, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where Vector.Scalar: CustomStringConvertible {
         for contour in contours {
-            add(contour, category: category, style: style, file: file, line: line)
+            add(contour, category: category, style: style, sourceLocation: sourceLocation)
         }
     }
 
-    func add<Vector: Vector2Real>(_ contour: Parametric2Contour<Vector>, category: String, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where Vector.Scalar: CustomStringConvertible {
-        add(contour.allSimplexes(), category: category, style: style, file: file, line: line)
+    func add<Vector: Vector2Real>(_ contour: Parametric2Contour<Vector>, category: String, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where Vector.Scalar: CustomStringConvertible {
+        add(contour.allSimplexes(), category: category, style: style, sourceLocation: sourceLocation)
     }
 
-    func add<Vector: Vector2Type>(_ simplexes: [Parametric2GeometrySimplex<Vector>], category: String, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where Vector.Scalar: CustomStringConvertible {
+    func add<Vector: Vector2Type>(_ simplexes: [Parametric2GeometrySimplex<Vector>], category: String, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where Vector.Scalar: CustomStringConvertible {
         for simplex in simplexes {
-            add(simplex, category: category, style: style, file: file, line: line)
+            add(simplex, category: category, style: style, sourceLocation: sourceLocation)
         }
     }
 
-    func add<Vector: Vector2Type>(_ simplex: Parametric2GeometrySimplex<Vector>, category: String, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where Vector.Scalar: CustomStringConvertible {
+    func add<Vector: Vector2Type>(_ simplex: Parametric2GeometrySimplex<Vector>, category: String, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where Vector.Scalar: CustomStringConvertible {
         switch simplex {
         case .lineSegment2(let lineSegment):
-            add(lineSegment, category: category, style: style, file: file, line: line)
+            add(lineSegment, category: category, style: style, sourceLocation: sourceLocation)
 
         case .circleArc2(let circleArc):
-            add(circleArc, category: category, style: style, file: file, line: line)
+            add(circleArc, category: category, style: style, sourceLocation: sourceLocation)
         }
     }
 
-    func add<Vector: Vector2Type>(_ simplex: CircleArc2Simplex<Vector>, category: String, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where Vector.Scalar: CustomStringConvertible {
+    func add<Vector: Vector2Type>(_ simplex: CircleArc2Simplex<Vector>, category: String, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where Vector.Scalar: CustomStringConvertible {
         requiresParametricTypes = true
         requiresPeriodSlider = true
 
@@ -289,7 +290,7 @@ extension P5Printer {
         """#)
     }
 
-    func add<Vector: Vector2Type>(_ simplex: LineSegment2Simplex<Vector>, category: String, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where Vector.Scalar: CustomStringConvertible {
+    func add<Vector: Vector2Type>(_ simplex: LineSegment2Simplex<Vector>, category: String, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where Vector.Scalar: CustomStringConvertible {
         requiresParametricTypes = true
         requiresPeriodSlider = true
 
@@ -303,13 +304,13 @@ extension P5Printer {
         """#)
     }
 
-    func add<Vector: Vector2Real>(_ contour: Parametric2Contour<Vector>, intersectionAt period: Vector.Scalar, category: String, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where Vector.Scalar: CustomStringConvertible {
+    func add<Vector: Vector2Real>(_ contour: Parametric2Contour<Vector>, intersectionAt period: Vector.Scalar, category: String, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where Vector.Scalar: CustomStringConvertible {
         let point = contour.compute(at: period)
 
-        add(intersection: point, at: period, category: category, style: style, file: file, line: line)
+        add(intersection: point, at: period, category: category, style: style, sourceLocation: sourceLocation)
     }
 
-    func add<Vector: Vector2Real>(intersection point: Vector, at period: Vector.Scalar, category: String, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where Vector.Scalar: CustomStringConvertible {
+    func add<Vector: Vector2Real>(intersection point: Vector, at period: Vector.Scalar, category: String, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where Vector.Scalar: CustomStringConvertible {
         requiresParametricTypes = true
         requiresPeriodSlider = true
 
@@ -322,15 +323,15 @@ extension P5Printer {
         """#)
     }
 
-    func add<Vector: Vector2Real>(_ value: some Boolean2Parametric<Vector>, category: String, style: P5Printer.Style? = nil, file: StaticString = #file, line: UInt = #line) where Vector.Scalar: CustomStringConvertible {
+    func add<Vector: Vector2Real>(_ value: some Boolean2Parametric<Vector>, category: String, style: P5Printer.Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where Vector.Scalar: CustomStringConvertible {
         for contour in value.allContours() {
-            add(contour, category: category, style: style, file: file, line: line)
+            add(contour, category: category, style: style, sourceLocation: sourceLocation)
         }
     }
 
-    func add<Parametric: ParametricClip2Geometry>(_ parametric: Parametric, intersectionAt period: Parametric.Period, category: String, style: Style? = nil, file: StaticString = #file, line: UInt = #line) where Parametric.Vector.Scalar: CustomStringConvertible {
+    func add<Parametric: ParametricClip2Geometry>(_ parametric: Parametric, intersectionAt period: Parametric.Period, category: String, style: Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) where Parametric.Vector.Scalar: CustomStringConvertible {
         for contour in parametric.allContours() {
-            add(contour, intersectionAt: period, category: category, style: style, file: file, line: line)
+            add(contour, intersectionAt: period, category: category, style: style, sourceLocation: sourceLocation)
         }
     }
 

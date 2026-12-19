@@ -1,13 +1,14 @@
 import Geometria
 import TestCommons
-import XCTest
+import Testing
 
 @testable import GeometriaClipping
 
-class Intersection2ParametricTests: XCTestCase {
+struct Intersection2ParametricTests {
     let accuracy: Double = 1e-12
 
-    func testIntersection_vennDiagram() {
+    @Test
+    func intersection_vennDiagram() {
         let lhs = Circle2Parametric.makeTestCircle(center: .init(x: -90, y: 0), radius: 200)
         let rhs = Circle2Parametric.makeTestCircle(center: .init(x:  90, y: 0), radius: 200)
         let sut = Intersection2Parametric(lhs, rhs, tolerance: accuracy)
@@ -24,7 +25,8 @@ class Intersection2ParametricTests: XCTestCase {
         }
     }
 
-    func testIntersection_lhsContainsRhs() {
+    @Test
+    func intersection_lhsContainsRhs() {
         let lhs = Circle2Parametric.makeTestCircle(radius: 100.0)
         let rhs = Circle2Parametric.makeTestCircle(radius: 80.0)
         let sut = Intersection2Parametric(lhs, rhs, tolerance: accuracy)
@@ -35,7 +37,8 @@ class Intersection2ParametricTests: XCTestCase {
         }
     }
 
-    func testIntersection_rhsContainsLhs() {
+    @Test
+    func intersection_rhsContainsLhs() {
         let lhs = Circle2Parametric.makeTestCircle(radius: 80.0)
         let rhs = Circle2Parametric.makeTestCircle(radius: 100.0)
         let sut = Intersection2Parametric(lhs, rhs, tolerance: accuracy)
@@ -46,7 +49,8 @@ class Intersection2ParametricTests: XCTestCase {
         }
     }
 
-    func testIntersection_noIntersectionOrContainment() {
+    @Test
+    func intersection_noIntersectionOrContainment() {
         let lhs = Circle2Parametric.makeTestCircle(center: .init(x: -100, y: 0), radius: 50.0)
         let rhs = Circle2Parametric.makeTestCircle(center: .init(x: 100, y: 0), radius: 50.0)
         let sut = Intersection2Parametric(lhs, rhs, tolerance: accuracy)
@@ -57,7 +61,8 @@ class Intersection2ParametricTests: XCTestCase {
         }
     }
 
-    func testIntersection_lines_lines() {
+    @Test
+    func intersection_lines_lines() {
         let lhs = LinePolygon2Parametric.makeStar()
         let rhs = LinePolygon2Parametric.makeHexagon(radius: 80.0)
         let sut = Intersection2Parametric(lhs, rhs, tolerance: accuracy)
@@ -71,7 +76,8 @@ class Intersection2ParametricTests: XCTestCase {
         }
     }
 
-    func testIntersection_lines_arcs() {
+    @Test
+    func intersection_lines_arcs() {
         let lhs = LinePolygon2Parametric.makeHexagon()
         let rhs = Circle2Parametric.makeTestCircle(radius: 95)
         let sut = Intersection2Parametric(lhs, rhs, tolerance: accuracy)
@@ -85,7 +91,8 @@ class Intersection2ParametricTests: XCTestCase {
         }
     }
 
-    func testIntersection_concaveShape() {
+    @Test
+    func intersection_concaveShape() {
         let lhs = LinePolygon2Parametric.makeCShape()
         let rhs = LinePolygon2Parametric.makeRectangle(width: 10, height: 120)
         let sut = Intersection2Parametric(lhs, rhs, tolerance: accuracy)
@@ -99,7 +106,8 @@ class Intersection2ParametricTests: XCTestCase {
         }
     }
 
-    func testIntersection_rhsOccludesLhsHole() {
+    @Test
+    func intersection_rhsOccludesLhsHole() {
         let radius: Double = 50.0
         let circles = [
             Circle2Parametric.makeTestCircle(center: .init(x: 110, y: 95), radius: radius),
@@ -122,7 +130,8 @@ class Intersection2ParametricTests: XCTestCase {
         }
     }
 
-    func testIntersection_lhsOccludesRhsHole() {
+    @Test
+    func intersection_lhsOccludesRhsHole() {
         let lhs = Circle2Parametric.makeTestCircle(radius: 90.0)
         let rhs1 = Circle2Parametric.makeTestCircle(radius: 100.0)
         let rhs2 = Circle2Parametric.makeTestCircle(radius: 80.0)
@@ -138,7 +147,8 @@ class Intersection2ParametricTests: XCTestCase {
         }
     }
 
-    func testIntersection_lhsIntersectsRhsHole() {
+    @Test
+    func intersection_lhsIntersectsRhsHole() {
         let lhs = Circle2Parametric.makeTestCircle(center: .init(x: -25, y: 30), radius: 90.0)
         let rhs1 = Circle2Parametric.makeTestCircle(radius: 100.0)
         let rhs2 = Circle2Parametric.makeTestCircle(radius: 80.0)
@@ -156,7 +166,8 @@ class Intersection2ParametricTests: XCTestCase {
 
     #if GEOMETRIA_PERFORMANCE_TESTS
 
-    func testPerformance_overlapping_circles() {
+    @Test
+    func performance_overlapping_circles() {
         let inputs = (0...10).map { offset in
             return Circle2Parametric.makeTestCircle(center: .init(x: Double(offset), y: 0.0), radius: 10.0)
         }

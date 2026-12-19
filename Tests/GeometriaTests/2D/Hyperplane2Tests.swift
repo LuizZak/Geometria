@@ -1,8 +1,8 @@
-import XCTest
+import Testing
 
 @testable import Geometria
 import TestCommons
 
-class Hyperplane2Tests: XCTestCase {
+struct Hyperplane2Tests {
     
 }

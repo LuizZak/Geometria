@@ -1,299 +1,309 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class Matrix2x2Tests: XCTestCase {
+struct Matrix2x2Tests {
     let accuracy: Double = 1e-16
-    
+
     typealias Matrix = Matrix2x2<Double>
-    
-    func testIdentity() {
+
+    @Test
+    func identity() {
         let sut = Matrix.identity
-        
+
         assertEqual(sut.r0, (1, 0))
         assertEqual(sut.r1, (0, 1))
     }
-    
-    func testEquality() {
-        XCTAssertEqual(
-            Matrix(rows: (
+
+    @Test
+    func equality() {
+        #expect(Matrix(rows: (
                 (0, 1),
                 (2, 3)
-            )),
-            Matrix(rows: (
+            )) == Matrix(rows: (
                 (0, 1),
                 (2, 3)
-            ))
-        )
+            )))
     }
-    
-    func testUnequality() {
+
+    @Test
+    func unequality() {
         // cspell:disable-next-line
         // [D]ifferent value
         let D = 99.0
-        
-        XCTAssertNotEqual(
-            Matrix(rows: ((0, 1), (2, 3))),
-            Matrix(rows: ((D, 1), (2, 3)))
-        )
-        XCTAssertNotEqual(
-            Matrix(rows: ((0, 1), (2, 3))),
-            Matrix(rows: ((0, D), (2, 3)))
-        )
-        XCTAssertNotEqual(
-            Matrix(rows: ((0, 1), (2, 3))),
-            Matrix(rows: ((0, 1), (D, 3)))
-        )
-        XCTAssertNotEqual(
-            Matrix(rows: ((0, 1), (2, 3))),
-            Matrix(rows: ((0, 1), (2, D)))
-        )
+
+        #expect(Matrix(rows: ((0, 1), (2, 3))) != Matrix(rows: ((D, 1), (2, 3))))
+        #expect(Matrix(rows: ((0, 1), (2, 3))) != Matrix(rows: ((0, D), (2, 3))))
+        #expect(Matrix(rows: ((0, 1), (2, 3))) != Matrix(rows: ((0, 1), (D, 3))))
+        #expect(Matrix(rows: ((0, 1), (2, 3))) != Matrix(rows: ((0, 1), (2, D))))
     }
-    
-    func testRows() {
+
+    @Test
+    func rows() {
         let sut = Matrix(rows: (
             (0, 1),
             (2, 3)
         ))
-        
+
         assertEqual(sut.r0, (0, 1))
         assertEqual(sut.r1, (2, 3))
     }
-    
-    func testRows_set() {
+
+    @Test
+    func rows_set() {
         var sut = Matrix(repeating: 0)
-        
+
         sut.r0 = (0, 1)
         sut.r1 = (2, 3)
-        
+
         assertEqual(sut.r0, (0, 1))
         assertEqual(sut.r1, (2, 3))
     }
-    
-    func testColumns() {
+
+    @Test
+    func columns() {
         let sut = Matrix(rows: (
             (0, 1),
             (2, 3)
         ))
-        
+
         assertEqual(sut.c0, (0, 2))
         assertEqual(sut.c1, (1, 3))
     }
-    
-    func testColumns_set() {
+
+    @Test
+    func columns_set() {
         var sut = Matrix(repeating: 0)
-        
+
         sut.c0 = (0, 1)
         sut.c1 = (2, 3)
-        
+
         assertEqual(sut.r0, (0, 2))
         assertEqual(sut.r1, (1, 3))
     }
-    
-    func testRowsAsVectors() {
+
+    @Test
+    func rowsAsVectors() {
         let sut = Matrix(rows: (
             (0, 1),
             (2, 3)
         ))
-        
-        XCTAssertEqual(sut.r0Vec, Vector2D(x: 0, y: 1))
-        XCTAssertEqual(sut.r1Vec, Vector2D(x: 2, y: 3))
+
+        #expect(sut.r0Vec == Vector2D(x: 0, y: 1))
+        #expect(sut.r1Vec == Vector2D(x: 2, y: 3))
     }
-    
-    func testColumnsAsVector() {
+
+    @Test
+    func columnsAsVector() {
         let sut = Matrix(rows: (
             (0, 1),
             (2, 3)
         ))
-        
-        XCTAssertEqual(sut.c0Vec, Vector2D(x: 0, y: 2))
-        XCTAssertEqual(sut.c1Vec, Vector2D(x: 1, y: 3))
+
+        #expect(sut.c0Vec == Vector2D(x: 0, y: 2))
+        #expect(sut.c1Vec == Vector2D(x: 1, y: 3))
     }
-    
-    func testRowColumnCount() {
+
+    @Test
+    func rowColumnCount() {
         let sut = Matrix()
-        
-        XCTAssertEqual(sut.rowCount, 2)
-        XCTAssertEqual(sut.columnCount, 2)
+
+        #expect(sut.rowCount == 2)
+        #expect(sut.columnCount == 2)
     }
-    
+
+    @Test
     func testSubscript() {
         let sut = Matrix(rows: (
             (0, 1),
             (2, 3)
         ))
-        
+
         // Row 0
-        XCTAssertEqual(sut[0, 0], 0)
-        XCTAssertEqual(sut[1, 0], 1)
+        #expect(sut[0, 0] == 0)
+        #expect(sut[1, 0] == 1)
         // Row 1
-        XCTAssertEqual(sut[0, 1], 2)
-        XCTAssertEqual(sut[1, 1], 3)
+        #expect(sut[0, 1] == 2)
+        #expect(sut[1, 1] == 3)
     }
-    
-    func testSubscript_set() {
+
+    @Test
+    func subscript_set() {
         var sut = Matrix(rows: (
             (0, 1),
             (2, 3)
         ))
-        
+
         // Row 0
         sut[0, 0] = 0 * 2 + 1
         sut[1, 0] = 1 * 2 + 1
         // Row 1
         sut[0, 1] = 2 * 2 + 1
         sut[1, 1] = 3 * 2 + 1
-        
+
         assertEqual(sut.r0, (1.0, 3.0))
         assertEqual(sut.r1, (5.0, 7.0))
     }
-    
-    func testTrace() {
+
+    @Test
+    func trace() {
         let sut = Matrix(rows: (
             ( 1, 2),
             (-3, 4)
         ))
-        
-        XCTAssertEqual(sut.trace, 5)
+
+        #expect(sut.trace == 5)
     }
-    
-    func testDescription() {
+
+    @Test
+    func description() {
         let sut = Matrix(rows: (
             (0, 1),
             (2, 3)
         ))
-        
-        XCTAssertEqual(
-            sut.description,
-            "Matrix2x2<Double>(rows: ((0.0, 1.0), (2.0, 3.0)))"
-        )
+
+        #expect(sut.description == "Matrix2x2<Double>(rows: ((0.0, 1.0), (2.0, 3.0)))")
     }
-    
+
+    @Test
     func testInit() {
         let sut = Matrix()
-        
+
         assertEqual(sut.r0, (1, 0))
         assertEqual(sut.r1, (0, 1))
     }
-    
-    func testInitWithRows() {
+
+    @Test
+    func initWithRows() {
         let sut = Matrix(rows: (
             (0, 1),
             (2, 3)
         ))
-        
+
         assertEqual(sut.r0, (0, 1))
         assertEqual(sut.r1, (2, 3))
     }
-    
-    func testInitWithVectorRows() {
+
+    @Test
+    func initWithVectorRows() {
         let sut = Matrix(rows: (
             Vector2D(x: 0, y: 1),
             Vector2D(x: 2, y: 3)
         ))
-        
+
         assertEqual(sut.r0, (0, 1))
         assertEqual(sut.r1, (2, 3))
     }
-    
-    func testInitRepeating() {
+
+    @Test
+    func initRepeating() {
         let sut = Matrix(repeating: 1)
-        
+
         assertEqual(sut.r0, (1, 1))
         assertEqual(sut.r1, (1, 1))
     }
-    
-    func testInitWithDiagonal() {
+
+    @Test
+    func initWithDiagonal() {
         let sut = Matrix(diagonal: (1, 2))
-        
+
         assertEqual(sut.r0, (1, 0))
         assertEqual(sut.r1, (0, 2))
     }
-    
-    func testInitWithScalarDiagonal() {
+
+    @Test
+    func initWithScalarDiagonal() {
         let sut = Matrix(diagonal: 2)
-        
+
         assertEqual(sut.r0, (2, 0))
         assertEqual(sut.r1, (0, 2))
     }
-    
-    func testDeterminant() {
+
+    @Test
+    func determinant() {
         let sut = Matrix(rows: (
             (1, 2),
             (3, 5)
         ))
-        
-        XCTAssertEqual(sut.determinant(), -1)
+
+        #expect(sut.determinant() == -1)
     }
-    
-    func testTransformPointVector2() {
+
+    @Test
+    func transformPointVector2() {
         let sut = Matrix(rows: (
             (0, 1),
             (2, 3)
         ))
         let vec = Vector2D(x: 0, y: 1)
-        
+
         let result = sut.transformPoint(vec)
-        
-        XCTAssertEqual(result.x, 1.0)
-        XCTAssertEqual(result.y, 3.0)
+
+        #expect(result.x == 1.0)
+        #expect(result.y == 3.0)
     }
-    
-    func testTransposed() {
+
+    @Test
+    func transposed() {
         let sut = Matrix(rows: (
             (0, 1),
             (2, 3)
         ))
-        
+
         let result = sut.transposed()
-        
+
         assertEqual(result.r0, (0, 2))
         assertEqual(result.r1, (1, 3))
     }
-    
-    func testTranspose() {
+
+    @Test
+    func transpose() {
         var sut = Matrix(rows: (
             (0, 1),
             (2, 3)
         ))
-        
+
         sut.transpose()
-        
+
         assertEqual(sut.r0, (0, 2))
         assertEqual(sut.r1, (1, 3))
     }
-    
-    func testInverted() throws {
+
+    @Test
+    func inverted() throws {
         let sut = Matrix(rows: (
             ( 1, 2),
             (-7, 2)
         ))
-        
-        let result = try XCTUnwrap(sut.inverted())
-        
+
+        let result = try #require(sut.inverted())
+
         assertEqual(result.r0, ( 0.125, -0.125), accuracy: accuracy)
         assertEqual(result.r1, (0.4375, 0.0625), accuracy: accuracy)
     }
-    
-    func testInverted_identity_returnsIdentity() throws {
+
+    @Test
+    func inverted_identity_returnsIdentity() throws {
         let sut = Matrix.identity
-        
-        let result = try XCTUnwrap(sut.inverted())
-        
+
+        let result = try #require(sut.inverted())
+
         assertEqual(result.r0, Matrix.identity.r0, accuracy: accuracy)
         assertEqual(result.r1, Matrix.identity.r1, accuracy: accuracy)
     }
-    
-    func testInverted_0DeterminantMatrix_returnsNil() {
+
+    @Test
+    func inverted_0DeterminantMatrix_returnsNil() {
         let sut = Matrix(rows: (
             (1, 2),
             (2, 4)
         ))
-        
-        XCTAssertNil(sut.inverted())
+
+        #expect(sut.inverted() == nil)
     }
-    
-    func testAddition() {
+
+    @Test
+    func addition() {
         let lhs = Matrix(rows: (
             (0, 1),
             (2, 3)
@@ -302,14 +312,15 @@ class Matrix2x2Tests: XCTestCase {
             (4, 5),
             (6, 7)
         ))
-        
+
         let result = lhs + rhs
-        
+
         assertEqual(result.r0, (4,  6))
         assertEqual(result.r1, (8, 10))
     }
-    
-    func testAddition_inPlace() {
+
+    @Test
+    func addition_inPlace() {
         var lhs = Matrix(rows: (
             (0, 1),
             (2, 3)
@@ -318,14 +329,15 @@ class Matrix2x2Tests: XCTestCase {
             (4, 5),
             (6, 7)
         ))
-        
+
         lhs += rhs
-        
+
         assertEqual(lhs.r0, (4,  6))
         assertEqual(lhs.r1, (8, 10))
     }
-    
-    func testSubtraction() {
+
+    @Test
+    func subtraction() {
         let lhs = Matrix(rows: (
             (1, 3),
             (2, 0)
@@ -334,14 +346,15 @@ class Matrix2x2Tests: XCTestCase {
             (4, 5),
             (6, 7)
         ))
-        
+
         let result = lhs - rhs
-        
+
         assertEqual(result.r0, (-3, -2))
         assertEqual(result.r1, (-4, -7))
     }
-    
-    func testSubtraction_inPlace() {
+
+    @Test
+    func subtraction_inPlace() {
         var lhs = Matrix(rows: (
             (1, 3),
             (2, 0)
@@ -350,74 +363,80 @@ class Matrix2x2Tests: XCTestCase {
             (4, 5),
             (6, 7)
         ))
-        
+
         lhs -= rhs
-        
+
         assertEqual(lhs.r0, (-3, -2))
         assertEqual(lhs.r1, (-4, -7))
     }
-    
-    func testNegate() {
+
+    @Test
+    func negate() {
         let lhs = Matrix(rows: (
             (-0,  1),
             (-4,  5)
         ))
-        
+
         let result = -lhs
-        
+
         assertEqual(result.r0, (0,  -1))
         assertEqual(result.r1, (4,  -5))
     }
-    
-    func testMultiplication_withScalar() {
+
+    @Test
+    func multiplication_withScalar() {
         let lhs = Matrix(rows: (
             (0, 1),
             (2, 3)
         ))
-        
+
         let result = lhs * 2
-        
+
         assertEqual(result.r0, (0, 2))
         assertEqual(result.r1, (4, 6))
     }
-    
-    func testMultiplication_withScalar_inPlace() {
+
+    @Test
+    func multiplication_withScalar_inPlace() {
         var lhs = Matrix(rows: (
             (0, 1),
             (2, 3)
         ))
-        
+
         lhs *= 2
-        
+
         assertEqual(lhs.r0, (0, 2))
         assertEqual(lhs.r1, (4, 6))
     }
-    
-    func testDivision_withScalar() {
+
+    @Test
+    func division_withScalar() {
         let lhs = Matrix(rows: (
             (0, 2),
             (4, 6)
         ))
-        
+
         let result = lhs / 2
-        
+
         assertEqual(result.r0, (0, 1))
         assertEqual(result.r1, (2, 3))
     }
-    
-    func testDivision_withScalar_inPlace() {
+
+    @Test
+    func division_withScalar_inPlace() {
         var lhs = Matrix(rows: (
             (0, 2),
             (4, 6)
         ))
-        
+
         lhs /= 2
-        
+
         assertEqual(lhs.r0, (0, 1))
         assertEqual(lhs.r1, (2, 3))
     }
-    
-    func testMultiply() {
+
+    @Test
+    func multiply() {
         let lhs = Matrix(rows: (
             (0, 1),
             (2, 3)
@@ -426,14 +445,15 @@ class Matrix2x2Tests: XCTestCase {
             (4, 5),
             (6, 7)
         ))
-        
+
         let result = lhs * rhs
-        
+
         assertEqual(result.r0, ( 6.0,  7.0))
         assertEqual(result.r1, (26.0, 31.0))
     }
-    
-    func testMultiply_inPlace() {
+
+    @Test
+    func multiply_inPlace() {
         var lhs = Matrix(rows: (
             (0, 1),
             (2, 3)
@@ -442,9 +462,9 @@ class Matrix2x2Tests: XCTestCase {
             (4, 5),
             (6, 7)
         ))
-        
+
         lhs *= rhs
-        
+
         assertEqual(lhs.r0, ( 6.0,  7.0))
         assertEqual(lhs.r1, (26.0, 31.0))
     }

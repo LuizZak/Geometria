@@ -1,11 +1,13 @@
-import XCTest
+import Foundation
+import Testing
 import Geometria
 import TestCommons
 
-class NRectangleTests: XCTestCase {
+struct NRectangleTests {
     typealias Rectangle = Rectangle2D
 
-    func testCodable() throws {
+    @Test
+    func codable() throws {
         let sut = Rectangle(
             location: .init(x: 1, y: 2),
             size: .init(x: 3, y: 4)
@@ -16,328 +18,363 @@ class NRectangleTests: XCTestCase {
         let data = try encoder.encode(sut)
         let result = try decoder.decode(Rectangle.self, from: data)
 
-        XCTAssertEqual(sut, result)
+        #expect(sut == result)
     }
 
-    func testInitWithLocationSize() {
+    @Test
+    func initWithLocationSize() {
         let sut = Rectangle(
             location: .init(x: 1, y: 2),
             size: .init(x: 3, y: 4)
         )
 
-        XCTAssertEqual(sut.location, .init(x: 1, y: 2))
-        XCTAssertEqual(sut.size, .init(x: 3, y: 4))
+        #expect(sut.location == .init(x: 1, y: 2))
+        #expect(sut.size == .init(x: 3, y: 4))
     }
 
-    func testRoundedRadius() {
+    @Test
+    func roundedRadius() {
         let sut = Rectangle(x: 1, y: 2, width: 3, height: 4)
 
         let result = sut.rounded(radius: .init(x: 5, y: 6))
 
-        XCTAssertEqual(result.rectangle, sut)
-        XCTAssertEqual(result.radius, .init(x: 5, y: 6))
+        #expect(result.rectangle == sut)
+        #expect(result.radius == .init(x: 5, y: 6))
     }
 
-    func testRoundedRadiusScalar() {
+    @Test
+    func roundedRadiusScalar() {
         let sut = Rectangle(x: 1, y: 2, width: 3, height: 4)
 
         let result = sut.rounded(radius: 5)
 
-        XCTAssertEqual(result.rectangle, sut)
-        XCTAssertEqual(result.radius, .init(x: 5, y: 5))
+        #expect(result.rectangle == sut)
+        #expect(result.radius == .init(x: 5, y: 5))
     }
 }
 
 // MARK: BoundableType Conformance
 
 extension NRectangleTests {
-    func testBounds() {
+    @Test
+    func bounds() {
         let sut = Rectangle(x: 1, y: 2, width: 3, height: 5)
 
         let result = sut.bounds
 
-        XCTAssertEqual(result.minimum, .init(x: 1, y: 2))
-        XCTAssertEqual(result.maximum, .init(x: 4, y: 7))
+        #expect(result.minimum == .init(x: 1, y: 2))
+        #expect(result.maximum == .init(x: 4, y: 7))
     }
 }
 
 // MARK: VectorAdditive Conformance
 
 extension NRectangleTests {
-    func testZero() {
+    @Test
+    func zero() {
         let result = Rectangle.zero
 
-        XCTAssertEqual(result.location, .init(x: 0, y: 0))
-        XCTAssertEqual(result.size, .init(x: 0, y: 0))
+        #expect(result.location == .init(x: 0, y: 0))
+        #expect(result.size == .init(x: 0, y: 0))
     }
 
-    func testIsSizeZero_zeroArea() {
+    @Test
+    func isSizeZero_zeroArea() {
         let sut = Rectangle(
             location: .init(x: 0, y: 0),
             size: .init(x: 0, y: 0)
         )
 
-        XCTAssertTrue(sut.isSizeZero)
+        #expect(sut.isSizeZero)
     }
 
-    func testIsSizeZero_zeroWidth() {
+    @Test
+    func isSizeZero_zeroWidth() {
         let sut = Rectangle(
             location: .init(x: 0, y: 0),
             size: .init(x: 0, y: 1)
         )
 
-        XCTAssertFalse(sut.isSizeZero)
+        #expect(!sut.isSizeZero)
     }
 
-    func testIsSizeZero_zeroHeight() {
+    @Test
+    func isSizeZero_zeroHeight() {
         let sut = Rectangle(location: .init(x: 0, y: 0), size: .init(x: 1, y: 0))
 
-        XCTAssertFalse(sut.isSizeZero)
+        #expect(!sut.isSizeZero)
     }
 
-    func testIsSizeZero_nonZeroArea() {
+    @Test
+    func isSizeZero_nonZeroArea() {
         let sut = Rectangle(location: .init(x: 0, y: 0), size: .init(x: 1, y: 1))
 
-        XCTAssertFalse(sut.isSizeZero)
+        #expect(!sut.isSizeZero)
     }
 
-    func testInitEmpty() {
+    @Test
+    func initEmpty() {
         let sut = Rectangle()
 
-        XCTAssertEqual(sut.location, .zero)
-        XCTAssertEqual(sut.size, .zero)
+        #expect(sut.location == .zero)
+        #expect(sut.size == .zero)
     }
 }
 
 // MARK: VectorAdditive & VectorComparable Conformance
 
 extension NRectangleTests {
-    func testMinimum() {
+    @Test
+    func minimum() {
         let sut = Rectangle(x: 0, y: 1, width: 2, height: 3)
 
-        XCTAssertEqual(sut.minimum, .init(x: 0, y: 1))
+        #expect(sut.minimum == .init(x: 0, y: 1))
     }
 
-    func testMinimum_set() {
+    @Test
+    func minimum_set() {
         var sut = Rectangle(x: 0, y: 1, width: 2, height: 3)
 
         sut.minimum = .init(x: -1, y: 0)
 
-        XCTAssertEqual(sut.location, .init(x: -1, y: 0))
-        XCTAssertEqual(sut.size, .init(x: 3, y: 4))
+        #expect(sut.location == .init(x: -1, y: 0))
+        #expect(sut.size == .init(x: 3, y: 4))
     }
 
-    func testMaximum() {
+    @Test
+    func maximum() {
         let sut = Rectangle(x: 0, y: 1, width: 2, height: 3)
 
-        XCTAssertEqual(sut.maximum, .init(x: 2, y: 4))
+        #expect(sut.maximum == .init(x: 2, y: 4))
     }
 
-    func testMaximum_set() {
+    @Test
+    func maximum_set() {
         var sut = Rectangle(x: 0, y: 1, width: 2, height: 3)
 
         sut.maximum = .init(x: 4, y: 6)
 
-        XCTAssertEqual(sut.location, .init(x: 0, y: 1))
-        XCTAssertEqual(sut.size, .init(x: 4, y: 5))
+        #expect(sut.location == .init(x: 0, y: 1))
+        #expect(sut.size == .init(x: 4, y: 5))
     }
 
-    func testAsAABB() {
+    @Test
+    func asAABB() {
         let sut = Rectangle(x: 0, y: 1, width: 2, height: 3)
 
         let result = sut.asAABB
 
-        XCTAssertEqual(result, AABB(left: 0, top: 1, right: 2, bottom: 4))
+        #expect(result == AABB(left: 0, top: 1, right: 2, bottom: 4))
     }
 
-    func testInitWithMinimumMaximum() {
+    @Test
+    func initWithMinimumMaximum() {
         let sut = Rectangle(
             minimum: .init(x: 1, y: 2),
             maximum: .init(x: 3, y: 5)
         )
 
-        XCTAssertEqual(sut.location, .init(x: 1, y: 2))
-        XCTAssertEqual(sut.size, .init(x: 2, y: 3))
+        #expect(sut.location == .init(x: 1, y: 2))
+        #expect(sut.size == .init(x: 2, y: 3))
     }
 }
 
 // MARK: VectorAdditive & VectorComparable Conformance
 
 extension NRectangleTests {
-    func testIsValid() {
-        XCTAssertTrue(Rectangle(x: 0, y: 0, width: 0, height: 0).isValid)
-        XCTAssertTrue(Rectangle(x: 0, y: 0, width: 0, height: 1).isValid)
-        XCTAssertTrue(Rectangle(x: 0, y: 0, width: 1, height: 0).isValid)
-        XCTAssertTrue(Rectangle(x: 0, y: 0, width: 1, height: 1).isValid)
-        XCTAssertFalse(Rectangle(x: 0, y: 0, width: -1, height: 0).isValid)
-        XCTAssertFalse(Rectangle(x: 0, y: 0, width: 0, height: -1).isValid)
-        XCTAssertFalse(Rectangle(x: 0, y: 0, width: -1, height: -1).isValid)
+    @Test
+    func isValid() {
+        #expect(Rectangle(x: 0, y: 0, width: 0, height: 0).isValid)
+        #expect(Rectangle(x: 0, y: 0, width: 0, height: 1).isValid)
+        #expect(Rectangle(x: 0, y: 0, width: 1, height: 0).isValid)
+        #expect(Rectangle(x: 0, y: 0, width: 1, height: 1).isValid)
+        #expect(!Rectangle(x: 0, y: 0, width: -1, height: 0).isValid)
+        #expect(!Rectangle(x: 0, y: 0, width: 0, height: -1).isValid)
+        #expect(!Rectangle(x: 0, y: 0, width: -1, height: -1).isValid)
     }
 
-    func testInitOfPoints() {
+    @Test
+    func initOfPoints() {
         let result = Rectangle(of: .init(x: -1, y: 3), .init(x: 2, y: -5))
 
-        XCTAssertEqual(result.location, .init(x: -1, y: -5))
-        XCTAssertEqual(result.size, .init(x: 3, y: 8))
+        #expect(result.location == .init(x: -1, y: -5))
+        #expect(result.size == .init(x: 3, y: 8))
     }
 
-    func testInitPoints() {
+    @Test
+    func initPoints() {
         let result = Rectangle(points: [.init(x: -1, y: 3), .init(x: 2, y: -5)])
 
-        XCTAssertEqual(result.location, .init(x: -1, y: -5))
-        XCTAssertEqual(result.size, .init(x: 3, y: 8))
+        #expect(result.location == .init(x: -1, y: -5))
+        #expect(result.size == .init(x: 3, y: 8))
     }
 
-    func testInitPoints_empty() {
+    @Test
+    func initPoints_empty() {
         let result = Rectangle(points: [])
 
-        XCTAssertEqual(result.location, .zero)
-        XCTAssertEqual(result.size, .zero)
+        #expect(result.location == .zero)
+        #expect(result.size == .zero)
     }
 
-    func testExpandToIncludePoint() {
+    @Test
+    func expandToIncludePoint() {
         var sut = Rectangle.zero
 
         sut.expand(toInclude: .init(x: -1, y: 2))
         sut.expand(toInclude: .init(x: 3, y: -5))
 
-        XCTAssertEqual(sut.location, .init(x: -1, y: -5))
-        XCTAssertEqual(sut.size, .init(x: 4, y: 7))
+        #expect(sut.location == .init(x: -1, y: -5))
+        #expect(sut.size == .init(x: 4, y: 7))
     }
 
-    func testExpandToIncludePoints() {
+    @Test
+    func expandToIncludePoints() {
         var sut = Rectangle.zero
 
         sut.expand(toInclude: [.init(x: -1, y: 2), .init(x: 3, y: -5)])
 
-        XCTAssertEqual(sut.location, .init(x: -1, y: -5))
-        XCTAssertEqual(sut.size, .init(x: 4, y: 7))
+        #expect(sut.location == .init(x: -1, y: -5))
+        #expect(sut.size == .init(x: 4, y: 7))
     }
 
-    func testContainsPoint() {
+    @Test
+    func containsPoint() {
         let sut = Rectangle(x: 0, y: 1, width: 5, height: 7)
 
-        XCTAssertTrue(sut.contains(.init(x: 0, y: 1)))
-        XCTAssertTrue(sut.contains(.init(x: 5, y: 1)))
-        XCTAssertTrue(sut.contains(.init(x: 5, y: 7)))
-        XCTAssertTrue(sut.contains(.init(x: 5, y: 1)))
-        XCTAssertTrue(sut.contains(.init(x: 3, y: 3)))
-        XCTAssertFalse(sut.contains(.init(x: -1, y: 1)))
-        XCTAssertFalse(sut.contains(.init(x: 6, y: 1)))
-        XCTAssertFalse(sut.contains(.init(x: 6, y: 7)))
-        XCTAssertFalse(sut.contains(.init(x: 5, y: 0)))
+        #expect(sut.contains(.init(x: 0, y: 1)))
+        #expect(sut.contains(.init(x: 5, y: 1)))
+        #expect(sut.contains(.init(x: 5, y: 7)))
+        #expect(sut.contains(.init(x: 5, y: 1)))
+        #expect(sut.contains(.init(x: 3, y: 3)))
+        #expect(!sut.contains(.init(x: -1, y: 1)))
+        #expect(!sut.contains(.init(x: 6, y: 1)))
+        #expect(!sut.contains(.init(x: 6, y: 7)))
+        #expect(!sut.contains(.init(x: 5, y: 0)))
     }
 }
 
 // MARK: SelfIntersectableRectangleType Conformance
 
 extension NRectangleTests {
-    func testContainsRectangle() {
+    @Test
+    func containsRectangle() {
         let sut = Rectangle(x: 0, y: 1, width: 5, height: 7)
 
-        XCTAssertTrue(sut.contains(Rectangle(x: 1, y: 2, width: 3, height: 4)))
-        XCTAssertFalse(sut.contains(Rectangle(x: -1, y: 2, width: 3, height: 4)))
-        XCTAssertFalse(sut.contains(Rectangle(x: 1, y: -2, width: 3, height: 4)))
-        XCTAssertFalse(sut.contains(Rectangle(x: 1, y: 2, width: 5, height: 4)))
-        XCTAssertFalse(sut.contains(Rectangle(x: 1, y: 2, width: 3, height: 7)))
+        #expect(sut.contains(Rectangle(x: 1, y: 2, width: 3, height: 4)))
+        #expect(!sut.contains(Rectangle(x: -1, y: 2, width: 3, height: 4)))
+        #expect(!sut.contains(Rectangle(x: 1, y: -2, width: 3, height: 4)))
+        #expect(!sut.contains(Rectangle(x: 1, y: 2, width: 5, height: 4)))
+        #expect(!sut.contains(Rectangle(x: 1, y: 2, width: 3, height: 7)))
     }
 
-    func testContainsRectangle_returnsTrueForEqualRectangle() {
+    @Test
+    func containsRectangle_returnsTrueForEqualRectangle() {
         let sut = Rectangle(x: 0, y: 1, width: 5, height: 7)
 
-        XCTAssertTrue(sut.contains(sut))
+        #expect(sut.contains(sut))
     }
 
-    func testIntersectsRectangle() {
+    @Test
+    func intersectsRectangle() {
         let sut = Rectangle(x: 0, y: 0, width: 3, height: 3)
 
-        XCTAssertTrue(sut.intersects(Rectangle(x: -1, y: -1, width: 2, height: 2)))
-        XCTAssertFalse(sut.intersects(Rectangle(x: -3, y: 0, width: 2, height: 2)))
-        XCTAssertFalse(sut.intersects(Rectangle(x: 0, y: -3, width: 2, height: 2)))
-        XCTAssertFalse(sut.intersects(Rectangle(x: 4, y: 0, width: 2, height: 2)))
-        XCTAssertFalse(sut.intersects(Rectangle(x: 0, y: 4, width: 2, height: 2)))
+        #expect(sut.intersects(Rectangle(x: -1, y: -1, width: 2, height: 2)))
+        #expect(!sut.intersects(Rectangle(x: -3, y: 0, width: 2, height: 2)))
+        #expect(!sut.intersects(Rectangle(x: 0, y: -3, width: 2, height: 2)))
+        #expect(!sut.intersects(Rectangle(x: 4, y: 0, width: 2, height: 2)))
+        #expect(!sut.intersects(Rectangle(x: 0, y: 4, width: 2, height: 2)))
     }
 
-    func testIntersectsRectangle_edgeIntersections() {
+    @Test
+    func intersectsRectangle_edgeIntersections() {
         let sut = Rectangle(x: 0, y: 0, width: 3, height: 3)
 
-        XCTAssertTrue(sut.intersects(Rectangle(x: -2, y: -2, width: 2, height: 2)))
-        XCTAssertTrue(sut.intersects(Rectangle(x: -2, y: 3, width: 2, height: 2)))
-        XCTAssertTrue(sut.intersects(Rectangle(x: 3, y: -2, width: 2, height: 2)))
-        XCTAssertTrue(sut.intersects(Rectangle(x: 3, y: 3, width: 2, height: 2)))
+        #expect(sut.intersects(Rectangle(x: -2, y: -2, width: 2, height: 2)))
+        #expect(sut.intersects(Rectangle(x: -2, y: 3, width: 2, height: 2)))
+        #expect(sut.intersects(Rectangle(x: 3, y: -2, width: 2, height: 2)))
+        #expect(sut.intersects(Rectangle(x: 3, y: 3, width: 2, height: 2)))
     }
 
-    func testUnion() {
+    @Test
+    func union() {
         let sut = Rectangle(x: 1, y: 2, width: 3, height: 5)
 
         let result = sut.union(.init(x: 7, y: 13, width: 17, height: 19))
 
-        XCTAssertEqual(result.location, .init(x: 1, y: 2))
-        XCTAssertEqual(result.size, .init(x: 23, y: 30))
+        #expect(result.location == .init(x: 1, y: 2))
+        #expect(result.size == .init(x: 23, y: 30))
     }
 
-    func testIntersection_sameRectangle_matchesInitialRectangle() {
+    @Test
+    func intersection_sameRectangle_matchesInitialRectangle() {
         let rect = Rectangle(x: 1, y: 2, width: 3, height: 4)
 
         let result = rect.intersection(rect)
 
-        XCTAssertEqual(result, rect)
+        #expect(result == rect)
     }
 
-    func testIntersection_overlappingRectangle() {
+    @Test
+    func intersection_overlappingRectangle() {
         let rect1 = Rectangle(x: 1, y: 2, width: 3, height: 4)
         let rect2 = Rectangle(x: -1, y: 1, width: 3, height: 4)
 
         let result = rect1.intersection(rect2)
 
-        XCTAssertEqual(result, Rectangle(x: 1, y: 2, width: 1, height: 3))
+        #expect(result == Rectangle(x: 1, y: 2, width: 1, height: 3))
     }
 
-    func testIntersection_edgeOnly() {
+    @Test
+    func intersection_edgeOnly() {
         let rect1 = Rectangle(x: 1, y: 2, width: 3, height: 4)
         let rect2 = Rectangle(x: -2, y: 2, width: 3, height: 4)
 
         let result = rect1.intersection(rect2)
 
-        XCTAssertEqual(result, Rectangle(x: 1, y: 2, width: 0, height: 4))
+        #expect(result == Rectangle(x: 1, y: 2, width: 0, height: 4))
     }
 
-    func testIntersection_cornerOnly() {
+    @Test
+    func intersection_cornerOnly() {
         let rect1 = Rectangle(x: 1, y: 2, width: 3, height: 4)
         let rect2 = Rectangle(x: -2, y: -2, width: 3, height: 4)
 
         let result = rect1.intersection(rect2)
 
-        XCTAssertEqual(result, Rectangle(x: 1, y: 2, width: 0, height: 0))
+        #expect(result == Rectangle(x: 1, y: 2, width: 0, height: 0))
     }
 
-    func testIntersection_noIntersection() {
+    @Test
+    func intersection_noIntersection() {
         let rect1 = Rectangle(x: 1, y: 2, width: 3, height: 4)
         let rect2 = Rectangle(x: -3, y: -3, width: 3, height: 4)
 
         let result = rect1.intersection(rect2)
 
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
 }
 
 // MARK: Vector: VectorMultiplicative Conformance
 
 extension NRectangleTests {
-    func testUnit() {
+    @Test
+    func unit() {
         let sut = Rectangle.unit
 
-        XCTAssertEqual(sut.location, .zero)
-        XCTAssertEqual(sut.size, .one)
+        #expect(sut.location == .zero)
+        #expect(sut.size == .one)
     }
 
-    func testScaledByVector() {
+    @Test
+    func scaledByVector() {
         let sut = Rectangle(x: 1, y: 2, width: 3, height: 5)
 
         let result = sut.scaledBy(vector: .init(x: 2, y: 3))
 
-        XCTAssertEqual(result.location, .init(x: 1, y: 2))
-        XCTAssertEqual(result.size, .init(x: 6, y: 15))
+        #expect(result.location == .init(x: 1, y: 2))
+        #expect(result.size == .init(x: 6, y: 15))
     }
 }
 
@@ -348,128 +385,146 @@ extension NRectangleTests {
 extension NRectangleTests {
     // MARK: intersects(line:)
 
-    func testIntersectsLine_2d_line() {
+    @Test
+    func intersectsLine_2d_line() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 2, y1: 9, x2: 15, y2: 5)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_line_alongEdge_returnsTrue() {
+    @Test
+    func intersectsLine_2d_line_alongEdge_returnsTrue() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 0, y1: 3, x2: 1, y2: 3)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_line_outsideLineLimits_returnsTrue() {
+    @Test
+    func intersectsLine_2d_line_outsideLineLimits_returnsTrue() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 0, y1: 9, x2: 1, y2: 8)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_line_noIntersection_bottom_returnsFalse() {
+    @Test
+    func intersectsLine_2d_line_noIntersection_bottom_returnsFalse() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 12, y1: 9, x2: 13, y2: 9)
 
-        XCTAssertFalse(sut.intersects(line: line))
+        #expect(!sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_line_noIntersection_returnsFalse() {
+    @Test
+    func intersectsLine_2d_line_noIntersection_returnsFalse() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 9, y1: 9, x2: 15, y2: 7)
 
-        XCTAssertFalse(sut.intersects(line: line))
+        #expect(!sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_lineSegment_outsideLineLimits_returnsFalse() {
+    @Test
+    func intersectsLine_2d_lineSegment_outsideLineLimits_returnsFalse() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = LineSegment2D(x1: 0, y1: 9, x2: 1, y2: 8)
 
-        XCTAssertFalse(sut.intersects(line: line))
+        #expect(!sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_lineSegment_alongEdge_returnsTrue() {
+    @Test
+    func intersectsLine_2d_lineSegment_alongEdge_returnsTrue() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = LineSegment2D(x1: 1, y1: 3, x2: 13, y2: 3)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_lineSegment_alongEdge_startsAfterEdge_returnsFalse() {
+    @Test
+    func intersectsLine_2d_lineSegment_alongEdge_startsAfterEdge_returnsFalse() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = LineSegment2D(x1: 12, y1: 3, x2: 13, y2: 3)
 
-        XCTAssertFalse(sut.intersects(line: line))
+        #expect(!sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_ray() {
+    @Test
+    func intersectsLine_2d_ray() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Ray2D(x1: 2, y1: 9, x2: 15, y2: 5)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_ray_intersectsBeforeRayStart_returnsFalse() {
+    @Test
+    func intersectsLine_2d_ray_intersectsBeforeRayStart_returnsFalse() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Ray2D(x1: 2, y1: 10, x2: 15, y2: 11)
 
-        XCTAssertFalse(sut.intersects(line: line))
+        #expect(!sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_ray_intersectsAfterRayStart_returnsTrue() {
+    @Test
+    func intersectsLine_2d_ray_intersectsAfterRayStart_returnsTrue() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Ray2D(x1: 0, y1: 0, x2: 1, y2: 1)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_ray_startsWithinRectangle_returnsTrue() {
+    @Test
+    func intersectsLine_2d_ray_startsWithinRectangle_returnsTrue() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Ray2D(x1: 3, y1: 4, x2: 4, y2: 5)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_ray_alongEdge_returnsTrue() {
+    @Test
+    func intersectsLine_2d_ray_alongEdge_returnsTrue() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Ray2D(x1: 0, y1: 3, x2: 1, y2: 3)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_directionalRay_intersectsBeforeRayStart_returnsFalse() {
+    @Test
+    func intersectsLine_2d_directionalRay_intersectsBeforeRayStart_returnsFalse() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = DirectionalRay2D(x1: 2, y1: 10, x2: 15, y2: 11)
 
-        XCTAssertFalse(sut.intersects(line: line))
+        #expect(!sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_directionalRay_intersectsAfterRayStart_returnsTrue() {
+    @Test
+    func intersectsLine_2d_directionalRay_intersectsAfterRayStart_returnsTrue() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = DirectionalRay2D(x1: 0, y1: 0, x2: 1, y2: 1)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_directionalRay_startsWithinRectangle_returnsTrue() {
+    @Test
+    func intersectsLine_2d_directionalRay_startsWithinRectangle_returnsTrue() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = DirectionalRay2D(x1: 3, y1: 4, x2: 4, y2: 5)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_directionalRay_alongEdge_returnsTrue() {
+    @Test
+    func intersectsLine_2d_directionalRay_alongEdge_returnsTrue() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 1, y1: 3, x2: 13, y2: 3)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
     // MARK: intersection(with:)
 
-    func testIntersectionWith_2d_line_across_horizontal() {
+    @Test
+    func intersectionWith_2d_line_across_horizontal() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 0, y1: 5, x2: 12, y2: 5)
 
@@ -490,7 +545,8 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_2d_line_contained_horizontal() {
+    @Test
+    func intersectionWith_2d_line_contained_horizontal() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 3, y1: 5, x2: 7, y2: 5)
 
@@ -511,7 +567,8 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_2d_line_fromTop_pointingDown() {
+    @Test
+    func intersectionWith_2d_line_fromTop_pointingDown() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 5, y1: 0, x2: 5, y2: 1)
 
@@ -532,7 +589,8 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_2d_line_fromTop_pointingUp() {
+    @Test
+    func intersectionWith_2d_line_fromTop_pointingUp() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 5, y1: 1, x2: 5, y2: 0)
 
@@ -553,7 +611,8 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_2d_line_fromLeft_pointingRight() {
+    @Test
+    func intersectionWith_2d_line_fromLeft_pointingRight() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 0, y1: 5, x2: 1, y2: 5)
 
@@ -574,7 +633,8 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_2d_line_fromLeft_pointingLeft() {
+    @Test
+    func intersectionWith_2d_line_fromLeft_pointingLeft() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 1, y1: 5, x2: 0, y2: 5)
 
@@ -595,7 +655,8 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_2d_line_fromRight_pointingLeft() {
+    @Test
+    func intersectionWith_2d_line_fromRight_pointingLeft() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 13, y1: 5, x2: 12, y2: 5)
 
@@ -616,7 +677,8 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_2d_line_fromRight_pointingRight() {
+    @Test
+    func intersectionWith_2d_line_fromRight_pointingRight() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 12, y1: 5, x2: 13, y2: 5)
 
@@ -637,7 +699,8 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_2d_line_fromBottom_pointingUp() {
+    @Test
+    func intersectionWith_2d_line_fromBottom_pointingUp() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 5, y1: 9, x2: 5, y2: 8)
 
@@ -658,7 +721,8 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_2d_line_fromBottom_pointingDown() {
+    @Test
+    func intersectionWith_2d_line_fromBottom_pointingDown() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 5, y1: 8, x2: 5, y2: 9)
 
@@ -679,7 +743,8 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_2d_line_outsideLineLimits() {
+    @Test
+    func intersectionWith_2d_line_outsideLineLimits() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 0, y1: 8, x2: 1, y2: 7)
 
@@ -700,49 +765,56 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_2d_line_noIntersection() {
+    @Test
+    func intersectionWith_2d_line_noIntersection() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 9, y1: 9, x2: 15, y2: 7)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_line_noIntersection_top_horizontal() {
+    @Test
+    func intersectionWith_2d_line_noIntersection_top_horizontal() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 3, y1: 2, x2: 5, y2: 2)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_line_noIntersection_left_vertical() {
+    @Test
+    func intersectionWith_2d_line_noIntersection_left_vertical() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 1, y1: 2, x2: 1, y2: 3)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_line_noIntersection_right_vertical() {
+    @Test
+    func intersectionWith_2d_line_noIntersection_right_vertical() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 12, y1: 2, x2: 12, y2: 3)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_line_noIntersection_bottom_horizontal() {
+    @Test
+    func intersectionWith_2d_line_noIntersection_bottom_horizontal() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 3, y1: 9, x2: 5, y2: 9)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_line_noIntersection_bottomRight_horizontal() {
+    @Test
+    func intersectionWith_2d_line_noIntersection_bottomRight_horizontal() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 12, y1: 9, x2: 13, y2: 9)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_line_alongEdge() {
+    @Test
+    func intersectionWith_2d_line_alongEdge() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 1, y1: 3, x2: 13, y2: 3)
 
@@ -763,14 +835,16 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_2d_lineSegment_outsideLineLimits() {
+    @Test
+    func intersectionWith_2d_lineSegment_outsideLineLimits() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = LineSegment2D(x1: 0, y1: 9, x2: 1, y2: 8)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_lineSegment_exitOnly() {
+    @Test
+    func intersectionWith_2d_lineSegment_exitOnly() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = LineSegment2D(x1: 5, y1: 4, x2: 12, y2: 4)
 
@@ -786,7 +860,8 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_2d_lineSegment_endsWithinRectangle() {
+    @Test
+    func intersectionWith_2d_lineSegment_endsWithinRectangle() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = LineSegment2D(x1: 2, y1: 4, x2: 5, y2: 4)
 
@@ -802,7 +877,8 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_2d_lineSegment_alongEdge() {
+    @Test
+    func intersectionWith_2d_lineSegment_alongEdge() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Line2D(x1: 1, y1: 3, x2: 13, y2: 3)
 
@@ -823,14 +899,16 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_2d_line_contained() {
+    @Test
+    func intersectionWith_2d_line_contained() {
         let sut = Rectangle(left: 0, top: 0, right: 20, bottom: 20)
         let line = LineSegment2D(start: .one, end: .init(x: 10, y: 10))
 
         assertEqual(sut.intersection(with: line), .contained)
     }
 
-    func testIntersectionWith_2d_ray() {
+    @Test
+    func intersectionWith_2d_ray() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Ray2D(x1: 2, y1: 9, x2: 15, y2: 5)
 
@@ -851,14 +929,16 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_2d_ray_intersectsBeforeRayStart() {
+    @Test
+    func intersectionWith_2d_ray_intersectsBeforeRayStart() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Ray2D(x1: 10, y1: 10, x2: 15, y2: 11)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_ray_intersectsAfterRayStart() {
+    @Test
+    func intersectionWith_2d_ray_intersectsAfterRayStart() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Ray2D(x1: 0, y1: 0, x2: 1, y2: 1)
 
@@ -879,7 +959,8 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_2d_ray_startsWithinRectangle() {
+    @Test
+    func intersectionWith_2d_ray_startsWithinRectangle() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Ray2D(x1: 3, y1: 4, x2: 4, y2: 5)
 
@@ -895,7 +976,8 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_2d_ray_alongEdge() {
+    @Test
+    func intersectionWith_2d_ray_alongEdge() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = Ray2D(x1: 0, y1: 3, x2: 1, y2: 3)
 
@@ -916,14 +998,16 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_2d_directionalRay_intersectsBeforeRayStart() {
+    @Test
+    func intersectionWith_2d_directionalRay_intersectsBeforeRayStart() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = DirectionalRay2D(x1: 2, y1: 10, x2: 15, y2: 11)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_directionalRay_intersectsAfterRayStart() {
+    @Test
+    func intersectionWith_2d_directionalRay_intersectsAfterRayStart() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = DirectionalRay2D(x1: 0, y1: 0, x2: 1, y2: 1)
 
@@ -944,7 +1028,8 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_2d_directionalRay_startsWithinRectangle() {
+    @Test
+    func intersectionWith_2d_directionalRay_startsWithinRectangle() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = DirectionalRay2D(x1: 3, y1: 4, x2: 4, y2: 5)
 
@@ -960,7 +1045,8 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_2d_directionalRay_alongEdge() {
+    @Test
+    func intersectionWith_2d_directionalRay_alongEdge() {
         let sut = Rectangle(left: 2, top: 3, right: 11, bottom: 7)
         let line = DirectionalRay2D(x1: 0, y1: 3, x2: 1, y2: 3)
 
@@ -983,7 +1069,8 @@ extension NRectangleTests {
 
     // MARK: -
 
-    func testIntersectionWith_2d_lineSegment_bug1() {
+    @Test
+    func intersectionWith_2d_lineSegment_bug1() {
         // Verify that the intersection point containment check doesn't fail due
         // to rounding errors in the produced intersection points
 
@@ -1018,21 +1105,23 @@ extension NRectangleTests {
 
     // MARK: intersects(line:)
 
-    func testIntersectsLine_3d_line_acrossTopQuadrant() {
+    @Test
+    func intersectsLine_3d_line_acrossTopQuadrant() {
         let sut = Rectangle3(
             minimum: .init(x: 0, y: 0, z: 0),
             maximum: .init(x: 10, y: 10, z: 10)
         )
         let line = Line3D(x1: -5, y1: 5, z1: 7, x2: 15, y2: 5, z2: 7)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
     // MARK: intersection(with:)
 
     // MARK: X - Positive
 
-    func testIntersectionWith_3d_line_acrossTopQuadrant_xPositive() {
+    @Test
+    func intersectionWith_3d_line_acrossTopQuadrant_xPositive() {
         // Run a line on a rectangular-shaped Rectangle of dimensions (x30 y20 z10),
         // along the X coordinate through the top (Y: 10, Z: 7) quadrant.
 
@@ -1059,7 +1148,8 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_3d_line_acrossFarQuadrant_xPositive() {
+    @Test
+    func intersectionWith_3d_line_acrossFarQuadrant_xPositive() {
         // Run a line on a rectangular-shaped Rectangle of dimensions (x30 y20 z10),
         // along the X coordinate through the far (Y: 12, Z: 10) quadrant.
 
@@ -1086,7 +1176,8 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_3d_line_acrossBottomQuadrant_xPositive() {
+    @Test
+    func intersectionWith_3d_line_acrossBottomQuadrant_xPositive() {
         // Run a line on a rectangular-shaped Rectangle of dimensions (x30 y20 z10),
         // along the X coordinate through the bottom (Y: 10, Z: 3) quadrant.
 
@@ -1113,7 +1204,8 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_3d_line_acrossNearQuadrant_xPositive() {
+    @Test
+    func intersectionWith_3d_line_acrossNearQuadrant_xPositive() {
         // Run a line on a rectangular-shaped Rectangle of dimensions (x30 y20 z10),
         // along the X coordinate through the near (Y: 7, Z: 10) quadrant.
 
@@ -1142,7 +1234,8 @@ extension NRectangleTests {
 
     // MARK: X - Negative
 
-    func testIntersectionWith_3d_line_acrossTopQuadrant_xNegative() {
+    @Test
+    func intersectionWith_3d_line_acrossTopQuadrant_xNegative() {
         // Run a line on a rectangular-shaped Rectangle of dimensions (x30 y20 z10),
         // along the X coordinate through the top (Y: 10, Z: 7) quadrant.
 
@@ -1169,7 +1262,8 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_3d_line_acrossFarQuadrant_xNegative() {
+    @Test
+    func intersectionWith_3d_line_acrossFarQuadrant_xNegative() {
         // Run a line on a rectangular-shaped Rectangle of dimensions (x30 y20 z10),
         // along the X coordinate through the far (Y: 12, Z: 10) quadrant.
 
@@ -1196,7 +1290,8 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_3d_line_acrossBottomQuadrant_xNegative() {
+    @Test
+    func intersectionWith_3d_line_acrossBottomQuadrant_xNegative() {
         // Run a line on a rectangular-shaped Rectangle of dimensions (x30 y20 z10),
         // along the X coordinate through the bottom (Y: 10, Z: 3) quadrant.
 
@@ -1223,7 +1318,8 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_3d_line_acrossNearQuadrant_xNegative() {
+    @Test
+    func intersectionWith_3d_line_acrossNearQuadrant_xNegative() {
         // Run a line on a rectangular-shaped Rectangle of dimensions (x30 y20 z10),
         // along the X coordinate through the near (Y: 7, Z: 10) quadrant.
 
@@ -1252,7 +1348,8 @@ extension NRectangleTests {
 
     // MARK: Y - Positive - Angled
 
-    func testIntersectionWith_3d_ray_acrossTopQuadrant_yPositiveAngled() {
+    @Test
+    func intersectionWith_3d_ray_acrossTopQuadrant_yPositiveAngled() {
         // Run a line on a rectangular-shaped Rectangle of dimensions (x30 y20 z10),
         // along the Y coordinate through the near (X: 20, Z: 7) quadrant, with
         // a downward slope that cuts to the far bottom (X: 20, Z: 3) quadrant.
@@ -1280,7 +1377,8 @@ extension NRectangleTests {
         )
     }
 
-    func testIntersectionWith_3d_ray_offset_acrossTopQuadrant_yPositiveAngled() {
+    @Test
+    func intersectionWith_3d_ray_offset_acrossTopQuadrant_yPositiveAngled() {
         // Run a line on a rectangular-shaped Rectangle of dimensions (x30 y20 z10)
         // with an offset from origin of (x2, y3, z4), along the Y coordinate
         // through the near (X: 20, Z: 7) quadrant, with a downward slope that
@@ -1313,75 +1411,83 @@ extension NRectangleTests {
 // MARK: SignedDistanceMeasurableType Conformance
 
 extension NRectangleTests {
-    func testSignedDistanceTo_center() {
+    @Test
+    func signedDistanceTo_center() {
         let sut = Rectangle(
             minimum: .init(x: 1, y: 2),
             maximum: .init(x: 5, y: 7)
         )
 
-        XCTAssertEqual(sut.signedDistance(to: sut.center), -2.0)
+        #expect(sut.signedDistance(to: sut.center) == -2.0)
     }
 
-    func testSignedDistanceTo_onEdge_left() {
+    @Test
+    func signedDistanceTo_onEdge_left() {
         let sut = Rectangle(
             minimum: .init(x: 1, y: 2),
             maximum: .init(x: 5, y: 7)
         )
 
-        XCTAssertEqual(sut.signedDistance(to: .init(x: 1, y: 5)), 0.0)
+        #expect(sut.signedDistance(to: .init(x: 1, y: 5)) == 0.0)
     }
 
-    func testSignedDistanceTo_onEdge_top() {
+    @Test
+    func signedDistanceTo_onEdge_top() {
         let sut = Rectangle(
             minimum: .init(x: 1, y: 2),
             maximum: .init(x: 5, y: 7)
         )
 
-        XCTAssertEqual(sut.signedDistance(to: .init(x: 3, y: 7)), 0.0)
+        #expect(sut.signedDistance(to: .init(x: 3, y: 7)) == 0.0)
     }
 
-    func testSignedDistanceTo_onEdge_right() {
+    @Test
+    func signedDistanceTo_onEdge_right() {
         let sut = Rectangle(
             minimum: .init(x: 1, y: 2),
             maximum: .init(x: 5, y: 7)
         )
 
-        XCTAssertEqual(sut.signedDistance(to: .init(x: 5, y: 5)), 0.0)
+        #expect(sut.signedDistance(to: .init(x: 5, y: 5)) == 0.0)
     }
 
-    func testSignedDistanceTo_onEdge_bottom() {
+    @Test
+    func signedDistanceTo_onEdge_bottom() {
         let sut = Rectangle(
             minimum: .init(x: 1, y: 2),
             maximum: .init(x: 5, y: 7)
         )
 
-        XCTAssertEqual(sut.signedDistance(to: .init(x: 3, y: 2)), 0.0)
+        #expect(sut.signedDistance(to: .init(x: 3, y: 2)) == 0.0)
     }
 
-    func testSignedDistanceTo_outside_bottomEdge() {
+    @Test
+    func signedDistanceTo_outside_bottomEdge() {
         let sut = Rectangle(
             minimum: .init(x: 1, y: 2),
             maximum: .init(x: 5, y: 7)
         )
 
-        XCTAssertEqual(sut.signedDistance(to: .init(x: 3, y: 0)), 2.0)
+        #expect(sut.signedDistance(to: .init(x: 3, y: 0)) == 2.0)
     }
 
-    func testSignedDistanceTo_outside_rightEdge() {
+    @Test
+    func signedDistanceTo_outside_rightEdge() {
         let sut = Rectangle(
             minimum: .init(x: 1, y: 2),
             maximum: .init(x: 5, y: 7)
         )
 
-        XCTAssertEqual(sut.signedDistance(to: .init(x: 7, y: 5)), 2.0)
+        #expect(sut.signedDistance(to: .init(x: 7, y: 5)) == 2.0)
     }
 
-    func testSignedDistanceTo_outside_bottomLeftEdge() {
+    @Test
+    func signedDistanceTo_outside_bottomLeftEdge() {
         let sut = Rectangle(
             minimum: .init(x: 1, y: 2),
             maximum: .init(x: 5, y: 7)
         )
 
-        XCTAssertEqual(sut.signedDistance(to: .init(x: 0, y: 0)), 2.23606797749979)
+        #expect(sut.signedDistance(to: .init(x: 0, y: 0)) == 2.23606797749979)
     }
 }

@@ -1,4 +1,4 @@
-import XCTest
+import Testing
 import Geometria
 import MiniP5Printer
 
@@ -22,23 +22,23 @@ public class TestFixture {
 
     // MARK: Visualization add
 
-    public func add<T: VisualizableGeometricType2>(_ geometry: T?, style: BaseP5Printer.Style? = nil, file: StaticString = #file, line: UInt = #line) {
-        geometry?.addVisualization2D(to: p5Printer, style: style, file: file, line: line)
+    public func add<T: VisualizableGeometricType2>(_ geometry: T?, style: BaseP5Printer.Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) {
+        geometry?.addVisualization2D(to: p5Printer, style: style, sourceLocation: sourceLocation)
     }
 
-    public func add<T: VisualizableGeometricType2>(_ geometries: [T], style: BaseP5Printer.Style? = nil, file: StaticString = #file, line: UInt = #line) {
+    public func add<T: VisualizableGeometricType2>(_ geometries: [T], style: BaseP5Printer.Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) {
         for geometry in geometries {
-            geometry.addVisualization2D(to: p5Printer, style: style, file: file, line: line)
+            geometry.addVisualization2D(to: p5Printer, style: style, sourceLocation: sourceLocation)
         }
     }
 
-    public func add<T: VisualizableGeometricType3>(_ geometry: T?, style: BaseP5Printer.Style? = nil, file: StaticString = #file, line: UInt = #line) {
-        geometry?.addVisualization3D(to: p5Printer, style: style, file: file, line: line)
+    public func add<T: VisualizableGeometricType3>(_ geometry: T?, style: BaseP5Printer.Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) {
+        geometry?.addVisualization3D(to: p5Printer, style: style, sourceLocation: sourceLocation)
     }
 
-    public func add<T: VisualizableGeometricType3>(_ geometries: [T], style: BaseP5Printer.Style? = nil, file: StaticString = #file, line: UInt = #line) {
+    public func add<T: VisualizableGeometricType3>(_ geometries: [T], style: BaseP5Printer.Style? = nil, sourceLocation: SourceLocation = #_sourceLocation) {
         for geometry in geometries {
-            geometry.addVisualization3D(to: p5Printer, style: style, file: file, line: line)
+            geometry.addVisualization3D(to: p5Printer, style: style, sourceLocation: sourceLocation)
         }
     }
 
@@ -46,36 +46,32 @@ public class TestFixture {
 
     public func assertions<T: VisualizableGeometricType2>(
         on visualizable: T,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) -> AssertionWrapper2<T> {
-        .init(fixture: self, value: visualizable, file: file, line: line)
+        .init(fixture: self, value: visualizable, sourceLocation: sourceLocation)
     }
 
     public func assertions<T: VisualizableGeometricType3>(
         on visualizable: T,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) -> AssertionWrapper3<T> {
-        .init(fixture: self, value: visualizable, file: file, line: line)
+        .init(fixture: self, value: visualizable, sourceLocation: sourceLocation)
     }
 
     public func assertions<T>(
         on value: T,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) -> AssertionWrapperBase<T> {
-        .init(fixture: self, value: value, file: file, line: line)
+        .init(fixture: self, value: value, sourceLocation: sourceLocation)
     }
 
     // MARK: General assertions
 
     public func failure(
         _ message: String,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) {
-        XCTFail(message, file: file, line: line)
+        Issue.record(Comment(stringLiteral: message), sourceLocation: sourceLocation)
 
         didFail = true
     }
@@ -83,11 +79,10 @@ public class TestFixture {
     public func assertEquals<T: Equatable>(
         _ actual: T,
         _ expected: T,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) {
 
-        XCTAssertEqual(actual, expected, file: file, line: line)
+        #expect(actual == expected, sourceLocation: sourceLocation)
 
         didFail = actual != expected || didFail
     }
@@ -98,12 +93,11 @@ public class TestFixture {
         _ expected: T,
         accuracy: T,
         _ message: @autoclosure () -> String = "",
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
 
         if (actual - expected).magnitude > accuracy {
-            XCTAssertEqual(actual, expected, message(), file: file, line: line)
+            #expect(actual == expected, Comment(stringLiteral: message()), sourceLocation: sourceLocation)
             didFail = true
             return false
         }
@@ -117,12 +111,11 @@ public class TestFixture {
         _ expected: Angle<T>,
         accuracy: T,
         _ message: @autoclosure () -> String = "",
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
 
         if (actual.radians - expected.radians).magnitude > accuracy {
-            XCTAssertEqual(actual, expected, message(), file: file, line: line)
+            #expect(actual == expected, Comment(stringLiteral: message()), sourceLocation: sourceLocation)
             didFail = true
             return false
         }
@@ -136,17 +129,16 @@ public class TestFixture {
         _ expected: Vector,
         accuracy: Vector.Scalar,
         _ message: @autoclosure () -> String = "",
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
 
         if actual.scalarCount != expected.scalarCount {
-            failure("\(message()) \(actual) != \(expected)".trimmingCharacters(in: .whitespaces), file: file, line: line)
+            failure("\(message()) \(actual) != \(expected)".trimmingCharacters(in: .whitespaces), sourceLocation: sourceLocation)
             return false
         }
 
         for index in 0..<actual.scalarCount {
-            if !assertEquals(actual[index], expected[index], accuracy: accuracy, message(), file: file, line: line) {
+            if !assertEquals(actual[index], expected[index], accuracy: accuracy, message(), sourceLocation: sourceLocation) {
                 return false
             }
         }
@@ -156,11 +148,10 @@ public class TestFixture {
 
     public func assertTrue(
         _ actual: Bool,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) {
 
-        XCTAssertTrue(actual, file: file, line: line)
+        #expect(actual, sourceLocation: sourceLocation)
         let failed = actual != true
 
         didFail = failed || didFail
@@ -168,11 +159,10 @@ public class TestFixture {
 
     public func assertFalse(
         _ actual: Bool,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) {
 
-        XCTAssertFalse(actual, file: file, line: line)
+        #expect(!actual, sourceLocation: sourceLocation)
         let failed = actual != false
 
         didFail = failed || didFail
@@ -184,27 +174,24 @@ public class TestFixture {
         _ actual: T,
         _ expected: T,
         message: @autoclosure () -> String = "",
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) {
 
         actual.addVisualization2D(
             to: p5Printer,
             style: resultStyle(),
-            file: file,
-            line: line
+            sourceLocation: sourceLocation
         )
 
         if actual != expected {
             expected.addVisualization2D(
                 to: p5Printer,
                 style: expectedStyle(),
-                file: file,
-                line: line
+                sourceLocation: sourceLocation
             )
         }
 
-        XCTAssertEqual(actual, expected, message(), file: file, line: line)
+        #expect(actual == expected, Comment(stringLiteral: message()), sourceLocation: sourceLocation)
         didFail = actual != expected || didFail
     }
 
@@ -212,115 +199,103 @@ public class TestFixture {
         _ actual: T,
         _ expected: T,
         message: @autoclosure () -> String = "",
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) {
 
         actual.addVisualization3D(
             to: p5Printer,
             style: resultStyle(),
-            file: file,
-            line: line
+            sourceLocation: sourceLocation
         )
 
         if actual != expected {
             expected.addVisualization3D(
                 to: p5Printer,
                 style: expectedStyle(),
-                file: file,
-                line: line
+                sourceLocation: sourceLocation
             )
         }
 
-        XCTAssertEqual(actual, expected, message(), file: file, line: line)
+        #expect(actual == expected, Comment(stringLiteral: message()), sourceLocation: sourceLocation)
         didFail = actual != expected || didFail
     }
 
     public func assertEquals<T: VisualizableGeometricType2 & Equatable>(
         _ actual: T?,
         _ expected: T?,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) {
 
         if let actual = actual {
             actual.addVisualization2D(
                 to: p5Printer,
                 style: resultStyle(),
-                file: file,
-                line: line
+                sourceLocation: sourceLocation
             )
 
             if actual != expected, let expected = expected {
                 expected.addVisualization2D(
                     to: p5Printer,
                     style: expectedStyle(),
-                    file: file,
-                    line: line
+                    sourceLocation: sourceLocation
                 )
             }
         }
 
-        XCTAssertEqual(actual, expected, file: file, line: line)
+        #expect(actual == expected, sourceLocation: sourceLocation)
         didFail = actual != expected || didFail
     }
 
     public func assertEquals<T: VisualizableGeometricType3 & Equatable>(
         _ actual: T?,
         _ expected: T?,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) {
 
         if let actual = actual {
             actual.addVisualization3D(
                 to: p5Printer,
                 style: resultStyle(),
-                file: file,
-                line: line
+                sourceLocation: sourceLocation
             )
 
             if actual != expected, let expected = expected {
                 expected.addVisualization3D(
                     to: p5Printer,
                     style: expectedStyle(),
-                    file: file,
-                    line: line
+                    sourceLocation: sourceLocation
                 )
             }
         }
 
-        XCTAssertEqual(actual, expected, file: file, line: line)
+        #expect(actual == expected, sourceLocation: sourceLocation)
         didFail = actual != expected || didFail
     }
 
     public func assertEquals<T: VisualizableGeometricType2 & Equatable>(
         _ actual: [T],
         _ expected: [T],
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) {
 
         for (i, (act, exp)) in zip(actual, expected).enumerated() {
-            assertEquals(act, exp, message: "@ \(i)", file: file, line: line)
+            assertEquals(act, exp, message: "@ \(i)", sourceLocation: sourceLocation)
         }
 
-        XCTAssertEqual(
-            actual.count,
-            expected.count,
+        #expect(
+            actual.count == expected.count,
             "Expected result to have \(expected.count) elements but found \(actual)",
-            file: file,
-            line: line
+            sourceLocation: sourceLocation
         )
 
         didFail = actual.count != expected.count || didFail
 
         if actual.count != expected.count {
             actual.forEach({
-                $0.addVisualization2D(to: p5Printer, style: resultStyle(), file: file, line: line)
+                $0.addVisualization2D(to: p5Printer, style: resultStyle(), sourceLocation: sourceLocation)
             })
             expected.forEach({
-                $0.addVisualization2D(to: p5Printer, style: expectedStyle(), file: file, line: line)
+                $0.addVisualization2D(to: p5Printer, style: expectedStyle(), sourceLocation: sourceLocation)
             })
         }
     }
@@ -328,30 +303,27 @@ public class TestFixture {
     public func assertEquals<T: VisualizableGeometricType3 & Equatable>(
         _ actual: [T],
         _ expected: [T],
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) {
 
         for (i, (act, exp)) in zip(actual, expected).enumerated() {
-            assertEquals(act, exp, message: "@ \(i)", file: file, line: line)
+            assertEquals(act, exp, message: "@ \(i)", sourceLocation: sourceLocation)
         }
 
-        XCTAssertEqual(
-            actual.count,
-            expected.count,
+        #expect(
+            actual.count == expected.count,
             "Expected result to have \(expected.count) elements but found \(actual)",
-            file: file,
-            line: line
+            sourceLocation: sourceLocation
         )
 
         didFail = actual.count != expected.count || didFail
 
         if actual.count != expected.count {
             actual.forEach({
-                $0.addVisualization3D(to: p5Printer, style: resultStyle(), file: file, line: line)
+                $0.addVisualization3D(to: p5Printer, style: resultStyle(), sourceLocation: sourceLocation)
             })
             expected.forEach({
-                $0.addVisualization3D(to: p5Printer, style: expectedStyle(), file: file, line: line)
+                $0.addVisualization3D(to: p5Printer, style: expectedStyle(), sourceLocation: sourceLocation)
             })
         }
     }
@@ -363,20 +335,18 @@ public class TestFixture {
         _ actual: T,
         _ expected: T,
         accuracy: T.Scalar,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
 
         actual.addVisualization2D(
             to: p5Printer,
             style: resultStyle(),
-            file: file,
-            line: line
+            sourceLocation: sourceLocation
         )
 
-        if !assertEqual(actual, expected, accuracy: accuracy, file: file, line: line) {
+        if !assertEqual(actual, expected, accuracy: accuracy, sourceLocation: sourceLocation) {
             didFail = true
-            expected.addVisualization2D(to: p5Printer, style: expectedStyle(), file: file, line: line)
+            expected.addVisualization2D(to: p5Printer, style: expectedStyle(), sourceLocation: sourceLocation)
 
             return false
         }
@@ -389,20 +359,18 @@ public class TestFixture {
         _ actual: T,
         _ expected: T,
         accuracy: T.Scalar,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
 
         actual.addVisualization3D(
             to: p5Printer,
             style: resultStyle(),
-            file: file,
-            line: line
+            sourceLocation: sourceLocation
         )
 
-        if !assertEqual(actual, expected, accuracy: accuracy, file: file, line: line) {
+        if !assertEqual(actual, expected, accuracy: accuracy, sourceLocation: sourceLocation) {
             didFail = true
-            expected.addVisualization3D(to: p5Printer, style: expectedStyle(), file: file, line: line)
+            expected.addVisualization3D(to: p5Printer, style: expectedStyle(), sourceLocation: sourceLocation)
 
             return false
         }
@@ -417,24 +385,21 @@ public class TestFixture {
         _ actual: T,
         _ expected: T,
         accuracy: T.Scalar,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool where T.Scalar: FloatingPoint {
 
         actual.addVisualization2D(
             to: p5Printer,
             style: resultStyle(),
-            file: file,
-            line: line
+            sourceLocation: sourceLocation
         )
 
-        if !assertEqual(actual, expected, accuracy: accuracy, file: file, line: line) {
+        if !assertEqual(actual, expected, accuracy: accuracy, sourceLocation: sourceLocation) {
             didFail = true
             expected.addVisualization2D(
                 to: p5Printer,
                 style: expectedStyle(),
-                file: file,
-                line: line
+                sourceLocation: sourceLocation
             )
 
             return false
@@ -448,24 +413,21 @@ public class TestFixture {
         _ actual: T,
         _ expected: T,
         accuracy: T.Scalar,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool where T.Scalar: FloatingPoint {
 
         actual.addVisualization3D(
             to: p5Printer,
             style: resultStyle(),
-            file: file,
-            line: line
+            sourceLocation: sourceLocation
         )
 
-        if !assertEqual(actual, expected, accuracy: accuracy, file: file, line: line) {
+        if !assertEqual(actual, expected, accuracy: accuracy, sourceLocation: sourceLocation) {
             didFail = true
             expected.addVisualization3D(
                 to: p5Printer,
                 style: expectedStyle(),
-                file: file,
-                line: line
+                sourceLocation: sourceLocation
             )
 
             return false
@@ -479,24 +441,21 @@ public class TestFixture {
     public func assertEquals<T: Vector2Type & VisualizableGeometricType2>(
         _ actual: ClosedShape2Intersection<T>,
         _ expected: ClosedShape2Intersection<T>,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) where T.Scalar: Numeric & CustomStringConvertible {
 
         actual.addVisualization2D(
             to: p5Printer,
             style: resultStyle(),
-            file: file,
-            line: line
+            sourceLocation: sourceLocation
         )
 
-        if !assertEqual(actual, expected, file: file, line: line) {
+        if !assertEqual(actual, expected, sourceLocation: sourceLocation) {
             didFail = true
             expected.addVisualization2D(
                 to: p5Printer,
                 style: expectedStyle(),
-                file: file,
-                line: line
+                sourceLocation: sourceLocation
             )
         }
     }
@@ -533,13 +492,12 @@ public class TestFixture {
         public let fixture: TestFixture
         public let value: T
         var hasVisualized: Bool = false
-        var file: StaticString, line: UInt
+        var sourceLocation: SourceLocation
 
-        internal init(fixture: TestFixture, value: T, file: StaticString, line: UInt) {
+        internal init(fixture: TestFixture, value: T, sourceLocation: SourceLocation) {
             self.fixture = fixture
             self.value = value
-            self.file = file
-            self.line = line
+            self.sourceLocation = sourceLocation
         }
 
         public final func visualize() {
@@ -557,13 +515,13 @@ public class TestFixture {
 
     public class AssertionWrapper2<T: VisualizableGeometricType2>: AssertionWrapperBase<T> {
         public override func addVisualization() {
-            value.addVisualization2D(to: fixture.p5Printer, style: nil, file: file, line: line)
+            value.addVisualization2D(to: fixture.p5Printer, style: nil, sourceLocation: sourceLocation)
         }
     }
 
     public class AssertionWrapper3<T: VisualizableGeometricType3>: AssertionWrapperBase<T> {
         public override func addVisualization() {
-            value.addVisualization3D(to: fixture.p5Printer, style: nil, file: file, line: line)
+            value.addVisualization3D(to: fixture.p5Printer, style: nil, sourceLocation: sourceLocation)
         }
     }
 }
@@ -579,30 +537,30 @@ public protocol AssertionWrapperType {
 
 /// Protocol for 2D geometric types that can be visualized in a p5.js sketch.
 public protocol VisualizableGeometricType2 {
-    func addVisualization2D(to printer: P5Printer, style: P5Printer.Style?, file: StaticString, line: UInt)
+    func addVisualization2D(to printer: P5Printer, style: P5Printer.Style?, sourceLocation: SourceLocation)
 }
 
 public extension VisualizableGeometricType2 {
-    func addVisualization2D(to printer: P5Printer, style: P5Printer.Style?, file: StaticString = #file, line: UInt = #line) {
-        addVisualization2D(to: printer, style: style, file: file, line: line)
+    func addVisualization2D(to printer: P5Printer, style: P5Printer.Style?, sourceLocation: SourceLocation = #_sourceLocation) {
+        addVisualization2D(to: printer, style: style, sourceLocation: sourceLocation)
     }
 
-    func addVisualization2D(to printer: P5Printer, file: StaticString = #file, line: UInt = #line) {
-        addVisualization2D(to: printer, style: nil, file: file, line: line)
+    func addVisualization2D(to printer: P5Printer, sourceLocation: SourceLocation = #_sourceLocation) {
+        addVisualization2D(to: printer, style: nil, sourceLocation: sourceLocation)
     }
 }
 
 /// Protocol for 3D geometric types that can be visualized in a p5.js sketch.
 public protocol VisualizableGeometricType3 {
-    func addVisualization3D(to printer: P5Printer, style: P5Printer.Style?, file: StaticString, line: UInt)
+    func addVisualization3D(to printer: P5Printer, style: P5Printer.Style?, sourceLocation: SourceLocation)
 }
 
 public extension VisualizableGeometricType3 {
-    func addVisualization3D(to printer: P5Printer, style: P5Printer.Style?, file: StaticString = #file, line: UInt = #line) {
-        addVisualization3D(to: printer, style: style, file: file, line: line)
+    func addVisualization3D(to printer: P5Printer, style: P5Printer.Style?, sourceLocation: SourceLocation = #_sourceLocation) {
+        addVisualization3D(to: printer, style: style, sourceLocation: sourceLocation)
     }
 
-    func addVisualization3D(to printer: P5Printer, file: StaticString = #file, line: UInt = #line) {
-        addVisualization3D(to: printer, style: nil, file: file, line: line)
+    func addVisualization3D(to printer: P5Printer, sourceLocation: SourceLocation = #_sourceLocation) {
+        addVisualization3D(to: printer, style: nil, sourceLocation: sourceLocation)
     }
 }

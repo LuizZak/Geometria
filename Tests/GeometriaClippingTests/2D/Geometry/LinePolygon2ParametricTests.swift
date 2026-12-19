@@ -1,14 +1,15 @@
 import Geometria
 import TestCommons
-import XCTest
+import Testing
 
 @testable import GeometriaClipping
 
-class LinePolygon2ParametricTests: XCTestCase {
+struct LinePolygon2ParametricTests {
     typealias Sut = LinePolygon2Parametric<Vector2D>
     let accuracy: Double = 1e-12
 
-    func testEphemeral() {
+    @Test
+    func ephemeral() {
         let sut = Sut.makeStar()
 
         TestFixture.beginFixture { fixture in

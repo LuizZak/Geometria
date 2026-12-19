@@ -1,15 +1,16 @@
-import XCTest
+import Testing
 import Geometria
 
 @testable import GeometriaAlgorithms
 
-class KDTreeTests: XCTestCase {
-    func testInit_empty_2D() {
+struct KDTreeTests {
+    @Test
+    func init_empty_2D() {
         let points: [Vector2D] = []
 
         let sut = KDTree(elements: points)
 
-        XCTAssertEqual(sut.count, 0)
+        #expect(sut.count == 0)
         SequenceAsserter
             .forSet(
                 actual: sut.elements()
@@ -18,7 +19,8 @@ class KDTreeTests: XCTestCase {
             )
     }
 
-    func testInit_fourPointPartition_2D() {
+    @Test
+    func init_fourPointPartition_2D() {
         let points: [Vector2D] = [
             .init(x: -50, y: -50),
             .init(x: -50, y: 50),
@@ -28,7 +30,7 @@ class KDTreeTests: XCTestCase {
 
         let sut = KDTree(elements: points)
 
-        XCTAssertEqual(sut.count, 4)
+        #expect(sut.count == 4)
         SequenceAsserter
             .forSet(
                 actual: sut.elements()
@@ -37,7 +39,8 @@ class KDTreeTests: XCTestCase {
             )
     }
 
-    func testSubdivisionPaths_pointCloudPartition_2D() {
+    @Test
+    func subdivisionPaths_pointCloudPartition_2D() {
         let points = makePointCloud(count: 10)
         let sut = KDTree(elements: points)
 
@@ -62,26 +65,29 @@ class KDTreeTests: XCTestCase {
             )
     }
 
-    func testSubdivisionPathForInserting_pointCloud_2D() {
+    @Test
+    func subdivisionPathForInserting_pointCloud_2D() {
         let points = makePointCloud(count: 10)
         let sut = KDTree(elements: points)
 
         let path = sut.subdivisionPath(forInserting: Vector2D(x: 20, y: 15))
 
-        XCTAssertEqual(path, .root.right.left.right)
+        #expect(path == .root.right.left.right)
     }
 
-    func testSubdivisionPath_reversed() {
+    @Test
+    func subdivisionPath_reversed() {
         let sut = KDTree<Vector2D>
             .SubdivisionPath
             .root.right.left.left
 
         let result = sut.reversed
 
-        XCTAssertEqual(result, .right(.left(.left(.self))))
+        #expect(result == .right(.left(.left(.self))))
     }
 
-    func testInsert_pointCloudPartition_2D() {
+    @Test
+    func insert_pointCloudPartition_2D() {
         let points = makePointCloud(count: 10)
         var sut = KDTree<Vector2D>(elements: [])
 
@@ -90,7 +96,7 @@ class KDTreeTests: XCTestCase {
         }
 
         assertIsValid(sut)
-        XCTAssertEqual(sut.count, points.count)
+        #expect(sut.count == points.count)
         SequenceAsserter
             .forSet(
                 actual: sut.elements()
@@ -99,7 +105,8 @@ class KDTreeTests: XCTestCase {
             )
     }
 
-    func testRemove_updatesTotalItemCount() {
+    @Test
+    func remove_updatesTotalItemCount() {
         let points: [Vector2D] = [
             Vector2D(x: 0, y: 0),
             Vector2D(x: -1, y: 0),
@@ -109,10 +116,11 @@ class KDTreeTests: XCTestCase {
 
         sut.remove(Vector2D(x: -1, y: 0))
 
-        XCTAssertEqual(sut.count, 2)
+        #expect(sut.count == 2)
     }
 
-    func testRemove_pointCloudPartition_2D() {
+    @Test
+    func remove_pointCloudPartition_2D() {
         let points = makePointCloud(count: 50)
         var sut = KDTree(elements: points)
 
@@ -122,11 +130,12 @@ class KDTreeTests: XCTestCase {
 
         assertIsValid(sut)
         for point in sut.elements() {
-            XCTAssertEqual(sut.nearestNeighbor(to: point), point)
+            #expect(sut.nearestNeighbor(to: point) == point)
         }
     }
 
-    func testRemove_repeatedElement() {
+    @Test
+    func remove_repeatedElement() {
         let points = makePointCloud(count: 50)
         var sut = KDTree(elements: points)
         for point in points {
@@ -139,20 +148,22 @@ class KDTreeTests: XCTestCase {
 
         assertIsValid(sut)
         for point in sut.elements() {
-            XCTAssertEqual(sut.nearestNeighbor(to: point), point)
+            #expect(sut.nearestNeighbor(to: point) == point)
         }
     }
 
-    func testNearestNeighbor_pointCloudPartition_2D_identitySearch() {
+    @Test
+    func nearestNeighbor_pointCloudPartition_2D_identitySearch() {
         let points = makePointCloud(count: 50)
         let sut = KDTree<Vector2D>(elements: points)
 
         for point in points {
-            XCTAssertEqual(sut.nearestNeighbor(to: point), point)
+            #expect(sut.nearestNeighbor(to: point) == point)
         }
     }
 
-    func testNearestNeighbor_pointCloudPartition_2D_randomSampling() {
+    @Test
+    func nearestNeighbor_pointCloudPartition_2D_randomSampling() {
         let totalPoints = makePointCloud(count: 500)
         let points = totalPoints[..<(totalPoints.count / 2)]
         let searchPoints = totalPoints[(totalPoints.count / 2)...]
@@ -161,15 +172,15 @@ class KDTreeTests: XCTestCase {
         for (i, searchPoint) in searchPoints.enumerated() {
             let actual = sut.nearestNeighbor(to: searchPoint)
             let expected = closestPointBruteForce(to: searchPoint, in: points)
-            XCTAssertEqual(
-                actual,
-                expected,
+            #expect(
+                actual == expected,
                 "index: \(i) search point: \(searchPoint) actual distance: \(searchPoint.distance(to: actual!)) expected: \(searchPoint.distance(to: expected))"
             )
         }
     }
 
-    func testNearestNeighbors_pointCloudPartition_2D_randomSampling() {
+    @Test
+    func nearestNeighbors_pointCloudPartition_2D_randomSampling() {
         let totalPoints = makePointCloud(count: 500)
         let points = totalPoints[..<(totalPoints.count / 2)]
         let searchPoints = totalPoints[(totalPoints.count / 2)...]
@@ -187,9 +198,8 @@ class KDTreeTests: XCTestCase {
                 in: points
             )
 
-            XCTAssertEqual(
-                Set(actual),
-                Set(expected),
+            #expect(
+                Set(actual) == Set(expected),
                 "index: \(i) search point: \(searchPoint)"
             )
         }
@@ -197,82 +207,79 @@ class KDTreeTests: XCTestCase {
 
     // MARK: - Collection conformance
 
-    func testCollectionConformance_indices() throws {
+    @Test
+    func collectionConformance_indices() throws {
         let points = makePointCloud(count: 50)
         let sut = KDTree<Vector2D>(elements: points)
-        let expected = try XCTUnwrap(sut.root?.availableElementPaths())
+        let expected = try #require(sut.root?.availableElementPaths())
 
         let result = Array(sut.indices)
 
-        XCTAssertEqual(result.map(\.path), expected)
+        #expect(result.map(\.path) == expected)
     }
 
-    func testCollectionConformance_startIndex() {
+    @Test
+    func collectionConformance_startIndex() {
         let points = makePointCloud(count: 50)
         let sut = KDTree<Vector2D>(elements: points)
 
-        XCTAssertEqual(sut.startIndex, .init(path: .self))
+        #expect(sut.startIndex == .init(path: .self))
     }
 
-    func testCollectionConformance_endIndex() {
+    @Test
+    func collectionConformance_endIndex() {
         let points = makePointCloud(count: 50)
         let sut = KDTree<Vector2D>(elements: points)
 
-        XCTAssertEqual(sut.endIndex, .init(path: .right(.right(.right(.right(.left(.left(.self))))))))
+        #expect(sut.endIndex == .init(path: .right(.right(.right(.right(.left(.left(.self))))))))
     }
 
-    func testCollectionConformance_indexAfter() {
+    @Test
+    func collectionConformance_indexAfter() {
         let points = makePointCloud(count: 50)
         let sut = KDTree<Vector2D>(elements: points)
 
-        XCTAssertEqual(
-            sut.index(after: sut.startIndex),
-            .init(path: .left(.self))
-        )
+        #expect(sut.index(after: sut.startIndex) == .init(path: .left(.self)))
     }
 
-    func testCollectionConformance_index_offsetBy_25() {
+    @Test
+    func collectionConformance_index_offsetBy_25() {
         let points = makePointCloud(count: 50)
         let sut = KDTree<Vector2D>(elements: points)
 
-        XCTAssertEqual(
-            sut.index(sut.startIndex, offsetBy: 25),
-            .init(path: .left(.right(.right(.right(.left(.self))))))
-        )
+        #expect(sut.index(sut.startIndex, offsetBy: 25) == .init(path: .left(.right(.right(.right(.left(.self)))))))
     }
 
-    func testCollectionConformance_index_offsetBy_50() {
+    @Test
+    func collectionConformance_index_offsetBy_50() {
         let points = makePointCloud(count: 50)
         let sut = KDTree<Vector2D>(elements: points)
 
-        XCTAssertEqual(
-            sut.index(sut.startIndex, offsetBy: 50),
-            .init(path: .right(.right(.right(.right(.left(.left(.self)))))))
-        )
+        #expect(sut.index(sut.startIndex, offsetBy: 50) == .init(path: .right(.right(.right(.right(.left(.left(.self))))))))
     }
 
-    func testCollectionConformance_subscript() {
+    @Test
+    func collectionConformance_subscript() {
         let points = makePointCloud(count: 50)
         let sut = KDTree<Vector2D>(elements: points)
 
-        XCTAssertEqual(
-            sut[.init(path: .left(.left(.left(.right(.left(.self))))))],
-            points[0]
-        )
+        #expect(sut[.init(path: .left(.left(.left(.right(.left(.self))))))] == points[0])
     }
 
-    func testCollectionConformance_sequenceProtocol() {
+    @Test
+    func collectionConformance_sequenceProtocol() {
         let points = makePointCloud(count: 50)
         let sut = KDTree<Vector2D>(elements: points)
 
-        XCTAssertEqual(Set(sut), Set(points))
+        #expect(Set(sut) == Set(points))
     }
 
     // MARK: - Performance tests
 
     #if GEOMETRIA_PERFORMANCE_TESTS
 
-    func testPerformance_nearestNeighbor_pointCloudPartition_2D_randomSampling() {
+    @Test
+    func performance_nearestNeighbor_pointCloudPartition_2D_randomSampling() {
         let totalPoints = makePointCloud(count: 10_000)
         let points = totalPoints[..<(totalPoints.count / 2)]
         let searchPoints = totalPoints[(totalPoints.count / 2)...]
@@ -285,7 +292,8 @@ class KDTreeTests: XCTestCase {
         }
     }
 
-    func testPerformance_init_pointCloudPartition_2D() {
+    @Test
+    func performance_init_pointCloudPartition_2D() {
         let points = makePointCloud(count: 2_000)
 
         measure {
@@ -343,8 +351,7 @@ private func makePointCloud(count: Int) -> [Vector2D] {
 
 private func assertIsValid(
     _ tree: KDTree<Vector2D>,
-    file: StaticString = #file,
-    line: UInt = #line
+    sourceLocation: SourceLocation = #_sourceLocation
 ) {
     guard let root = tree.root else {
         return
@@ -363,5 +370,5 @@ private func assertIsValid(
         }
     }
 
-    XCTAssertTrue(isValid, "KDTree is not valid: Elements are not subdivided by their dimensions", file: file, line: line)
+    #expect(isValid, "KDTree is not valid: Elements are not subdivided by their dimensions", sourceLocation: sourceLocation)
 }

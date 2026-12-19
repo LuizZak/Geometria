@@ -1,15 +1,16 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class Square2Tests: XCTestCase {
+struct Square2Tests {
     typealias Square = Square2D
     
-    func testInitWithXYSideLength() {
+    @Test
+    func initWithXYSideLength() {
         let sut = Square(x: 1, y: 2, sideLength: 3)
         
-        XCTAssertEqual(sut.location.x, 1)
-        XCTAssertEqual(sut.location.y, 2)
-        XCTAssertEqual(sut.sideLength, 3)
+        #expect(sut.location.x == 1)
+        #expect(sut.location.y == 2)
+        #expect(sut.sideLength == 3)
     }
 }

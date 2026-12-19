@@ -1,3 +1,4 @@
+import Testing
 import MiniP5Printer
 import Geometria
 import GeometriaClipping
@@ -8,12 +9,11 @@ public extension TestFixture {
         _ value: [some ParametricClip2Geometry<Vector>],
         category: String,
         style: P5Printer.Style? = nil,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) where Vector.Scalar: CustomStringConvertible {
 
         for geometry in value {
-            add(geometry, category: category, style: style, file: file, line: line)
+            add(geometry, category: category, style: style, sourceLocation: sourceLocation)
         }
     }
 
@@ -21,77 +21,70 @@ public extension TestFixture {
         _ value: T,
         category: String,
         style: P5Printer.Style? = nil,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) where T.Scalar: CustomStringConvertible {
 
-        self.p5Printer.add(value, category: category, style: style, file: file, line: line)
+        self.p5Printer.add(value, category: category, style: style, sourceLocation: sourceLocation)
     }
 
     func add<Vector>(
         _ value: Parametric2Contour<Vector>,
         category: String,
         style: P5Printer.Style? = nil,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) where Vector.Scalar: CustomStringConvertible {
 
-        self.p5Printer.add(value, category: category, style: style, file: file, line: line)
+        self.p5Printer.add(value, category: category, style: style, sourceLocation: sourceLocation)
     }
 
     func add<Vector>(
         _ value: [Parametric2Contour<Vector>],
         category: String,
         style: P5Printer.Style? = nil,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) where Vector.Scalar: CustomStringConvertible {
 
-        self.p5Printer.add(value, category: category, style: style, file: file, line: line)
+        self.p5Printer.add(value, category: category, style: style, sourceLocation: sourceLocation)
     }
 
     func add<Vector>(
         _ value: [Parametric2GeometrySimplex<Vector>],
         category: String,
         style: P5Printer.Style? = nil,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) where Vector.Scalar: CustomStringConvertible {
 
-        self.p5Printer.add(value, category: category, style: style, file: file, line: line)
+        self.p5Printer.add(value, category: category, style: style, sourceLocation: sourceLocation)
     }
 
     func add<Vector>(
         _ value: Parametric2GeometrySimplex<Vector>,
         category: String,
         style: P5Printer.Style? = nil,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) where Vector.Scalar: CustomStringConvertible {
 
-        self.p5Printer.add(value, category: category, style: style, file: file, line: line)
+        self.p5Printer.add(value, category: category, style: style, sourceLocation: sourceLocation)
     }
 
     func add<Vector>(
         _ value: Circle2Parametric<Vector>,
         category: String,
         style: P5Printer.Style? = nil,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) where Vector.Scalar: CustomStringConvertible {
 
-        self.p5Printer.add(value, category: category, style: style, file: file, line: line)
+        self.p5Printer.add(value, category: category, style: style, sourceLocation: sourceLocation)
     }
 
     func add<Vector>(
         _ value: LinePolygon2Parametric<Vector>,
         category: String,
         style: P5Printer.Style? = nil,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) where Vector.Scalar: CustomStringConvertible {
 
-        self.p5Printer.add(value, category: category, style: style, file: file, line: line)
+        self.p5Printer.add(value, category: category, style: style, sourceLocation: sourceLocation)
     }
 
     /// - note: Adds the result of the operation only, and not the input geometries.
@@ -99,11 +92,10 @@ public extension TestFixture {
         _ value: some Boolean2Parametric<Vector>,
         category: String,
         style: P5Printer.Style? = nil,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) where Vector.Scalar: CustomStringConvertible {
 
-        self.p5Printer.add(value, category: category, style: style, file: file, line: line)
+        self.p5Printer.add(value, category: category, style: style, sourceLocation: sourceLocation)
     }
 
     /// - note: Adds only the intersections, and not the geometries themselves.
@@ -113,12 +105,11 @@ public extension TestFixture {
         category: String,
         intersections: [ParametricClip2Intersection<T1.Scalar>],
         style: P5Printer.Style? = nil,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) where T1.Vector == T2.Vector, T1.Scalar: CustomStringConvertible, T2.Scalar: CustomStringConvertible {
 
         for intersection in intersections {
-            self.add(t1, t2, category: category, intersection: intersection, style: style, file: file, line: line)
+            self.add(t1, t2, category: category, intersection: intersection, style: style, sourceLocation: sourceLocation)
         }
     }
 
@@ -129,10 +120,9 @@ public extension TestFixture {
         category: String,
         intersection: ParametricClip2Intersection<T1.Scalar>,
         style: P5Printer.Style? = nil,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) where T1.Vector == T2.Vector, T1.Scalar: CustomStringConvertible, T2.Scalar: CustomStringConvertible {
-        add(t1, t2, category: category, intersections: intersection.periods, style: style, file: file, line: line)
+        add(t1, t2, category: category, intersections: intersection.periods, style: style, sourceLocation: sourceLocation)
     }
 
     /// - note: Adds only the intersections, and not the geometries themselves.
@@ -142,11 +132,10 @@ public extension TestFixture {
         category: String,
         intersections: [(`self`: T1.Scalar, `other`: T1.Scalar)],
         style: P5Printer.Style? = nil,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) where T1.Vector == T2.Vector, T1.Scalar: CustomStringConvertible, T2.Scalar: CustomStringConvertible {
         for intersection in intersections {
-            self.add(t1, t2, category: category, intersection: intersection, style: style, file: file, line: line)
+            self.add(t1, t2, category: category, intersection: intersection, style: style, sourceLocation: sourceLocation)
         }
     }
 
@@ -157,11 +146,10 @@ public extension TestFixture {
         category: String,
         intersection: (`self`: T1.Scalar, `other`: T1.Scalar),
         style: P5Printer.Style? = nil,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) where T1.Vector == T2.Vector, T1.Scalar: CustomStringConvertible, T2.Scalar: CustomStringConvertible {
-        self.add(t1, category: category, intersectionAt: intersection.`self`, style: style, file: file, line: line)
-        self.add(t2, category: category, intersectionAt: intersection.`other`, style: style, file: file, line: line)
+        self.add(t1, category: category, intersectionAt: intersection.`self`, style: style, sourceLocation: sourceLocation)
+        self.add(t2, category: category, intersectionAt: intersection.`other`, style: style, sourceLocation: sourceLocation)
     }
 
     /// - note: Adds only the intersections, and not the geometries themselves.
@@ -170,10 +158,9 @@ public extension TestFixture {
         category: String,
         intersectionAt: T.Period,
         style: P5Printer.Style? = nil,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) where T.Scalar: CustomStringConvertible {
-        self.p5Printer.add(geometry, intersectionAt: intersectionAt, category: category, style: style, file: file, line: line)
+        self.p5Printer.add(geometry, intersectionAt: intersectionAt, category: category, style: style, sourceLocation: sourceLocation)
     }
 
     @discardableResult
@@ -182,14 +169,13 @@ public extension TestFixture {
         _ expected: (`self`: Period, other: Period),
         accuracy: Period = .infinity,
         _ message: @autoclosure () -> String = "",
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
 
-        guard assertEquals(actual.`self`, expected.`self`, accuracy: accuracy, message(), file: file, line: line) else {
+        guard assertEquals(actual.`self`, expected.`self`, accuracy: accuracy, message(), sourceLocation: sourceLocation) else {
             return false
         }
-        guard assertEquals(actual.other, expected.other, accuracy: accuracy, message(), file: file, line: line) else {
+        guard assertEquals(actual.other, expected.other, accuracy: accuracy, message(), sourceLocation: sourceLocation) else {
             return false
         }
 
@@ -202,12 +188,11 @@ public extension TestFixture {
         _ expected: LineSegment2Simplex<Vector>,
         accuracy: Vector.Scalar = .infinity,
         _ message: @autoclosure () -> String = "",
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
 
-        return assertEquals(actual.lineSegment.start, expected.lineSegment.start, accuracy: accuracy, message(), file: file, line: line)
-            && assertEquals(actual.lineSegment.end, expected.lineSegment.end, accuracy: accuracy, message(), file: file, line: line)
+        return assertEquals(actual.lineSegment.start, expected.lineSegment.start, accuracy: accuracy, message(), sourceLocation: sourceLocation)
+            && assertEquals(actual.lineSegment.end, expected.lineSegment.end, accuracy: accuracy, message(), sourceLocation: sourceLocation)
     }
 
     @discardableResult
@@ -216,14 +201,13 @@ public extension TestFixture {
         _ expected: CircleArc2Simplex<Vector>,
         accuracy: Vector.Scalar = .infinity,
         _ message: @autoclosure () -> String = "",
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
 
-        return assertEquals(actual.circleArc.center, expected.circleArc.center, accuracy: accuracy, file: file, line: line)
-            && assertEquals(actual.circleArc.radius, expected.circleArc.radius, accuracy: accuracy, file: file, line: line)
-            && assertEquals(actual.circleArc.startAngle, expected.circleArc.startAngle, accuracy: accuracy, file: file, line: line)
-            && assertEquals(actual.circleArc.sweepAngle, expected.circleArc.sweepAngle, accuracy: accuracy, file: file, line: line)
+        return assertEquals(actual.circleArc.center, expected.circleArc.center, accuracy: accuracy, sourceLocation: sourceLocation)
+            && assertEquals(actual.circleArc.radius, expected.circleArc.radius, accuracy: accuracy, sourceLocation: sourceLocation)
+            && assertEquals(actual.circleArc.startAngle, expected.circleArc.startAngle, accuracy: accuracy, sourceLocation: sourceLocation)
+            && assertEquals(actual.circleArc.sweepAngle, expected.circleArc.sweepAngle, accuracy: accuracy, sourceLocation: sourceLocation)
     }
 
     @discardableResult
@@ -232,27 +216,26 @@ public extension TestFixture {
         _ expected: Parametric2GeometrySimplex<Vector>,
         accuracy: Vector.Scalar = .infinity,
         _ message: @autoclosure () -> String = "",
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
 
-        if !assertEquals(actual.startPeriod, expected.startPeriod, accuracy: accuracy, message(), file: file, line: line) {
+        if !assertEquals(actual.startPeriod, expected.startPeriod, accuracy: accuracy, message(), sourceLocation: sourceLocation) {
             return false
         }
 
-        if !assertEquals(actual.endPeriod, expected.endPeriod, accuracy: accuracy, message(), file: file, line: line) {
+        if !assertEquals(actual.endPeriod, expected.endPeriod, accuracy: accuracy, message(), sourceLocation: sourceLocation) {
             return false
         }
 
         switch (actual, expected) {
         case (.lineSegment2(let lhs), .lineSegment2(let rhs)):
-            return assertEquals(lhs, rhs, accuracy: accuracy, message(), file: file, line: line)
+            return assertEquals(lhs, rhs, accuracy: accuracy, message(), sourceLocation: sourceLocation)
 
         case (.circleArc2(let lhs), .circleArc2(let rhs)):
-            return assertEquals(lhs, rhs, accuracy: accuracy, message(), file: file, line: line)
+            return assertEquals(lhs, rhs, accuracy: accuracy, message(), sourceLocation: sourceLocation)
 
         default:
-            failure("\(message()) \(actual) != \(expected)".trimmingCharacters(in: .whitespaces), file: file, line: line)
+            failure("\(message()) \(actual) != \(expected)".trimmingCharacters(in: .whitespaces), sourceLocation: sourceLocation)
             return false
         }
     }
@@ -263,17 +246,16 @@ public extension TestFixture {
         accuracy: Vector.Scalar = .infinity,
         _ expected: [Parametric2GeometrySimplex<Vector>],
         _ message: @autoclosure () -> String = "",
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
 
         if actual.count != expected.count {
-            failure("\(message()) \(actual) != \(expected)".trimmingCharacters(in: .whitespaces), file: file, line: line)
+            failure("\(message()) \(actual) != \(expected)".trimmingCharacters(in: .whitespaces), sourceLocation: sourceLocation)
             return false
         }
 
         for (i, (actual, expected)) in zip(actual, expected).enumerated() {
-            if !assertEquals(actual, expected, accuracy: accuracy, "[\(i)] \(message())", file: file, line: line) {
+            if !assertEquals(actual, expected, accuracy: accuracy, "[\(i)] \(message())", sourceLocation: sourceLocation) {
                 return false
             }
         }
@@ -287,15 +269,14 @@ public extension TestFixture {
         _ expected: Parametric2Contour<Vector>,
         accuracy: Vector.Scalar = .infinity,
         _ message: @autoclosure () -> String = "",
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
 
-        if !assertEquals(actual.startPeriod, expected.startPeriod, accuracy: accuracy, message(), file: file, line: line) {
+        if !assertEquals(actual.startPeriod, expected.startPeriod, accuracy: accuracy, message(), sourceLocation: sourceLocation) {
             return false
         }
 
-        if !assertEquals(actual.endPeriod, expected.endPeriod, accuracy: accuracy, message(), file: file, line: line) {
+        if !assertEquals(actual.endPeriod, expected.endPeriod, accuracy: accuracy, message(), sourceLocation: sourceLocation) {
             return false
         }
 
@@ -304,8 +285,7 @@ public extension TestFixture {
             accuracy: accuracy,
             expected.allSimplexes(),
             message(),
-            file: file,
-            line: line
+            sourceLocation: sourceLocation
         )
     }
 
@@ -315,17 +295,16 @@ public extension TestFixture {
         accuracy: Vector.Scalar = .infinity,
         _ expected: [Parametric2Contour<Vector>],
         _ message: @autoclosure () -> String = "",
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
 
         if actual.count != expected.count {
-            failure("\(message()) \(actual) != \(expected)".trimmingCharacters(in: .whitespaces), file: file, line: line)
+            failure("\(message()) \(actual) != \(expected)".trimmingCharacters(in: .whitespaces), sourceLocation: sourceLocation)
             return false
         }
 
         for (i, (actual, expected)) in zip(actual, expected).enumerated() {
-            if !assertEquals(actual, expected, "[\(i)] \(message())", file: file, line: line) {
+            if !assertEquals(actual, expected, "[\(i)] \(message())", sourceLocation: sourceLocation) {
                 return false
             }
         }
@@ -339,18 +318,17 @@ public extension TestFixture {
         _ expected: [(`self`: T, other: T)],
         accuracy: T = .infinity,
         _ message: @autoclosure () -> String = "",
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
 
         if actual.count != expected.count {
-            failure("\(message()) \(actual) != \(expected)".trimmingCharacters(in: .whitespaces), file: file, line: line)
+            failure("\(message()) \(actual) != \(expected)".trimmingCharacters(in: .whitespaces), sourceLocation: sourceLocation)
             return false
         }
 
         for (i, (actual, expected)) in zip(actual, expected).enumerated() {
-            assertEquals(actual, expected, accuracy: accuracy, file: file, line: line)
-            if !assertEquals(actual, expected, "[\(i)] \(message())", file: file, line: line) {
+            assertEquals(actual, expected, accuracy: accuracy, sourceLocation: sourceLocation)
+            if !assertEquals(actual, expected, "[\(i)] \(message())", sourceLocation: sourceLocation) {
                 return false
             }
         }
@@ -364,11 +342,10 @@ public extension TestFixture {
         _ expected: ParametricClip2Intersection<Period>,
         accuracy: Period = .infinity,
         _ message: @autoclosure () -> String = "",
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool where Period: FloatingPoint {
 
-        return assertEquals(actual.periods, expected.periods, accuracy: accuracy, file: file, line: line)
+        return assertEquals(actual.periods, expected.periods, accuracy: accuracy, sourceLocation: sourceLocation)
     }
 
     @discardableResult
@@ -377,17 +354,16 @@ public extension TestFixture {
         _ expected: [ParametricClip2Intersection<Period>],
         accuracy: Period = .infinity,
         _ message: @autoclosure () -> String = "",
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool where Period: FloatingPoint {
 
         if actual.count != expected.count {
-            failure("\(message()) \(actual) != \(expected)".trimmingCharacters(in: .whitespaces), file: file, line: line)
+            failure("\(message()) \(actual) != \(expected)".trimmingCharacters(in: .whitespaces), sourceLocation: sourceLocation)
             return false
         }
 
         for (i, (actual, expected)) in zip(actual, expected).enumerated() {
-            if !assertEquals(actual, expected, accuracy: accuracy, "[\(i)] \(message())", file: file, line: line) {
+            if !assertEquals(actual, expected, accuracy: accuracy, "[\(i)] \(message())", sourceLocation: sourceLocation) {
                 return false
             }
         }
@@ -400,18 +376,16 @@ public extension TestFixture.AssertionWrapperBase where T: ParametricClip2Geomet
     @discardableResult
     func assertContains(
         _ point: T.Vector,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) -> Self where T.Vector: VisualizableGeometricType2 {
         if !value.contains(point) {
-            fixture.add(value, category: "input", file: file, line: line)
+            fixture.add(value, category: "input", sourceLocation: sourceLocation)
 
-            fixture.add(point, file: file, line: line)
+            fixture.add(point, sourceLocation: sourceLocation)
 
             fixture.failure(
                 "Expected geometry to contain point @ \(point)",
-                file: file,
-                line: line
+                sourceLocation: sourceLocation
             )
         }
 
@@ -421,18 +395,16 @@ public extension TestFixture.AssertionWrapperBase where T: ParametricClip2Geomet
     @discardableResult
     func assertDoesNotContain(
         _ point: T.Vector,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) -> Self where T.Vector: VisualizableGeometricType2 {
         if value.contains(point) {
-            fixture.add(value, category: "input", file: file, line: line)
+            fixture.add(value, category: "input", sourceLocation: sourceLocation)
 
-            fixture.add(point, file: file, line: line)
+            fixture.add(point, sourceLocation: sourceLocation)
 
             fixture.failure(
                 "Expected geometry to not contain point @ \(point)",
-                file: file,
-                line: line
+                sourceLocation: sourceLocation
             )
         }
 
@@ -443,14 +415,13 @@ public extension TestFixture.AssertionWrapperBase where T: ParametricClip2Geomet
     func assertContours(
         accuracy: T.Scalar,
         _ expected: [T.Contour],
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
 
         let actual = value.allContours()
-        if !fixture.assertEquals(actual, accuracy: accuracy, expected, file: file, line: line) {
-            fixture.p5Printer.add(actual, category: "result", file: file, line: line)
-            fixture.p5Printer.add(expected, category: "result", file: file, line: line)
+        if !fixture.assertEquals(actual, accuracy: accuracy, expected, sourceLocation: sourceLocation) {
+            fixture.p5Printer.add(actual, category: "result", sourceLocation: sourceLocation)
+            fixture.p5Printer.add(expected, category: "result", sourceLocation: sourceLocation)
 
             return false
         }
@@ -462,14 +433,13 @@ public extension TestFixture.AssertionWrapperBase where T: ParametricClip2Geomet
     func assertSimplexes(
         accuracy: T.Scalar,
         _ expected: [T.Simplex],
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) -> Bool {
 
         let actual = value.allContours().flatMap { $0.allSimplexes() }
-        if !fixture.assertEquals(actual, accuracy: accuracy, expected, file: file, line: line) {
-            fixture.p5Printer.add(actual, category: "result", file: file, line: line)
-            fixture.p5Printer.add(expected, category: "result", file: file, line: line)
+        if !fixture.assertEquals(actual, accuracy: accuracy, expected, sourceLocation: sourceLocation) {
+            fixture.p5Printer.add(actual, category: "result", sourceLocation: sourceLocation)
+            fixture.p5Printer.add(expected, category: "result", sourceLocation: sourceLocation)
 
             return false
         }
@@ -482,8 +452,7 @@ public extension TestFixture.AssertionWrapperBase where T: ParametricClip2Geomet
         accuracy: T.Scalar,
         tolerance: T.Period = T.Period.leastNonzeroMagnitude,
         _ expected: [ParametricClip2Intersection<T.Scalar>],
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) where T2.Vector == T.Vector, T.Scalar: CustomStringConvertible, T2.Scalar: CustomStringConvertible {
 
         /* TODO: Re-implement
@@ -492,9 +461,9 @@ public extension TestFixture.AssertionWrapperBase where T: ParametricClip2Geomet
             tolerance: tolerance
         )
 
-        if !fixture.assertEquals(actual, expected, accuracy: accuracy, file: file, line: line) {
+        if !fixture.assertEquals(actual, expected, accuracy: accuracy, sourceLocation: sourceLocation) {
             visualize()
-            fixture.add(other, file: file, line: line)
+            fixture.add(other, sourceLocation: sourceLocation)
 
             fixture.add(value, other, intersections: actual, style: fixture.resultStyle().with(\.fillColor, .green))
             fixture.add(value, other, intersections: expected, style: fixture.expectedStyle().with(\.fillColor, .red))
@@ -507,8 +476,7 @@ public extension TestFixture.AssertionWrapperBase where T: Boolean2Parametric, T
     func assertAllContours(
         accuracy: T.Scalar = .infinity,
         _ expected: [T.Contour],
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) {
         let actual = value.allContours()
 
@@ -516,20 +484,20 @@ public extension TestFixture.AssertionWrapperBase where T: Boolean2Parametric, T
             visualize()
 
             for actual in actual {
-                fixture.p5Printer.add(actual, category: "result", style: fixture.resultStyle(), file: file, line: line)
+                fixture.p5Printer.add(actual, category: "result", style: fixture.resultStyle(), sourceLocation: sourceLocation)
             }
             for expected in expected {
-                fixture.p5Printer.add(expected, category: "expected", style: fixture.expectedStyle(), file: file, line: line)
+                fixture.p5Printer.add(expected, category: "expected", style: fixture.expectedStyle(), sourceLocation: sourceLocation)
             }
         }
 
         guard actual.count == expected.count else {
-            fixture.failure("\(actual) != \(expected)", file: file, line: line)
+            fixture.failure("\(actual) != \(expected)", sourceLocation: sourceLocation)
             return reportFailure()
         }
 
         for (lhs, rhs) in zip(actual, expected) {
-            if !fixture.assertEquals(lhs, rhs, accuracy: accuracy, file: file, line: line) {
+            if !fixture.assertEquals(lhs, rhs, accuracy: accuracy, sourceLocation: sourceLocation) {
                 return reportFailure()
             }
         }
@@ -538,8 +506,7 @@ public extension TestFixture.AssertionWrapperBase where T: Boolean2Parametric, T
     func assertAllSimplexes(
         accuracy: T.Scalar = .infinity,
         _ expected: [[T.Simplex]],
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) {
         let actual = value.allContours().map { $0.allSimplexes() }
 
@@ -547,20 +514,20 @@ public extension TestFixture.AssertionWrapperBase where T: Boolean2Parametric, T
             visualize()
 
             for actual in actual {
-                fixture.p5Printer.add(actual, category: "result", style: fixture.resultStyle(), file: file, line: line)
+                fixture.p5Printer.add(actual, category: "result", style: fixture.resultStyle(), sourceLocation: sourceLocation)
             }
             for expected in expected {
-                fixture.p5Printer.add(expected, category: "expected", style: fixture.expectedStyle(), file: file, line: line)
+                fixture.p5Printer.add(expected, category: "expected", style: fixture.expectedStyle(), sourceLocation: sourceLocation)
             }
         }
 
         guard actual.count == expected.count else {
-            fixture.failure("\(actual) != \(expected)", file: file, line: line)
+            fixture.failure("\(actual) != \(expected)", sourceLocation: sourceLocation)
             return reportFailure()
         }
 
         for (lhs, rhs) in zip(actual, expected) {
-            if !fixture.assertEquals(lhs, accuracy: accuracy, rhs, file: file, line: line) {
+            if !fixture.assertEquals(lhs, accuracy: accuracy, rhs, sourceLocation: sourceLocation) {
                 return reportFailure()
             }
         }
@@ -573,8 +540,7 @@ public extension TestFixture.AssertionWrapperBase where T: Boolean2Parametric, T
         translation: Vector2D,
         scale: Vector2D,
         _ expectedBuffer: String,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) where T.Vector == Vector2D {
         let actual = value.allSimplexes()
         let bufferString = StringBufferConsolePrintTarget()
@@ -590,11 +556,11 @@ public extension TestFixture.AssertionWrapperBase where T: Boolean2Parametric, T
             visualize()
 
             for actual in actual {
-                fixture.add(actual, style: fixture.resultStyle(), file: file, line: line)
+                fixture.add(actual, style: fixture.resultStyle(), sourceLocation: sourceLocation)
             }
             */
 
-            XCTAssertEqual(bufferString.buffer, expectedBuffer, file: file, line: line)
+            XCTAssertEqual(bufferString.buffer, expectedBuffer, sourceLocation: sourceLocation)
         }
     }
     */

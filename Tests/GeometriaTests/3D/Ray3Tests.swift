@@ -1,41 +1,44 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class Ray3Tests: XCTestCase {
+struct Ray3Tests {
     typealias Ray = Ray3D
 
-    func testInitWithCoordinates() {
+    @Test
+    func initWithCoordinates() {
         let sut = Ray(x1: 1, y1: 2, z1: 3, x2: 7, y2: 11, z2: 13)
 
-        XCTAssertEqual(sut.start.x, 1)
-        XCTAssertEqual(sut.start.y, 2)
-        XCTAssertEqual(sut.start.z, 3)
-        XCTAssertEqual(sut.b.x, 7)
-        XCTAssertEqual(sut.b.y, 11)
-        XCTAssertEqual(sut.b.z, 13)
+        #expect(sut.start.x == 1)
+        #expect(sut.start.y == 2)
+        #expect(sut.start.z == 3)
+        #expect(sut.b.x == 7)
+        #expect(sut.b.y == 11)
+        #expect(sut.b.z == 13)
     }
     
-    func testInitWithPositionDirection() {
+    @Test
+    func initWithPositionDirection() {
         let sut = Ray(x: 1, y: 2, z: 3, dx: 7, dy: 11, dz: 13)
         
-        XCTAssertEqual(sut.start.x, 1)
-        XCTAssertEqual(sut.start.y, 2)
-        XCTAssertEqual(sut.start.z, 3)
-        XCTAssertEqual(sut.b.x, 8)
-        XCTAssertEqual(sut.b.y, 13)
-        XCTAssertEqual(sut.b.z, 16)
+        #expect(sut.start.x == 1)
+        #expect(sut.start.y == 2)
+        #expect(sut.start.z == 3)
+        #expect(sut.b.x == 8)
+        #expect(sut.b.y == 13)
+        #expect(sut.b.z == 16)
     }
     
-    func testMake2DLine() {
+    @Test
+    func make2DLine() {
         let result =
         Ray.make2DLine(
             .init(x: 1, y: 2),
             .init(x: 3, y: 5)
         )
         
-        XCTAssertEqual(result.start, .init(x: 1, y: 2))
-        XCTAssertEqual(result.b, .init(x: 3, y: 5))
-        XCTAssertEqual(result.category, .ray)
+        #expect(result.start == .init(x: 1, y: 2))
+        #expect(result.b == .init(x: 3, y: 5))
+        #expect(result.category == .ray)
     }
 }

@@ -1,11 +1,13 @@
-import XCTest
+import Foundation
+import Testing
 import Geometria
 import TestCommons
 
-class LinePolygonTests: XCTestCase {
+struct LinePolygonTests {
     typealias LinePolygon = LinePolygon2D
 
-    func testCodable() throws {
+    @Test
+    func codable() throws {
         let sut = LinePolygon(vertices: [
             .init(x: 0, y: 0),
             .init(x: 1, y: 0),
@@ -17,52 +19,48 @@ class LinePolygonTests: XCTestCase {
         let data = try encoder.encode(sut)
         let result = try decoder.decode(LinePolygon.self, from: data)
 
-        XCTAssertEqual(sut, result)
+        #expect(sut == result)
     }
 
-    func testEquals() {
-        XCTAssertEqual(LinePolygon(), LinePolygon())
-        XCTAssertEqual(
-            LinePolygon(vertices: [.init(x: 0, y: 0)]),
-            LinePolygon(vertices: [.init(x: 0, y: 0)])
-        )
+    @Test
+    func equals() {
+        #expect(LinePolygon() == LinePolygon())
+        #expect(LinePolygon(vertices: [.init(x: 0, y: 0)]) == LinePolygon(vertices: [.init(x: 0, y: 0)]))
     }
 
-    func testUnequals() {
-        XCTAssertNotEqual(LinePolygon(vertices: []),
-                          LinePolygon(vertices: [.init(x: 0, y: 0)]))
+    @Test
+    func unequals() {
+        #expect(LinePolygon(vertices: []) != LinePolygon(vertices: [.init(x: 0, y: 0)]))
 
-        XCTAssertNotEqual(LinePolygon(vertices: [.init(x: 999, y: 0)]),
-                          LinePolygon(vertices: [.init(x: 0, y: 0)]))
+        #expect(LinePolygon(vertices: [.init(x: 999, y: 0)]) != LinePolygon(vertices: [.init(x: 0, y: 0)]))
 
-        XCTAssertNotEqual(LinePolygon(vertices: [.init(x: 0, y: 999)]),
-                          LinePolygon(vertices: [.init(x: 0, y: 0)]))
+        #expect(LinePolygon(vertices: [.init(x: 0, y: 999)]) != LinePolygon(vertices: [.init(x: 0, y: 0)]))
     }
 
-    func testHashable() {
-        XCTAssertNotEqual(LinePolygon(vertices: []).hashValue,
-                          LinePolygon(vertices: [.init(x: 0, y: 0)]).hashValue)
+    @Test
+    func hashable() {
+        #expect(LinePolygon(vertices: []).hashValue != LinePolygon(vertices: [.init(x: 0, y: 0)]).hashValue)
 
-        XCTAssertNotEqual(LinePolygon(vertices: [.init(x: 999, y: 0)]).hashValue,
-                          LinePolygon(vertices: [.init(x: 0, y: 0)]).hashValue)
+        #expect(LinePolygon(vertices: [.init(x: 999, y: 0)]).hashValue != LinePolygon(vertices: [.init(x: 0, y: 0)]).hashValue)
 
-        XCTAssertNotEqual(LinePolygon(vertices: [.init(x: 0, y: 999)]).hashValue,
-                          LinePolygon(vertices: [.init(x: 0, y: 0)]).hashValue)
+        #expect(LinePolygon(vertices: [.init(x: 0, y: 999)]).hashValue != LinePolygon(vertices: [.init(x: 0, y: 0)]).hashValue)
     }
 
-    func testAddVertex() {
+    @Test
+    func addVertex() {
         var sut = LinePolygon(vertices: [])
 
         sut.addVertex(.init(x: 1, y: 2))
         sut.addVertex(.init(x: 3, y: 5))
 
-        XCTAssertEqual(sut.vertices, [
+        #expect(sut.vertices == [
             .init(x: 1, y: 2),
             .init(x: 3, y: 5),
         ])
     }
 
-    func testReverse() {
+    @Test
+    func reverse() {
         var sut = LinePolygon(vertices: [
             .init(x: 0, y: 0),
             .init(x: 1, y: 0),
@@ -71,14 +69,15 @@ class LinePolygonTests: XCTestCase {
 
         sut.reverse()
 
-        XCTAssertEqual(sut.vertices, [
+        #expect(sut.vertices == [
             .init(x: 1, y: 1),
             .init(x: 1, y: 0),
             .init(x: 0, y: 0),
         ])
     }
 
-    func testReversed() {
+    @Test
+    func reversed() {
         let sut = LinePolygon(vertices: [
             .init(x: 0, y: 0),
             .init(x: 1, y: 0),
@@ -87,7 +86,7 @@ class LinePolygonTests: XCTestCase {
 
         let result = sut.reversed()
 
-        XCTAssertEqual(result.vertices, [
+        #expect(result.vertices == [
             .init(x: 1, y: 1),
             .init(x: 1, y: 0),
             .init(x: 0, y: 0),
@@ -98,7 +97,8 @@ class LinePolygonTests: XCTestCase {
 // MARK: BoundableType Conformance
 
 extension LinePolygonTests {
-    func testBounds() {
+    @Test
+    func bounds() {
         let sut = LinePolygon(vertices: [
             .init(x: -2, y: 3),
             .init(x: 4, y: 1),
@@ -107,38 +107,42 @@ extension LinePolygonTests {
 
         let result = sut.bounds
 
-        XCTAssertEqual(result.minimum, .init(x: -2, y: -4))
-        XCTAssertEqual(result.maximum, .init(x: 4, y: 3))
+        #expect(result.minimum == .init(x: -2, y: -4))
+        #expect(result.maximum == .init(x: 4, y: 3))
     }
 
-    func testBounds_empty() {
+    @Test
+    func bounds_empty() {
         let sut = LinePolygon()
 
         let result = sut.bounds
 
-        XCTAssertEqual(result.minimum, .zero)
-        XCTAssertEqual(result.maximum, .zero)
+        #expect(result.minimum == .zero)
+        #expect(result.maximum == .zero)
     }
 }
 
 // MARK: VectorFloatingPoint Conformance
 
 extension LinePolygonTests {
-    func testAverage_emptyVertices() {
+    @Test
+    func average_emptyVertices() {
         let sut = LinePolygon(vertices: [])
 
-        XCTAssertEqual(sut.average, .zero)
+        #expect(sut.average == .zero)
     }
 
-    func testAverage_singleVertex() {
+    @Test
+    func average_singleVertex() {
         let sut = LinePolygon(vertices: [
             .init(x: 1, y: 2),
         ])
 
-        XCTAssertEqual(sut.average, .init(x: 1, y: 2))
+        #expect(sut.average == .init(x: 1, y: 2))
     }
 
-    func testAverage_multiVertices() {
+    @Test
+    func average_multiVertices() {
         let sut = LinePolygon(vertices: [
             .init(x: 1, y: 2),
             .init(x: 3, y: 5),
@@ -146,10 +150,11 @@ extension LinePolygonTests {
             .init(x: 13, y: 17),
         ])
 
-        XCTAssertEqual(sut.average, .init(x: 6, y: 8.75))
+        #expect(sut.average == .init(x: 6, y: 8.75))
     }
 
-    func testProject() {
+    @Test
+    func project() {
         let sut = LinePolygon(vertices: [
             .init(x: 0, y: 0),
             .init(x: 1, y: 1),

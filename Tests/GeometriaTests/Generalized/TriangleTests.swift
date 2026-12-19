@@ -1,91 +1,100 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class TriangleTests: XCTestCase {
+struct TriangleTests {
     typealias Triangle = Geometria.Triangle<Vector2D>
     
-    func testLineAB() {
+    @Test
+    func lineAB() {
         let sut = Triangle(a: .zero, b: .one, c: .init(x: 0.5, y: 0.5))
         
         let result = sut.lineAB
         
-        XCTAssertEqual(result.start, .init(x: 0, y: 0))
-        XCTAssertEqual(result.end, .init(x: 1, y: 1))
+        #expect(result.start == .init(x: 0, y: 0))
+        #expect(result.end == .init(x: 1, y: 1))
     }
     
-    func testLineAC() {
+    @Test
+    func lineAC() {
         let sut = Triangle(a: .zero, b: .one, c: .init(x: 0.5, y: 0.5))
         
         let result = sut.lineAC
         
-        XCTAssertEqual(result.start, .init(x: 0, y: 0))
-        XCTAssertEqual(result.end, .init(x: 0.5, y: 0.5))
+        #expect(result.start == .init(x: 0, y: 0))
+        #expect(result.end == .init(x: 0.5, y: 0.5))
     }
     
-    func testLineBC() {
+    @Test
+    func lineBC() {
         let sut = Triangle(a: .zero, b: .one, c: .init(x: 0.5, y: 0.5))
         
         let result = sut.lineBC
         
-        XCTAssertEqual(result.start, .init(x: 1, y: 1))
-        XCTAssertEqual(result.end, .init(x: 0.5, y: 0.5))
+        #expect(result.start == .init(x: 1, y: 1))
+        #expect(result.end == .init(x: 0.5, y: 0.5))
     }
     
-    func testLineBA() {
+    @Test
+    func lineBA() {
         let sut = Triangle(a: .zero, b: .one, c: .init(x: 0.5, y: 0.5))
         
         let result = sut.lineBA
         
-        XCTAssertEqual(result.start, .init(x: 1, y: 1))
-        XCTAssertEqual(result.end, .init(x: 0, y: 0))
+        #expect(result.start == .init(x: 1, y: 1))
+        #expect(result.end == .init(x: 0, y: 0))
     }
     
-    func testLineCA() {
+    @Test
+    func lineCA() {
         let sut = Triangle(a: .zero, b: .one, c: .init(x: 0.5, y: 0.5))
         
         let result = sut.lineCA
         
-        XCTAssertEqual(result.start, .init(x: 0.5, y: 0.5))
-        XCTAssertEqual(result.end, .init(x: 0, y: 0))
+        #expect(result.start == .init(x: 0.5, y: 0.5))
+        #expect(result.end == .init(x: 0, y: 0))
     }
     
-    func testLineCB() {
+    @Test
+    func lineCB() {
         let sut = Triangle(a: .zero, b: .one, c: .init(x: 0.5, y: 0.5))
         
         let result = sut.lineCB
         
-        XCTAssertEqual(result.start, .init(x: 0.5, y: 0.5))
-        XCTAssertEqual(result.end, .init(x: 1, y: 1))
+        #expect(result.start == .init(x: 0.5, y: 0.5))
+        #expect(result.end == .init(x: 1, y: 1))
     }
 }
 
 // MARK: BoundableType Conformance
 
 extension TriangleTests {
-    func testBounds_zeroTriangle() {
+    @Test
+    func bounds_zeroTriangle() {
         let sut = Triangle(a: .zero, b: .zero, c: .zero)
         
         let result = sut.bounds
         
-        XCTAssertEqual(result.minimum, .zero)
-        XCTAssertEqual(result.maximum, .zero)
+        #expect(result.minimum == .zero)
+        #expect(result.maximum == .zero)
     }
     
-    func testBounds() {
+    @Test
+    func bounds() {
         let sut = Triangle(a: .zero, b: .one, c: .init(x: 1, y: -1))
         
         let result = sut.bounds
         
-        XCTAssertEqual(result.minimum, .init(x: 0, y: -1))
-        XCTAssertEqual(result.maximum, .init(x: 1, y: 1))
+        #expect(result.minimum == .init(x: 0, y: -1))
+        #expect(result.maximum == .init(x: 1, y: 1))
     }
 }
 
 // MARK: Vector: VectorDivisible
 
 extension TriangleTests {
-    func testCenter() {
+    @Test
+    func center() {
         let sut = Triangle(
             a: .init(x: 1, y: 2),
             b: .init(x: 3, y: 5),
@@ -94,58 +103,64 @@ extension TriangleTests {
         
         let result = sut.center
         
-        XCTAssertEqual(result.x, 3.6666666666666665)
-        XCTAssertEqual(result.y, 6.0)
+        #expect(result.x == 3.6666666666666665)
+        #expect(result.y == 6.0)
     }
     
-    func testCenter_zeroTriangle_returnsZero() {
+    @Test
+    func center_zeroTriangle_returnsZero() {
         let sut = Triangle(a: .zero, b: .zero, c: .zero)
         
         let result = sut.center
         
-        XCTAssertEqual(result.x, 0.0)
-        XCTAssertEqual(result.y, 0.0)
+        #expect(result.x == 0.0)
+        #expect(result.y == 0.0)
     }
 }
 
 // MARK: Vector: VectorFloatingPoint
 
 extension TriangleTests {
-    func testArea_emptyTriangle() {
+    @Test
+    func area_emptyTriangle() {
         let sut = Triangle(a: .zero, b: .one, c: .init(x: 0.5, y: 0.5))
         
-        XCTAssertEqual(sut.area, 0.0)
+        #expect(sut.area == 0.0)
     }
     
-    func testArea_allZerosTriangle() {
+    @Test
+    func area_allZerosTriangle() {
         let sut = Triangle(a: .zero, b: .zero, c: .zero)
         
-        XCTAssertEqual(sut.area, 0.0)
+        #expect(sut.area == 0.0)
     }
     
-    func testArea_simpleRightTriangle() {
+    @Test
+    func area_simpleRightTriangle() {
         let sut = Triangle(a: .zero, b: .one, c: .init(x: 1, y: 0))
         
-        XCTAssertEqual(sut.area, 0.5)
+        #expect(sut.area == 0.5)
     }
     
-    func testArea_largeTriangle() {
+    @Test
+    func area_largeTriangle() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 131, y: 230),
             c: .init(x: 97, y: 10)
         )
         
-        XCTAssertEqual(sut.area, 10500.0)
+        #expect(sut.area == 10500.0)
     }
     
-    func testArea_largeTriangle_counterClockwise() {
+    @Test
+    func area_largeTriangle_counterClockwise() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 97, y: 10),
             c: .init(x: 131, y: 230)
         )
         
-        XCTAssertEqual(sut.area, 10500.0)
+        #expect(sut.area == 10500.0)
     }
 }

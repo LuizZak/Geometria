@@ -1,12 +1,13 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class NCapsuleTests: XCTestCase {
+struct NCapsuleTests {
     typealias Stadium = NCapsule<Vector2D>
     typealias Capsule = NCapsule<Vector3D>
     
-    func testAsLine() {
+    @Test
+    func asLine() {
         let sut = Stadium(
             start: .init(x: 1, y: 2),
             end: .init(x: 3, y: 5),
@@ -15,51 +16,56 @@ class NCapsuleTests: XCTestCase {
         
         let result = sut.asLineSegment
         
-        XCTAssertEqual(result.start, .init(x: 1, y: 2))
-        XCTAssertEqual(result.end, .init(x: 3, y: 5))
+        #expect(result.start == .init(x: 1, y: 2))
+        #expect(result.end == .init(x: 3, y: 5))
     }
     
-    func testIsValid() {
+    @Test
+    func isValid() {
         let sut = Stadium(
             start: .init(x: 1, y: 2),
             end: .init(x: 1, y: 3),
             radius: 1
         )
         
-        XCTAssertTrue(sut.isValid)
+        #expect(sut.isValid)
     }
     
-    func testIsValid_zeroLengthStadium_returnsTrue() {
+    @Test
+    func isValid_zeroLengthStadium_returnsTrue() {
         let sut = Stadium(
             start: .init(x: 1, y: 2),
             end: .init(x: 1, y: 2),
             radius: 1
         )
         
-        XCTAssertTrue(sut.isValid)
+        #expect(sut.isValid)
     }
     
-    func testIsValid_zeroRadiusStadium_returnsFalse() {
+    @Test
+    func isValid_zeroRadiusStadium_returnsFalse() {
         let sut = Stadium(
             start: .init(x: 1, y: 2),
             end: .init(x: 1, y: 2),
             radius: 0
         )
         
-        XCTAssertFalse(sut.isValid)
+        #expect(!sut.isValid)
     }
     
-    func testIsValid_negativeRadiusStadium_returnsFalse() {
+    @Test
+    func isValid_negativeRadiusStadium_returnsFalse() {
         let sut = Stadium(
             start: .init(x: 1, y: 2),
             end: .init(x: 1, y: 2),
             radius: -4
         )
         
-        XCTAssertFalse(sut.isValid)
+        #expect(!sut.isValid)
     }
     
-    func testStartAsSphere() {
+    @Test
+    func startAsSphere() {
         let sut = Stadium(
             start: .init(x: 1, y: 2),
             end: .init(x: 29, y: 31),
@@ -68,11 +74,12 @@ class NCapsuleTests: XCTestCase {
         
         let result = sut.startAsSphere
         
-        XCTAssertEqual(result.center, .init(x: 1, y: 2))
-        XCTAssertEqual(result.radius, 5)
+        #expect(result.center == .init(x: 1, y: 2))
+        #expect(result.radius == 5)
     }
     
-    func testEndAsSphere() {
+    @Test
+    func endAsSphere() {
         let sut = Stadium(
             start: .init(x: 1, y: 2),
             end: .init(x: 29, y: 31),
@@ -81,15 +88,16 @@ class NCapsuleTests: XCTestCase {
         
         let result = sut.endAsSphere
         
-        XCTAssertEqual(result.center, .init(x: 29, y: 31))
-        XCTAssertEqual(result.radius, 5)
+        #expect(result.center == .init(x: 29, y: 31))
+        #expect(result.radius == 5)
     }
 }
 
 // MARK: BoundableType Conformance
 
 extension NCapsuleTests {
-    func testBounds_zeroLength_returnsRadiusBounds() {
+    @Test
+    func bounds_zeroLength_returnsRadiusBounds() {
         let sut = Stadium(
             start: .one,
             end: .one,
@@ -98,11 +106,12 @@ extension NCapsuleTests {
         
         let result = sut.bounds
         
-        XCTAssertEqual(result.minimum, .init(x: -2, y: -2))
-        XCTAssertEqual(result.maximum, .init(x: 4, y: 4))
+        #expect(result.minimum == .init(x: -2, y: -2))
+        #expect(result.maximum == .init(x: 4, y: 4))
     }
     
-    func testBounds_unitLengthStadium() {
+    @Test
+    func bounds_unitLengthStadium() {
         let sut = Stadium(
             start: .zero,
             end: .unitY,
@@ -111,11 +120,12 @@ extension NCapsuleTests {
         
         let result = sut.bounds
         
-        XCTAssertEqual(result.minimum, .init(x: -1, y: -1))
-        XCTAssertEqual(result.maximum, .init(x: 1, y: 2))
+        #expect(result.minimum == .init(x: -1, y: -1))
+        #expect(result.maximum == .init(x: 1, y: 2))
     }
     
-    func testBounds_verticalStadium() {
+    @Test
+    func bounds_verticalStadium() {
         let sut = Stadium(
             start: .zero,
             end: .unitY * 20,
@@ -124,11 +134,12 @@ extension NCapsuleTests {
         
         let result = sut.bounds
         
-        XCTAssertEqual(result.minimum, .init(x: -3, y: -3))
-        XCTAssertEqual(result.maximum, .init(x: 3, y: 23))
+        #expect(result.minimum == .init(x: -3, y: -3))
+        #expect(result.maximum == .init(x: 3, y: 23))
     }
     
-    func testBounds_skewedStadium() {
+    @Test
+    func bounds_skewedStadium() {
         let sut = Stadium(
             start: .init(x: -2, y: 0),
             end: .init(x: 3, y: 5),
@@ -137,89 +148,96 @@ extension NCapsuleTests {
         
         let result = sut.bounds
         
-        XCTAssertEqual(result.minimum, .init(x: -6.0, y: -4.0))
-        XCTAssertEqual(result.maximum, .init(x: 7.0, y: 9.0))
+        #expect(result.minimum == .init(x: -6.0, y: -4.0))
+        #expect(result.maximum == .init(x: 7.0, y: 9.0))
     }
 }
 
 // MARK: VolumetricType Conformance
 
 extension NCapsuleTests {
-    func testContains_withinLineProjection_returnsTrue() {
+    @Test
+    func contains_withinLineProjection_returnsTrue() {
         let sut = Stadium(
             start: .init(x: 13, y: 17),
             end: .init(x: 13, y: 29),
             radius: 3
         )
         
-        XCTAssertTrue(sut.contains(x: 12, y: 20))
-        XCTAssertTrue(sut.contains(x: 14, y: 20))
+        #expect(sut.contains(x: 12, y: 20))
+        #expect(sut.contains(x: 14, y: 20))
     }
     
-    func testContains_outOfBounds_returnsFalse() {
+    @Test
+    func contains_outOfBounds_returnsFalse() {
         let sut = Stadium(
             start: .init(x: 13, y: 17),
             end: .init(x: 13, y: 29),
             radius: 3
         )
         
-        XCTAssertFalse(sut.contains(.init(x: 9, y: 20)))
-        XCTAssertFalse(sut.contains(.init(x: 17, y: 20)))
-        XCTAssertFalse(sut.contains(.init(x: 13, y: 13)))
-        XCTAssertFalse(sut.contains(.init(x: 13, y: 33)))
+        #expect(!sut.contains(.init(x: 9, y: 20)))
+        #expect(!sut.contains(.init(x: 17, y: 20)))
+        #expect(!sut.contains(.init(x: 13, y: 13)))
+        #expect(!sut.contains(.init(x: 13, y: 33)))
     }
     
-    func testContains_withinLineDistanceAtEnds_returnsTrue() {
+    @Test
+    func contains_withinLineDistanceAtEnds_returnsTrue() {
         let sut = Stadium(
             start: .init(x: 13, y: 17),
             end: .init(x: 13, y: 29),
             radius: 3
         )
         
-        XCTAssertTrue(sut.contains(x: 12, y: 16))
-        XCTAssertTrue(sut.contains(x: 14, y: 30))
+        #expect(sut.contains(x: 12, y: 16))
+        #expect(sut.contains(x: 14, y: 30))
     }
     
-    func testContains_equalStartEnd_withinLineProjection_returnsTrue() {
+    @Test
+    func contains_equalStartEnd_withinLineProjection_returnsTrue() {
         let sut = Stadium(
             start: .init(x: 13, y: 17),
             end: .init(x: 13, y: 17),
             radius: 3
         )
         
-        XCTAssertTrue(sut.contains(x: 12, y: 17))
-        XCTAssertTrue(sut.contains(x: 14, y: 17))
+        #expect(sut.contains(x: 12, y: 17))
+        #expect(sut.contains(x: 14, y: 17))
     }
     
-    func testContains_equalStartEnd_outOfBounds_returnsFalse() {
+    @Test
+    func contains_equalStartEnd_outOfBounds_returnsFalse() {
         let sut = Stadium(
             start: .init(x: 13, y: 17),
             end: .init(x: 13, y: 17),
             radius: 3
         )
         
-        XCTAssertFalse(sut.contains(.init(x: 9, y: 20)))
-        XCTAssertFalse(sut.contains(.init(x: 17, y: 20)))
-        XCTAssertFalse(sut.contains(.init(x: 13, y: 13)))
-        XCTAssertFalse(sut.contains(.init(x: 13, y: 33)))
+        #expect(!sut.contains(.init(x: 9, y: 20)))
+        #expect(!sut.contains(.init(x: 17, y: 20)))
+        #expect(!sut.contains(.init(x: 13, y: 13)))
+        #expect(!sut.contains(.init(x: 13, y: 33)))
     }
     
-    func testContains_equalStartEnd_withinLineDistanceAtEnds_returnsTrue() {
+    @Test
+    func contains_equalStartEnd_withinLineDistanceAtEnds_returnsTrue() {
         let sut = Stadium(
             start: .init(x: 13, y: 17),
             end: .init(x: 13, y: 17),
             radius: 3
         )
         
-        XCTAssertTrue(sut.contains(x: 12, y: 16))
-        XCTAssertTrue(sut.contains(x: 14, y: 18))
+        #expect(sut.contains(x: 12, y: 16))
+        #expect(sut.contains(x: 14, y: 18))
     }
 }
 
 // MARK: PointProjectableType
 
 extension NCapsuleTests {
-    func testProject_withinCapsule_closerToLineSegment() {
+    @Test
+    func project_withinCapsule_closerToLineSegment() {
         let sut = Capsule(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 50),
@@ -229,10 +247,11 @@ extension NCapsuleTests {
         
         let result = sut.project(point)
         
-        XCTAssertEqual(result, .init(x: 4.160251471689219, y: 2.773500981126146, z: 25.0))
+        #expect(result == .init(x: 4.160251471689219, y: 2.773500981126146, z: 25.0))
     }
     
-    func testProject_withinCapsule_withinStartSphere() {
+    @Test
+    func project_withinCapsule_withinStartSphere() {
         let sut = Capsule(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 50),
@@ -242,10 +261,11 @@ extension NCapsuleTests {
         
         let result = sut.project(point)
         
-        XCTAssertEqual(result, .init(x: 3.1980107453341566, y: 2.132007163556104, z: -3.1980107453341566))
+        #expect(result == .init(x: 3.1980107453341566, y: 2.132007163556104, z: -3.1980107453341566))
     }
     
-    func testProject_withinCapsule_withinEndSphere() {
+    @Test
+    func project_withinCapsule_withinEndSphere() {
         let sut = Capsule(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 50),
@@ -255,10 +275,11 @@ extension NCapsuleTests {
         
         let result = sut.project(point)
         
-        XCTAssertEqual(result, .init(x: 3.1980107453341566, y: 2.132007163556104, z: 53.19801074533416))
+        #expect(result == .init(x: 3.1980107453341566, y: 2.132007163556104, z: 53.19801074533416))
     }
     
-    func testProject_withinCapsule_onLine() {
+    @Test
+    func project_withinCapsule_onLine() {
         let sut = Capsule(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 50),
@@ -268,10 +289,11 @@ extension NCapsuleTests {
         
         let result = sut.project(point)
         
-        XCTAssertEqual(result, .init(x: -1.886751345948129, y: -1.886751345948129, z: 23.11324865405187))
+        #expect(result == .init(x: -1.886751345948129, y: -1.886751345948129, z: 23.11324865405187))
     }
     
-    func testProject_onEdge_withinLineSegment() {
+    @Test
+    func project_onEdge_withinLineSegment() {
         let sut = Capsule(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 50),
@@ -281,10 +303,11 @@ extension NCapsuleTests {
         
         let result = sut.project(point)
         
-        XCTAssertEqual(result, .init(x: 5, y: 0, z: 25))
+        #expect(result == .init(x: 5, y: 0, z: 25))
     }
     
-    func testProject_onEdge_onStartSphere() {
+    @Test
+    func project_onEdge_onStartSphere() {
         let sut = Capsule(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 50),
@@ -294,10 +317,11 @@ extension NCapsuleTests {
         
         let result = sut.project(point)
         
-        XCTAssertEqual(result, .init(x: 2.886751345948129, y: 2.886751345948129, z: -2.886751345948129))
+        #expect(result == .init(x: 2.886751345948129, y: 2.886751345948129, z: -2.886751345948129))
     }
     
-    func testProject_onEdge_onEndSphere() {
+    @Test
+    func project_onEdge_onEndSphere() {
         let sut = Capsule(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 50),
@@ -307,10 +331,11 @@ extension NCapsuleTests {
         
         let result = sut.project(point)
         
-        XCTAssertEqual(result, .init(x: 2.886751345948129, y: 2.886751345948129, z: 52.88675134594813))
+        #expect(result == .init(x: 2.886751345948129, y: 2.886751345948129, z: 52.88675134594813))
     }
     
-    func testProject_outOfBounds_closerToLineSegment() {
+    @Test
+    func project_outOfBounds_closerToLineSegment() {
         let sut = Capsule(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 50),
@@ -320,10 +345,11 @@ extension NCapsuleTests {
         
         let result = sut.project(point)
         
-        XCTAssertEqual(result, .init(x: 3.5355339059327373, y: 3.5355339059327373, z: 25.0))
+        #expect(result == .init(x: 3.5355339059327373, y: 3.5355339059327373, z: 25.0))
     }
     
-    func testProject_outOfBounds_closerToStartSphere() {
+    @Test
+    func project_outOfBounds_closerToStartSphere() {
         let sut = Capsule(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 50),
@@ -333,10 +359,11 @@ extension NCapsuleTests {
         
         let result = sut.project(point)
         
-        XCTAssertEqual(result, .init(x: 3.077287274483318, y: 3.077287274483318, z: -2.4618298195866544))
+        #expect(result == .init(x: 3.077287274483318, y: 3.077287274483318, z: -2.4618298195866544))
     }
     
-    func testProject_outOfBounds_closerToEndSphere() {
+    @Test
+    func project_outOfBounds_closerToEndSphere() {
         let sut = Capsule(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 50),
@@ -346,6 +373,6 @@ extension NCapsuleTests {
         
         let result = sut.project(point)
         
-        XCTAssertEqual(result, .init(x: 3.500700210070024, y: 3.500700210070024, z: 50.700140042014006))
+        #expect(result == .init(x: 3.500700210070024, y: 3.500700210070024, z: 50.700140042014006))
     }
 }

@@ -1,69 +1,76 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class RectangleType_2DTests: XCTestCase {
-    func testX() {
+struct RectangleType_2DTests {
+    @Test
+    func x() {
         let sut = TestRectangle2Type(
             location: .init(x: 1, y: 2),
             size: .init(x: 3, y: 4)
         )
         
-        XCTAssertEqual(sut.x, 1)
+        #expect(sut.x == 1)
     }
     
-    func testY() {
+    @Test
+    func y() {
         let sut = TestRectangle2Type(
             location: .init(x: 1, y: 2),
             size: .init(x: 3, y: 4)
         )
         
-        XCTAssertEqual(sut.y, 2)
+        #expect(sut.y == 2)
     }
     
-    func testWidth() {
+    @Test
+    func width() {
         let sut = TestRectangle2Type(
             location: .init(x: 1, y: 2),
             size: .init(x: 3, y: 4)
         )
         
-        XCTAssertEqual(sut.width, 3)
+        #expect(sut.width == 3)
     }
     
-    func testHeight() {
+    @Test
+    func height() {
         let sut = TestRectangle2Type(
             location: .init(x: 1, y: 2),
             size: .init(x: 3, y: 4)
         )
         
-        XCTAssertEqual(sut.height, 4)
+        #expect(sut.height == 4)
     }
     
-    func testTop() {
+    @Test
+    func top() {
         let sut = TestRectangle2Type(
             location: .init(x: 1, y: 2),
             size: .init(x: 3, y: 4)
         )
         
-        XCTAssertEqual(sut.top, 2)
+        #expect(sut.top == 2)
     }
     
-    func testLeft() {
+    @Test
+    func left() {
         let sut = TestRectangle2Type(
             location: .init(x: 1, y: 2),
             size: .init(x: 3, y: 4)
         )
         
-        XCTAssertEqual(sut.left, 1)
+        #expect(sut.left == 1)
     }
     
-    func testTopLeft() {
+    @Test
+    func topLeft() {
         let sut = TestRectangle2Type(
             location: .init(x: 1, y: 2),
             size: .init(x: 3, y: 4)
         )
         
-        XCTAssertEqual(sut.topLeft, .init(x: 1, y: 2))
+        #expect(sut.topLeft == .init(x: 1, y: 2))
     }
 }
 

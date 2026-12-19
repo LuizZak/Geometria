@@ -1,16 +1,17 @@
-import XCTest
+import Testing
 import Geometria
 import GeometriaClipping
 import TestCommons
 
 @testable import GeometriaClipping
 
-class Parametric2ContourTests: XCTestCase {
+struct Parametric2ContourTests {
     typealias Line = LineSegment2Simplex<Vector2D>
     typealias Arc = CircleArc2Simplex<Vector2D>
     typealias Sut = Parametric2Contour<Vector2D>
 
-    func testWinding_lineAndArc_clockwise() {
+    @Test
+    func winding_lineAndArc_clockwise() {
         // Ensure that the simplest contour- a line with an arc, has the correct
         // winding computed
         let line = Line(
@@ -38,7 +39,8 @@ class Parametric2ContourTests: XCTestCase {
         }
     }
 
-    func testWinding_lineAndArc_counterClockwise() {
+    @Test
+    func winding_lineAndArc_counterClockwise() {
         let line = Line(
             start: .init(x: 0.0, y: 0.0),
             end: .init(x: 200.0, y: 0.0),
@@ -64,7 +66,8 @@ class Parametric2ContourTests: XCTestCase {
         }
     }
 
-    func testWinding_singleArc_clockwise() {
+    @Test
+    func winding_singleArc_clockwise() {
         let arc = Arc(
             circleArc: .init(
                 center: .zero,
@@ -85,7 +88,8 @@ class Parametric2ContourTests: XCTestCase {
         }
     }
 
-    func testWinding_singleArc_counterClockwise() {
+    @Test
+    func winding_singleArc_counterClockwise() {
         let arc = Arc(
             circleArc: .init(
                 center: .zero,
@@ -106,7 +110,8 @@ class Parametric2ContourTests: XCTestCase {
         }
     }
 
-    func testContains_lineSegment() {
+    @Test
+    func contains_lineSegment() {
         let polygon = LinePolygon2Parametric.makeHexagon()
         let sut = polygon.allContours()[0]
         let point = Vector2D(x: 0, y: 10)
@@ -120,7 +125,8 @@ class Parametric2ContourTests: XCTestCase {
         }
     }
 
-    func testContains_circleArc() {
+    @Test
+    func contains_circleArc() {
         let circle = Circle2Parametric.makeTestCircle()
         let sut = circle.allContours()[0]
         let point = Vector2D(x: 0, y: 10)
@@ -134,7 +140,8 @@ class Parametric2ContourTests: XCTestCase {
         }
     }
 
-    func testContains_lineSegment_onVertex() {
+    @Test
+    func contains_lineSegment_onVertex() {
         let polygon = LinePolygon2Parametric.makeHexagon()
         let sut = polygon.allContours()[0]
         let point = Vector2D.zero
@@ -148,7 +155,8 @@ class Parametric2ContourTests: XCTestCase {
         }
     }
 
-    func testContains_circleArc_onVertex() {
+    @Test
+    func contains_circleArc_onVertex() {
         let circle = Circle2Parametric.makeTestCircle()
         let sut = circle.allContours()[0]
         let point = Vector2D.zero
@@ -162,7 +170,8 @@ class Parametric2ContourTests: XCTestCase {
         }
     }
 
-    func testContains_circleArc_halfCircles() {
+    @Test
+    func contains_circleArc_halfCircles() {
         let simplexes: [Parametric2GeometrySimplex<Vector2D>] = [
             .circleArc2(
                 .init(center: .zero, radius: 10, startAngle: .pi, sweepAngle: .pi, startPeriod: 0.0, endPeriod: 0.5)

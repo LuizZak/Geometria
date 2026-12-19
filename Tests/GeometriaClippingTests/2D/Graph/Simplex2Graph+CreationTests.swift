@@ -1,10 +1,10 @@
 import Geometria
 import TestCommons
-import XCTest
+import Testing
 
 @testable import GeometriaClipping
 
-class Simplex2Graph_CreationTests: XCTestCase {
+struct Simplex2Graph_CreationTests {
     // TODO: Fix instability of test and assertNodesUnordered
     func xtestFromParametricIntersections() {
         let lhs = LinePolygon2Parametric.makeHexagon()
@@ -25,8 +25,7 @@ extension Simplex2Graph {
     func assertNodesUnordered(
         accuracy: Vector.Scalar,
         _ expected: [Node],
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) {
         assertEqualUnordered(
             nodes,
@@ -34,8 +33,7 @@ extension Simplex2Graph {
             compare: {
                 Node.weakEquality(accuracy: accuracy, $0, $1)
             },
-            file: file,
-            line: line
+            sourceLocation: sourceLocation
         )
     }
 }

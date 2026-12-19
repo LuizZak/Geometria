@@ -1,37 +1,43 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class Vector2TypeTests: XCTestCase {
-    func testScalarCount() {
-        XCTAssertEqual(Vector2D().scalarCount, 2)
+struct Vector2TypeTests {
+    @Test
+    func scalarCount() {
+        #expect(Vector2D().scalarCount == 2)
     }
     
-    func testSubscript_x() {
-        XCTAssertEqual(Vector2D(x: 0, y: 2)[0], 0)
+    @Test
+    func subscript_x() {
+        #expect(Vector2D(x: 0, y: 2)[0] == 0)
     }
     
-    func testSubscript_x_set() {
+    @Test
+    func subscript_x_set() {
         var sut = Vector2D.zero
         
         sut[0] = 2
         
-        XCTAssertEqual(sut, .init(x: 2, y: 0))
+        #expect(sut == .init(x: 2, y: 0))
     }
     
-    func testSubscript_y() {
-        XCTAssertEqual(Vector2D(x: 0, y: 2)[1], 2)
+    @Test
+    func subscript_y() {
+        #expect(Vector2D(x: 0, y: 2)[1] == 2)
     }
     
-    func testSubscript_y_set() {
+    @Test
+    func subscript_y_set() {
         var sut = Vector2D.zero
         
         sut[1] = 2
         
-        XCTAssertEqual(sut, .init(x: 0, y: 2))
+        #expect(sut == .init(x: 0, y: 2))
     }
     
-    func testInitWithVector() {
+    @Test
+    func initWithVector() {
         struct TestVec2: Vector2Type {
             // swiftlint:ignore:next nesting
             typealias TakeDimensions = Vector2D.TakeDimensions
@@ -52,35 +58,41 @@ class Vector2TypeTests: XCTestCase {
         let testVec = TestVec2(x: 1, y: 2)
         let sut = Vector2D(testVec)
         
-        XCTAssertEqual(sut.x, 1)
-        XCTAssertEqual(sut.y, 2)
+        #expect(sut.x == 1)
+        #expect(sut.y == 2)
     }
     
-    func testMinimalComponentIndex() {
-        XCTAssertEqual(Vector2D(x: -1, y: 2).minimalComponentIndex, 0)
-        XCTAssertEqual(Vector2D(x: 1, y: -2).minimalComponentIndex, 1)
+    @Test
+    func minimalComponentIndex() {
+        #expect(Vector2D(x: -1, y: 2).minimalComponentIndex == 0)
+        #expect(Vector2D(x: 1, y: -2).minimalComponentIndex == 1)
     }
     
-    func testMinimalComponentIndex_equalXY() {
-        XCTAssertEqual(Vector2D(x: 1, y: 1).minimalComponentIndex, 1)
+    @Test
+    func minimalComponentIndex_equalXY() {
+        #expect(Vector2D(x: 1, y: 1).minimalComponentIndex == 1)
     }
     
-    func testMaximalComponentIndex() {
-        XCTAssertEqual(Vector2D(x: -1, y: 2).maximalComponentIndex, 1)
-        XCTAssertEqual(Vector2D(x: 1, y: -2).maximalComponentIndex, 0)
+    @Test
+    func maximalComponentIndex() {
+        #expect(Vector2D(x: -1, y: 2).maximalComponentIndex == 1)
+        #expect(Vector2D(x: 1, y: -2).maximalComponentIndex == 0)
     }
     
-    func testMaximalComponentIndex_equalXY() {
-        XCTAssertEqual(Vector2D(x: 1, y: 1).maximalComponentIndex, 1)
+    @Test
+    func maximalComponentIndex_equalXY() {
+        #expect(Vector2D(x: 1, y: 1).maximalComponentIndex == 1)
     }
     
-    func testMinimalComponent() {
-        XCTAssertEqual(Vector2D(x: -1, y: 2).minimalComponent, -1)
-        XCTAssertEqual(Vector2D(x: 1, y: -2).minimalComponent, -2)
+    @Test
+    func minimalComponent() {
+        #expect(Vector2D(x: -1, y: 2).minimalComponent == -1)
+        #expect(Vector2D(x: 1, y: -2).minimalComponent == -2)
     }
     
-    func testMaximalComponent() {
-        XCTAssertEqual(Vector2D(x: -1, y: 2).maximalComponent, 2)
-        XCTAssertEqual(Vector2D(x: 1, y: -2).maximalComponent, 1)
+    @Test
+    func maximalComponent() {
+        #expect(Vector2D(x: -1, y: 2).maximalComponent == 2)
+        #expect(Vector2D(x: 1, y: -2).maximalComponent == 1)
     }
 }

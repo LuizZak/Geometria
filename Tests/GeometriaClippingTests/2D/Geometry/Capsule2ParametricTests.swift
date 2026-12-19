@@ -1,14 +1,15 @@
 import Geometria
 import TestCommons
-import XCTest
+import Testing
 
 @testable import GeometriaClipping
 
-class Capsule2ParametricTests: XCTestCase {
+struct Capsule2ParametricTests {
     typealias Sut = Capsule2Parametric<Vector2D>
     let accuracy: Double = 1e-12
 
-    func testEphemeral() {
+    @Test
+    func ephemeral() {
         let sut = Sut(
             start: .init(x: -150, y: -30),
             startRadius: 60,
@@ -110,7 +111,8 @@ class Capsule2ParametricTests: XCTestCase {
         }
     }
 
-    func testReversed() {
+    @Test
+    func reversed() {
         let sut = Sut(
             start: .init(x: -150, y: -30),
             startRadius: 60,

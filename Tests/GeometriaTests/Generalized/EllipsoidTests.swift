@@ -1,11 +1,13 @@
-import XCTest
+import Foundation
+import Testing
 import Geometria
 import TestCommons
 
-class EllipsoidTests: XCTestCase {
+struct EllipsoidTests {
     typealias Ellipsoid = Ellipse2D
 
-    func testCodable() throws {
+    @Test
+    func codable() throws {
         let sut = Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 5)
         let encoder = JSONEncoder()
         let decoder = JSONDecoder()
@@ -13,83 +15,77 @@ class EllipsoidTests: XCTestCase {
         let data = try encoder.encode(sut)
         let result = try decoder.decode(Ellipsoid.self, from: data)
 
-        XCTAssertEqual(sut, result)
+        #expect(sut == result)
     }
 
-    func testEquals() {
-        XCTAssertEqual(
-            Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 5),
-            Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 5)
-        )
+    @Test
+    func equals() {
+        #expect(Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 5) == Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 5))
     }
 
-    func testUnequals() {
-        XCTAssertNotEqual(Ellipsoid(center: .init(x: 999, y: 2), radiusX: 3, radiusY: 5),
-                          Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 5))
+    @Test
+    func unequals() {
+        #expect(Ellipsoid(center: .init(x: 999, y: 2), radiusX: 3, radiusY: 5) != Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 5))
 
-        XCTAssertNotEqual(Ellipsoid(center: .init(x: 1, y: 999), radiusX: 3, radiusY: 5),
-                          Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 5))
+        #expect(Ellipsoid(center: .init(x: 1, y: 999), radiusX: 3, radiusY: 5) != Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 5))
 
-        XCTAssertNotEqual(Ellipsoid(center: .init(x: 1, y: 2), radiusX: 999, radiusY: 5),
-                          Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 5))
+        #expect(Ellipsoid(center: .init(x: 1, y: 2), radiusX: 999, radiusY: 5) != Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 5))
 
-        XCTAssertNotEqual(Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 999),
-                          Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 5))
+        #expect(Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 999) != Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 5))
     }
 
-    func testHashable() {
-        XCTAssertEqual(Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 5).hashValue,
-                       Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 5).hashValue)
+    @Test
+    func hashable() {
+        #expect(Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 5).hashValue == Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 5).hashValue)
 
-        XCTAssertNotEqual(Ellipsoid(center: .init(x: 999, y: 2), radiusX: 3, radiusY: 5).hashValue,
-                          Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 5).hashValue)
+        #expect(Ellipsoid(center: .init(x: 999, y: 2), radiusX: 3, radiusY: 5).hashValue != Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 5).hashValue)
 
-        XCTAssertNotEqual(Ellipsoid(center: .init(x: 1, y: 999), radiusX: 3, radiusY: 5).hashValue,
-                          Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 5).hashValue)
+        #expect(Ellipsoid(center: .init(x: 1, y: 999), radiusX: 3, radiusY: 5).hashValue != Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 5).hashValue)
 
-        XCTAssertNotEqual(Ellipsoid(center: .init(x: 1, y: 2), radiusX: 999, radiusY: 5).hashValue,
-                          Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 5).hashValue)
+        #expect(Ellipsoid(center: .init(x: 1, y: 2), radiusX: 999, radiusY: 5).hashValue != Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 5).hashValue)
 
-        XCTAssertNotEqual(Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 999).hashValue,
-                          Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 5).hashValue)
+        #expect(Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 999).hashValue != Ellipsoid(center: .init(x: 1, y: 2), radiusX: 3, radiusY: 5).hashValue)
     }
 }
 
 // MARK: BoundableType Conformance
 
 extension EllipsoidTests {
-    func testBounds() {
+    @Test
+    func bounds() {
         let sut = Ellipsoid(center: .init(x: 1, y: 2), radius: .init(x: 3, y: 4))
 
         let result = sut.bounds
 
-        XCTAssertEqual(result.minimum, .init(x: -2, y: -2))
-        XCTAssertEqual(result.maximum, .init(x: 4, y: 6))
+        #expect(result.minimum == .init(x: -2, y: -2))
+        #expect(result.maximum == .init(x: 4, y: 6))
     }
 }
 
 // MARK: Vector: VectorMultiplicative Conformance
 
 extension EllipsoidTests {
-    func testUnit() {
+    @Test
+    func unit() {
         let sut = Ellipsoid.unit
 
-        XCTAssertEqual(sut.center, .zero)
-        XCTAssertEqual(sut.radius, .one)
+        #expect(sut.center == .zero)
+        #expect(sut.radius == .one)
     }
 }
 
 // MARK: Vector: VectorReal Conformance
 
 extension EllipsoidTests {
-    func testContainsVector() {
+    @Test
+    func containsVector() {
         let sut = Ellipsoid(center: .one, radiusX: 1, radiusY: 2)
 
-        XCTAssertTrue(sut.contains(.one))
-        XCTAssertTrue(sut.contains(.init(x: 0, y: 1)))
-        XCTAssertTrue(sut.contains(.init(x: 2, y: 1)))
-        XCTAssertFalse(sut.contains(.zero))
-        XCTAssertFalse(sut.contains(.init(x: 2, y: 2)))
+        #expect(sut.contains(.one))
+        #expect(sut.contains(.init(x: 0, y: 1)))
+        #expect(sut.contains(.init(x: 2, y: 1)))
+        #expect(!sut.contains(.zero))
+        #expect(!sut.contains(.init(x: 2, y: 2)))
     }
 }
 
@@ -99,14 +95,16 @@ extension EllipsoidTests {
 
     // MARK: 2D
 
-    func testIntersectionWith_line_noIntersection() {
+    @Test
+    func intersectionWith_line_noIntersection() {
         let sut = Ellipsoid(center: .init(x: 2, y: 3), radius: .init(x: 5, y: 7))
         let line = Line2D(x1: -20, y1: -20, x2: 20, y2: -20)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_line_tangent_top() {
+    @Test
+    func intersectionWith_line_tangent_top() {
         let sut = Ellipsoid(center: .init(x: 2, y: 3), radius: .init(x: 5, y: 7))
         let line = Line2D(x1: -20, y1: -4, x2: 20, y2: -4)
 
@@ -122,7 +120,8 @@ extension EllipsoidTests {
         )
     }
 
-    func testIntersectionWith_line_tangent_bottom() {
+    @Test
+    func intersectionWith_line_tangent_bottom() {
         let sut = Ellipsoid(center: .init(x: 2, y: 3), radius: .init(x: 5, y: 7))
         let line = Line2D(x1: -20, y1: 10, x2: 20, y2: 10)
 
@@ -138,7 +137,8 @@ extension EllipsoidTests {
         )
     }
 
-    func testIntersectionWith_line_tangent_left() {
+    @Test
+    func intersectionWith_line_tangent_left() {
         let sut = Ellipsoid(center: .init(x: 2, y: 3), radius: .init(x: 5, y: 7))
         let line = Line2D(x1: -3, y1: -20, x2: -3, y2: 20)
 
@@ -154,7 +154,8 @@ extension EllipsoidTests {
         )
     }
 
-    func testIntersectionWith_line_horizontal_fromLeft_acrossCenter() {
+    @Test
+    func intersectionWith_line_horizontal_fromLeft_acrossCenter() {
         let sut = Ellipsoid(center: .init(x: 2, y: 3), radius: .init(x: 5, y: 7))
         let line = Line2D(x1: -20, y1: 3, x2: 20, y2: 3)
 
@@ -175,7 +176,8 @@ extension EllipsoidTests {
         )
     }
 
-    func testIntersectionWith_line_horizontal_fromRight_acrossCenter() {
+    @Test
+    func intersectionWith_line_horizontal_fromRight_acrossCenter() {
         let sut = Ellipsoid(center: .init(x: 2, y: 3), radius: .init(x: 5, y: 7))
         let line = Line2D(x1: 20, y1: 3, x2: -20, y2: 3)
 
@@ -196,7 +198,8 @@ extension EllipsoidTests {
         )
     }
 
-    func testIntersectionWith_line_vertical_fromTop_acrossCenter() {
+    @Test
+    func intersectionWith_line_vertical_fromTop_acrossCenter() {
         let sut = Ellipsoid(center: .init(x: 2, y: 3), radius: .init(x: 5, y: 7))
         let line = Line2D(x1: 2, y1: -20, x2: 2, y2: 20)
 
@@ -217,7 +220,8 @@ extension EllipsoidTests {
         )
     }
 
-    func testIntersectionWith_line_vertical_fromBottom_acrossCenter() {
+    @Test
+    func intersectionWith_line_vertical_fromBottom_acrossCenter() {
         let sut = Ellipsoid(center: .init(x: 2, y: 3), radius: .init(x: 5, y: 7))
         let line = Line2D(x1: 2, y1: 20, x2: 2, y2: -20)
 
@@ -238,7 +242,8 @@ extension EllipsoidTests {
         )
     }
 
-    func testIntersectionWith_lineSegment_across_slanted() {
+    @Test
+    func intersectionWith_lineSegment_across_slanted() {
         let sut = Ellipsoid(center: .init(x: 2, y: 3), radius: .init(x: 2, y: 7))
         let line = LineSegment2D(x1: -2, y1: -3, x2: 8, y2: 12)
 
@@ -259,14 +264,16 @@ extension EllipsoidTests {
         )
     }
 
-    func testIntersectionWith_lineSegment_contained() {
+    @Test
+    func intersectionWith_lineSegment_contained() {
         let sut = Ellipsoid(center: .init(x: 2, y: 3), radius: .init(x: 5, y: 7))
         let line = LineSegment2D(x1: -1, y1: -2, x2: 5, y2: 7)
 
         assertEqual(sut.intersection(with: line), .contained)
     }
 
-    func testIntersectionWith_lineSegment_enter_slanted() {
+    @Test
+    func intersectionWith_lineSegment_enter_slanted() {
         let sut = Ellipsoid(center: .init(x: 2, y: 3), radius: .init(x: 5, y: 7))
         let line = LineSegment2D(x1: -2, y1: -3, x2: 5, y2: 7)
 
@@ -282,7 +289,8 @@ extension EllipsoidTests {
         )
     }
 
-    func testIntersectionWith_lineSegment_enter() {
+    @Test
+    func intersectionWith_lineSegment_enter() {
         let sut = Ellipsoid(center: .init(x: 2, y: 3), radius: .init(x: 5, y: 7))
         let line = LineSegment2D(x1: -10, y1: 3, x2: 2, y2: 3)
 
@@ -298,7 +306,8 @@ extension EllipsoidTests {
         )
     }
 
-    func testIntersectionWith_lineSegment_exit() {
+    @Test
+    func intersectionWith_lineSegment_exit() {
         let sut = Ellipsoid(center: .init(x: 2, y: 3), radius: .init(x: 5, y: 7))
         let line = LineSegment2D(x1: 2, y1: 3, x2: 10, y2: 3)
 
@@ -316,7 +325,8 @@ extension EllipsoidTests {
 
     // MARK: 3D
 
-    func testIntersectionWith3d_lineSegment_enter_slanted() {
+    @Test
+    func intersectionWith3d_lineSegment_enter_slanted() {
         let sut = Ellipse3D(center: .init(x: 2, y: 3, z: 5), radius: .init(x: 7, y: 5, z: 11))
         let line = LineSegment3D(x1: -2, y1: -3, z1: -5, x2: 5, y2: 7, z2: 12)
 

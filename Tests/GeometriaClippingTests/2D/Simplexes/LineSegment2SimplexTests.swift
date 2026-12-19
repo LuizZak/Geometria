@@ -1,13 +1,14 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
 @testable import GeometriaClipping
 
-class LineSegment2SimplexTests: XCTestCase {
+struct LineSegment2SimplexTests {
     typealias Sut = LineSegment2Simplex<Vector2D>
 
-    func testLengthSquared() {
+    @Test
+    func lengthSquared() {
         let sut = Sut(
             lineSegment: .init(
                 start: .init(x: 0.0, y: 0.0),
@@ -17,6 +18,6 @@ class LineSegment2SimplexTests: XCTestCase {
             endPeriod: 1.0
         )
 
-        XCTAssertEqual(sut.lengthSquared, 200.0)
+        #expect(sut.lengthSquared == 200.0)
     }
 }

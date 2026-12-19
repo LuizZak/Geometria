@@ -1,14 +1,14 @@
+import Testing
 import Geometria
 
 extension AssertionWrapperType {
     public func assertEquals<T: Equatable>(
         _ actual: T,
         _ expected: T,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) {
 
-        fixture.assertEquals(actual, expected, file: file, line: line)
+        fixture.assertEquals(actual, expected, sourceLocation: sourceLocation)
 
         if actual != expected {
             visualize()
@@ -17,11 +17,10 @@ extension AssertionWrapperType {
 
     public func assertTrue(
         _ actual: Bool,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) {
 
-        fixture.assertTrue(actual, file: file, line: line)
+        fixture.assertTrue(actual, sourceLocation: sourceLocation)
 
         if actual != true {
             visualize()
@@ -30,11 +29,10 @@ extension AssertionWrapperType {
 
     public func assertFalse(
         _ actual: Bool,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) {
 
-        fixture.assertFalse(actual, file: file, line: line)
+        fixture.assertFalse(actual, sourceLocation: sourceLocation)
 
         if actual != false {
             visualize()
@@ -48,13 +46,12 @@ extension AssertionWrapperType where Value: LineIntersectableType, Value.Vector:
     public func assertIntersections(
         with lineSegment: LineSegment2<Value.Vector>,
         _ expected: LineIntersection<Value.Vector>,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) {
 
         let intersections = value.intersections(with: lineSegment)
 
-        fixture.assertEquals(intersections, expected, file: file, line: line)
+        fixture.assertEquals(intersections, expected, sourceLocation: sourceLocation)
 
         if intersections != expected {
             visualize()
@@ -64,13 +61,12 @@ extension AssertionWrapperType where Value: LineIntersectableType, Value.Vector:
     public func assertIntersections(
         with lineSegment: LineSegment2<Value.Vector>,
         _ expected: LineIntersection<Value.Vector>,
-        file: StaticString = #file,
-        line: UInt = #line
+        sourceLocation: SourceLocation = #_sourceLocation
     ) where Value.Vector: VisualizableGeometricType2 {
 
         let intersections = value.intersections(with: lineSegment)
 
-        fixture.assertEquals(intersections, expected, file: file, line: line)
+        fixture.assertEquals(intersections, expected, sourceLocation: sourceLocation)
 
         if intersections != expected {
             fixture.add(lineSegment)

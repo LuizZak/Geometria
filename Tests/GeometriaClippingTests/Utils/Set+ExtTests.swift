@@ -1,22 +1,25 @@
-import XCTest
+import Testing
 import TestCommons
 
 @testable import GeometriaClipping
 
-class Set_ExtTests: XCTestCase {
-    func testMinimized_emptySet() {
+struct Set_ExtTests {
+    @Test
+    func minimized_emptySet() {
         let sut: Set<Set<Int>> = []
 
-        XCTAssertTrue(sut.minimized().isEmpty)
+        #expect(sut.minimized().isEmpty)
     }
 
-    func testMinimized_setOfEmptySets() {
+    @Test
+    func minimized_setOfEmptySets() {
         let sut: Set<Set<Int>> = [[], [], []]
 
-        XCTAssertEqual(sut.minimized(), [[]])
+        #expect(sut.minimized() == [[]])
     }
 
-    func testMinimized_fullyDisjoint() {
+    @Test
+    func minimized_fullyDisjoint() {
         let sut: Set<Set<Int>> = [[0, 1, 2], [3, 4], [5, 6]]
 
         assertEqualUnordered(
@@ -26,7 +29,8 @@ class Set_ExtTests: XCTestCase {
         )
     }
 
-    func testMinimized_partiallyDisjoint() {
+    @Test
+    func minimized_partiallyDisjoint() {
         let sut: Set<Set<Int>> = [[0, 1, 2], [2, 3, 4], [5, 6]]
 
         assertEqualUnordered(
@@ -36,7 +40,8 @@ class Set_ExtTests: XCTestCase {
         )
     }
 
-    func testMinimized_common_across_2() {
+    @Test
+    func minimized_common_across_2() {
         let sut: Set<Set<Int>> = [[0, 1, 2], [2, 3, 4]]
 
         assertEqualUnordered(
@@ -46,7 +51,8 @@ class Set_ExtTests: XCTestCase {
         )
     }
 
-    func testMinimized_common_across_3() {
+    @Test
+    func minimized_common_across_3() {
         let sut: Set<Set<Int>> = [[0, 1, 2], [2, 3, 4], [4, 5, 6]]
 
         assertEqualUnordered(
@@ -56,7 +62,8 @@ class Set_ExtTests: XCTestCase {
         )
     }
 
-    func testMinimized_common_across_3_skip_one() {
+    @Test
+    func minimized_common_across_3_skip_one() {
         let sut: Set<Set<Int>> = [[0, 1, 2], [2, 3, 4], [5, 6, 0]]
 
         assertEqualUnordered(
@@ -66,7 +73,8 @@ class Set_ExtTests: XCTestCase {
         )
     }
 
-    func testMinimized_common_across_many() {
+    @Test
+    func minimized_common_across_many() {
         let sut: Set<Set<Int>> = [[0, 1], [1, 2], [2, 3], [2, 3, 4], [5, 6], [6, 0]]
 
         assertEqualUnordered(

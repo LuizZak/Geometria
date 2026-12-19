@@ -1,8 +1,8 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class Triangle3Tests: XCTestCase {
+struct Triangle3Tests {
     typealias Vector = Vector3D
     typealias Triangle = Triangle3<Vector>
 }
@@ -10,7 +10,8 @@ class Triangle3Tests: XCTestCase {
 // MARK: PlaneType Conformance
 
 extension Triangle3Tests {
-    func testNormal_onPlaneXY() {
+    @Test
+    func normal_onPlaneXY() {
         let sut = Triangle(
             a: .init(x: 0, y: 0, z: 0),
             b: .init(x: 0, y: 1, z: 0),
@@ -19,10 +20,11 @@ extension Triangle3Tests {
         
         let result = sut.normal
         
-        XCTAssertEqual(result, -.unitZ)
+        #expect(result == -.unitZ)
     }
     
-    func testNormal_onPlaneXY_counterClockwise() {
+    @Test
+    func normal_onPlaneXY_counterClockwise() {
         let sut = Triangle(
             a: .init(x: 0, y: 0, z: 0),
             b: .init(x: 1, y: 0, z: 0),
@@ -31,10 +33,11 @@ extension Triangle3Tests {
         
         let result = sut.normal
         
-        XCTAssertEqual(result, .unitZ)
+        #expect(result == .unitZ)
     }
     
-    func testNormal_slanted() {
+    @Test
+    func normal_slanted() {
         let sut = Triangle(
             a: .init(x: 0, y: 0, z: 0),
             b: .init(x: 0, y: 1, z: 1),
@@ -43,10 +46,11 @@ extension Triangle3Tests {
         
         let result = sut.normal
         
-        XCTAssertEqual(result, .init(x: 0.0, y: 0.7071067811865475, z: -0.7071067811865475))
+        #expect(result == .init(x: 0.0, y: 0.7071067811865475, z: -0.7071067811865475))
     }
     
-    func testNormal_colinear() {
+    @Test
+    func normal_colinear() {
         let sut = Triangle(
             a: .init(x: 0, y: 0, z: 0),
             b: .init(x: 1, y: 1, z: 1),
@@ -55,18 +59,20 @@ extension Triangle3Tests {
         
         let result = sut.normal
         
-        XCTAssertEqual(result, .zero)
+        #expect(result == .zero)
     }
     
-    func testNormal_zero() {
+    @Test
+    func normal_zero() {
         let sut = Triangle(a: .zero, b: .zero, c: .zero)
         
         let result = sut.normal
         
-        XCTAssertEqual(result, .zero)
+        #expect(result == .zero)
     }
     
-    func testAsPlane_onPlaneXY() {
+    @Test
+    func asPlane_onPlaneXY() {
         let sut = Triangle(
             a: .init(x: 0, y: 0, z: 0),
             b: .init(x: 0, y: 1, z: 0),
@@ -75,11 +81,12 @@ extension Triangle3Tests {
         
         let result = sut.asPlane
         
-        XCTAssertEqual(result.point, sut.a)
-        XCTAssertEqual(result.normal, -.unitZ)
+        #expect(result.point == sut.a)
+        #expect(result.normal == -.unitZ)
     }
     
-    func testAsPlane_onPlaneXY_counterClockwise() {
+    @Test
+    func asPlane_onPlaneXY_counterClockwise() {
         let sut = Triangle(
             a: .init(x: 0, y: 0, z: 0),
             b: .init(x: 1, y: 0, z: 0),
@@ -88,11 +95,12 @@ extension Triangle3Tests {
         
         let result = sut.asPlane
         
-        XCTAssertEqual(result.point, sut.a)
-        XCTAssertEqual(result.normal, .unitZ)
+        #expect(result.point == sut.a)
+        #expect(result.normal == .unitZ)
     }
     
-    func testAsPlane_slanted() {
+    @Test
+    func asPlane_slanted() {
         let sut = Triangle(
             a: .init(x: 0, y: 0, z: 0),
             b: .init(x: 0, y: 1, z: 1),
@@ -101,11 +109,12 @@ extension Triangle3Tests {
         
         let result = sut.asPlane
         
-        XCTAssertEqual(result.point, sut.a)
-        XCTAssertEqual(result.normal, .init(x: 0.0, y: 0.7071067811865476, z: -0.7071067811865476))
+        #expect(result.point == sut.a)
+        #expect(result.normal == .init(x: 0.0, y: 0.7071067811865476, z: -0.7071067811865476))
     }
     
-    func testAsPlane_colinear() {
+    @Test
+    func asPlane_colinear() {
         let sut = Triangle(
             a: .init(x: 0, y: 0, z: 0),
             b: .init(x: 1, y: 1, z: 1),
@@ -114,24 +123,26 @@ extension Triangle3Tests {
         
         let result = sut.asPlane
         
-        XCTAssertEqual(result.point, sut.a)
-        XCTAssertEqual(result.normal, .zero)
+        #expect(result.point == sut.a)
+        #expect(result.normal == .zero)
     }
     
-    func testAsPlane_zero() {
+    @Test
+    func asPlane_zero() {
         let sut = Triangle(a: .zero, b: .zero, c: .zero)
         
         let result = sut.asPlane
         
-        XCTAssertEqual(result.point, .zero)
-        XCTAssertEqual(result.normal, .zero)
+        #expect(result.point == .zero)
+        #expect(result.normal == .zero)
     }
 }
 
 // MARK: - LineIntersectablePlaneType Conformance
 
 extension Triangle3Tests {
-    func testUnclampedNormalMagnitudeForIntersection_line_withinTriangleBounds() {
+    @Test
+    func unclampedNormalMagnitudeForIntersection_line_withinTriangleBounds() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y: 100, z:   0),
@@ -141,10 +152,11 @@ extension Triangle3Tests {
         
         let result = sut.unclampedNormalMagnitudeForIntersection(with: line)
         
-        XCTAssertEqual(result, 50.0)
+        #expect(result == 50.0)
     }
     
-    func testUnclampedNormalMagnitudeForIntersection_line_outsideTriangleBounds1() {
+    @Test
+    func unclampedNormalMagnitudeForIntersection_line_outsideTriangleBounds1() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y: 100, z:   0),
@@ -154,10 +166,11 @@ extension Triangle3Tests {
         
         let result = sut.unclampedNormalMagnitudeForIntersection(with: line)
         
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
     
-    func testUnclampedNormalMagnitudeForIntersection_line_outsideTriangleBounds2() {
+    @Test
+    func unclampedNormalMagnitudeForIntersection_line_outsideTriangleBounds2() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y: 100, z:   0),
@@ -167,10 +180,11 @@ extension Triangle3Tests {
         
         let result = sut.unclampedNormalMagnitudeForIntersection(with: line)
         
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
     
-    func testUnclampedNormalMagnitudeForIntersection_line_outsideTriangleBounds3() {
+    @Test
+    func unclampedNormalMagnitudeForIntersection_line_outsideTriangleBounds3() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y: 100, z:   0),
@@ -180,10 +194,11 @@ extension Triangle3Tests {
         
         let result = sut.unclampedNormalMagnitudeForIntersection(with: line)
         
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
     
-    func testUnclampedNormalMagnitudeForIntersection_line_parallel() {
+    @Test
+    func unclampedNormalMagnitudeForIntersection_line_parallel() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y: 100, z:   0),
@@ -193,10 +208,11 @@ extension Triangle3Tests {
         
         let result = sut.unclampedNormalMagnitudeForIntersection(with: line)
         
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
     
-    func testIntersectionWith_line_withinTriangleBounds() {
+    @Test
+    func intersectionWith_line_withinTriangleBounds() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y: 100, z:   0),
@@ -206,10 +222,11 @@ extension Triangle3Tests {
         
         let result = sut.intersection(with: line)
         
-        XCTAssertEqual(result, .init(x: 50.0, y: 50.0, z: 25.0))
+        #expect(result == .init(x: 50.0, y: 50.0, z: 25.0))
     }
     
-    func testIntersectionWith_line_outsideTriangleBounds() {
+    @Test
+    func intersectionWith_line_outsideTriangleBounds() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y: 100, z:   0),
@@ -219,10 +236,11 @@ extension Triangle3Tests {
         
         let result = sut.intersection(with: line)
         
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
     
-    func testIntersectionWith_line_outsideTriangleBounds_pastAPoint() {
+    @Test
+    func intersectionWith_line_outsideTriangleBounds_pastAPoint() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y:   0, z: 0),
@@ -232,10 +250,11 @@ extension Triangle3Tests {
         
         let result = sut.intersection(with: line)
         
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
     
-    func testIntersectionWith_line_outsideTriangleBounds_pastBPoint() {
+    @Test
+    func intersectionWith_line_outsideTriangleBounds_pastBPoint() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y:   0, z: 0),
@@ -245,10 +264,11 @@ extension Triangle3Tests {
         
         let result = sut.intersection(with: line)
         
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
     
-    func testIntersectionWith_line_outsideTriangleBounds_pastCPoint() {
+    @Test
+    func intersectionWith_line_outsideTriangleBounds_pastCPoint() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y:   0, z: 0),
@@ -258,10 +278,11 @@ extension Triangle3Tests {
         
         let result = sut.intersection(with: line)
         
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
     
-    func testIntersectionWith_line_outsideTriangleBounds_pastAEdge() {
+    @Test
+    func intersectionWith_line_outsideTriangleBounds_pastAEdge() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y:   0, z: 0),
@@ -271,10 +292,11 @@ extension Triangle3Tests {
         
         let result = sut.intersection(with: line)
         
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
     
-    func testIntersectionWith_line_outsideTriangleBounds_pastBEdge() {
+    @Test
+    func intersectionWith_line_outsideTriangleBounds_pastBEdge() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y:   0, z: 0),
@@ -284,10 +306,11 @@ extension Triangle3Tests {
         
         let result = sut.intersection(with: line)
         
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
     
-    func testIntersectionWith_line_outsideTriangleBounds_pastCEdge() {
+    @Test
+    func intersectionWith_line_outsideTriangleBounds_pastCEdge() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y:   0, z: 0),
@@ -297,10 +320,11 @@ extension Triangle3Tests {
         
         let result = sut.intersection(with: line)
         
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
     
-    func testIntersectionWith_line_parallel() {
+    @Test
+    func intersectionWith_line_parallel() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y: 100, z:   0),
@@ -310,10 +334,11 @@ extension Triangle3Tests {
         
         let result = sut.intersection(with: line)
         
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
     
-    func testIntersectionWith_ray_afterEndOfLine() {
+    @Test
+    func intersectionWith_ray_afterEndOfLine() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y: 100, z:   0),
@@ -323,10 +348,11 @@ extension Triangle3Tests {
         
         let result = sut.intersection(with: line)
         
-        XCTAssertEqual(result, .init(x: 50.0, y: 50.0, z: 25.0))
+        #expect(result == .init(x: 50.0, y: 50.0, z: 25.0))
     }
     
-    func testIntersectionWith_ray_beforeStartOfLine() {
+    @Test
+    func intersectionWith_ray_beforeStartOfLine() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y: 100, z:   0),
@@ -336,10 +362,11 @@ extension Triangle3Tests {
         
         let result = sut.intersection(with: line)
         
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
     
-    func testIntersectionWith_lineSegment_afterEndOfLine() {
+    @Test
+    func intersectionWith_lineSegment_afterEndOfLine() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y: 100, z:   0),
@@ -349,10 +376,11 @@ extension Triangle3Tests {
         
         let result = sut.intersection(with: line)
         
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
     
-    func testMollerTrumboreIntersectWith_line_withinTriangleBounds() throws {
+    @Test
+    func mollerTrumboreIntersectWith_line_withinTriangleBounds() throws {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y: 100, z:   0),
@@ -360,16 +388,17 @@ extension Triangle3Tests {
         )
         let line = Line3D(x1: 50, y1: 0, z1: 25, x2: 50, y2: 5, z2: 25)
         
-        let result = try XCTUnwrap(sut.mollerTrumboreIntersect(with: line))
+        let result = try #require(sut.mollerTrumboreIntersect(with: line))
         
-        XCTAssertEqual(result.lineMagnitude, 10.0)
-        XCTAssertEqual(result.1.wa, 0.50)
-        XCTAssertEqual(result.1.wb, 0.25)
-        XCTAssertEqual(result.1.wc, 0.25)
-        XCTAssertEqual(sut.projectToWorld(result.1), .init(x: 50.0, y: 50.0, z: 25.0))
+        #expect(result.lineMagnitude == 10.0)
+        #expect(result.1.wa == 0.50)
+        #expect(result.1.wb == 0.25)
+        #expect(result.1.wc == 0.25)
+        #expect(sut.projectToWorld(result.1) == .init(x: 50.0, y: 50.0, z: 25.0))
     }
     
-    func testMollerTrumboreIntersectWith_line_outsideTriangleBounds() {
+    @Test
+    func mollerTrumboreIntersectWith_line_outsideTriangleBounds() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y: 100, z:   0),
@@ -379,10 +408,11 @@ extension Triangle3Tests {
         
         let result = sut.mollerTrumboreIntersect(with: line)
         
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
     
-    func testMollerTrumboreIntersectWith_line_outsideTriangleBounds_pastAPoint() {
+    @Test
+    func mollerTrumboreIntersectWith_line_outsideTriangleBounds_pastAPoint() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y:   0, z: 0),
@@ -392,10 +422,11 @@ extension Triangle3Tests {
         
         let result = sut.mollerTrumboreIntersect(with: line)
         
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
     
-    func testMollerTrumboreIntersectWith_line_outsideTriangleBounds_pastBPoint() {
+    @Test
+    func mollerTrumboreIntersectWith_line_outsideTriangleBounds_pastBPoint() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y:   0, z: 0),
@@ -405,10 +436,11 @@ extension Triangle3Tests {
         
         let result = sut.mollerTrumboreIntersect(with: line)
         
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
     
-    func testMollerTrumboreIntersectWith_line_outsideTriangleBounds_pastCPoint() {
+    @Test
+    func mollerTrumboreIntersectWith_line_outsideTriangleBounds_pastCPoint() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y:   0, z: 0),
@@ -418,10 +450,11 @@ extension Triangle3Tests {
         
         let result = sut.mollerTrumboreIntersect(with: line)
         
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
     
-    func testMollerTrumboreIntersectWith_line_outsideTriangleBounds_pastAEdge() {
+    @Test
+    func mollerTrumboreIntersectWith_line_outsideTriangleBounds_pastAEdge() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y:   0, z: 0),
@@ -431,10 +464,11 @@ extension Triangle3Tests {
         
         let result = sut.mollerTrumboreIntersect(with: line)
         
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
     
-    func testMollerTrumboreIntersectWith_line_outsideTriangleBounds_pastBEdge() {
+    @Test
+    func mollerTrumboreIntersectWith_line_outsideTriangleBounds_pastBEdge() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y:   0, z: 0),
@@ -444,10 +478,11 @@ extension Triangle3Tests {
         
         let result = sut.mollerTrumboreIntersect(with: line)
         
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
     
-    func testMollerTrumboreIntersectWith_line_outsideTriangleBounds_pastCEdge() {
+    @Test
+    func mollerTrumboreIntersectWith_line_outsideTriangleBounds_pastCEdge() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y:   0, z: 0),
@@ -457,10 +492,11 @@ extension Triangle3Tests {
         
         let result = sut.mollerTrumboreIntersect(with: line)
         
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
     
-    func testMollerTrumboreIntersectWith_line_parallel() {
+    @Test
+    func mollerTrumboreIntersectWith_line_parallel() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y: 100, z:   0),
@@ -470,10 +506,11 @@ extension Triangle3Tests {
         
         let result = sut.mollerTrumboreIntersect(with: line)
         
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
     
-    func testMollerTrumboreIntersectWith_ray_afterEndOfLine() throws {
+    @Test
+    func mollerTrumboreIntersectWith_ray_afterEndOfLine() throws {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y: 100, z:   0),
@@ -481,16 +518,17 @@ extension Triangle3Tests {
         )
         let line = Ray3D(x1: 50, y1: 0, z1: 25, x2: 50, y2: 1, z2: 25)
         
-        let result = try XCTUnwrap(sut.mollerTrumboreIntersect(with: line))
+        let result = try #require(sut.mollerTrumboreIntersect(with: line))
         
-        XCTAssertEqual(result.lineMagnitude, 50.0)
-        XCTAssertEqual(result.1.wa, 0.50)
-        XCTAssertEqual(result.1.wb, 0.25)
-        XCTAssertEqual(result.1.wc, 0.25)
-        XCTAssertEqual(sut.projectToWorld(result.1), .init(x: 50.0, y: 50.0, z: 25.0))
+        #expect(result.lineMagnitude == 50.0)
+        #expect(result.1.wa == 0.50)
+        #expect(result.1.wb == 0.25)
+        #expect(result.1.wc == 0.25)
+        #expect(sut.projectToWorld(result.1) == .init(x: 50.0, y: 50.0, z: 25.0))
     }
     
-    func testMollerTrumboreIntersectWith_ray_beforeStartOfLine() {
+    @Test
+    func mollerTrumboreIntersectWith_ray_beforeStartOfLine() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y: 100, z:   0),
@@ -500,10 +538,11 @@ extension Triangle3Tests {
         
         let result = sut.mollerTrumboreIntersect(with: line)
         
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
     
-    func testMollerTrumboreIntersectWith_lineSegment_afterEndOfLine() {
+    @Test
+    func mollerTrumboreIntersectWith_lineSegment_afterEndOfLine() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y: 100, z:   0),
@@ -513,10 +552,11 @@ extension Triangle3Tests {
         
         let result = sut.mollerTrumboreIntersect(with: line)
         
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
     
-    func testToBarycentricXYZ() {
+    @Test
+    func toBarycentricXYZ() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y: 100, z:   0),
@@ -525,12 +565,13 @@ extension Triangle3Tests {
         
         let result = sut.toBarycentric(x: 20, y: 20, z: 20)
         
-        XCTAssertEqual(result.wa, 0.8)
-        XCTAssertEqual(result.wb, 0.0)
-        XCTAssertEqual(result.wc, 0.19999999999999996)
+        #expect(result.wa == 0.8)
+        #expect(result.wb == 0.0)
+        #expect(result.wc == 0.19999999999999996)
     }
     
-    func testToBarycentric_aPoint() {
+    @Test
+    func toBarycentric_aPoint() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y: 100, z:   0),
@@ -540,12 +581,13 @@ extension Triangle3Tests {
         
         let result = sut.toBarycentric(point)
         
-        XCTAssertEqual(result.wa, 1.0)
-        XCTAssertEqual(result.wb, 0.0)
-        XCTAssertEqual(result.wc, 0.0)
+        #expect(result.wa == 1.0)
+        #expect(result.wb == 0.0)
+        #expect(result.wc == 0.0)
     }
     
-    func testToBarycentric_bPoint() {
+    @Test
+    func toBarycentric_bPoint() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y: 100, z:   0),
@@ -555,12 +597,13 @@ extension Triangle3Tests {
         
         let result = sut.toBarycentric(point)
         
-        XCTAssertEqual(result.wa, 0.0)
-        XCTAssertEqual(result.wb, 1.0)
-        XCTAssertEqual(result.wc, 0.0)
+        #expect(result.wa == 0.0)
+        #expect(result.wb == 1.0)
+        #expect(result.wc == 0.0)
     }
     
-    func testToBarycentric_cPoint() {
+    @Test
+    func toBarycentric_cPoint() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y: 100, z:   0),
@@ -570,12 +613,13 @@ extension Triangle3Tests {
         
         let result = sut.toBarycentric(point)
         
-        XCTAssertEqual(result.wa, 0.0)
-        XCTAssertEqual(result.wb, 0.0)
-        XCTAssertEqual(result.wc, 1.0)
+        #expect(result.wa == 0.0)
+        #expect(result.wb == 0.0)
+        #expect(result.wc == 1.0)
     }
     
-    func testToBarycentric_center() {
+    @Test
+    func toBarycentric_center() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y: 100, z:   0),
@@ -585,12 +629,13 @@ extension Triangle3Tests {
         
         let result = sut.toBarycentric(point)
         
-        XCTAssertEqual(result.wa, 0.3333333333333333)
-        XCTAssertEqual(result.wb, 0.3333333333333333)
-        XCTAssertEqual(result.wc, 0.3333333333333334)
+        #expect(result.wa == 0.3333333333333333)
+        #expect(result.wb == 0.3333333333333333)
+        #expect(result.wc == 0.3333333333333334)
     }
     
-    func testToBarycentric_extrapolated() {
+    @Test
+    func toBarycentric_extrapolated() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y: 100, z:   0),
@@ -600,12 +645,13 @@ extension Triangle3Tests {
         
         let result = sut.toBarycentric(point)
         
-        XCTAssertEqual(result.wa, -1.0)
-        XCTAssertEqual(result.wb, 0.0)
-        XCTAssertEqual(result.wc, 2.0)
+        #expect(result.wa == -1.0)
+        #expect(result.wb == 0.0)
+        #expect(result.wc == 2.0)
     }
     
-    func testToBarycentric_extrapolated_reversedTriangle() {
+    @Test
+    func toBarycentric_extrapolated_reversedTriangle() {
         let sut = Triangle(
             a: .zero,
             b: .init(x: 100, y: 100, z: 100),
@@ -615,16 +661,17 @@ extension Triangle3Tests {
         
         let result = sut.toBarycentric(point)
         
-        XCTAssertEqual(result.wa, -1.0)
-        XCTAssertEqual(result.wb, 2.0)
-        XCTAssertEqual(result.wc, 0.0)
+        #expect(result.wa == -1.0)
+        #expect(result.wb == 2.0)
+        #expect(result.wc == 0.0)
     }
 }
 
 // MARK: SignedDistanceMeasurableType Conformance
 
 extension Triangle3Tests {
-    func testSignedDistanceTo_pointOnTriangle() {
+    @Test
+    func signedDistanceTo_pointOnTriangle() {
         let sut = Triangle(
             a: .init(x:   0, y:   0, z: 0),
             b: .init(x: 100, y:   0, z: 0),
@@ -634,10 +681,11 @@ extension Triangle3Tests {
         
         let result = sut.signedDistance(to: point)
         
-        XCTAssertEqual(result, 0.0)
+        #expect(result == 0.0)
     }
     
-    func testSignedDistanceTo_pointAlongCenter() {
+    @Test
+    func signedDistanceTo_pointAlongCenter() {
         let sut = Triangle(
             a: .init(x:   0, y:   0, z: 0),
             b: .init(x: 100, y:   0, z: 0),
@@ -647,10 +695,11 @@ extension Triangle3Tests {
         
         let result = sut.signedDistance(to: point)
         
-        XCTAssertEqual(result, 10)
+        #expect(result == 10)
     }
     
-    func testSignedDistanceTo_pointOffCenter() {
+    @Test
+    func signedDistanceTo_pointOffCenter() {
         let sut = Triangle(
             a: .init(x:   0, y:   0, z: 0),
             b: .init(x: 100, y:   0, z: 0),
@@ -660,10 +709,11 @@ extension Triangle3Tests {
         
         let result = sut.signedDistance(to: point)
         
-        XCTAssertEqual(result, 10)
+        #expect(result == 10)
     }
     
-    func testSignedDistanceTo_pointOffBounds_pastEdgeA() {
+    @Test
+    func signedDistanceTo_pointOffBounds_pastEdgeA() {
         let sut = Triangle(
             a: .init(x:   0, y:   0, z: 0),
             b: .init(x: 100, y:   0, z: 0),
@@ -673,10 +723,11 @@ extension Triangle3Tests {
         
         let result = sut.signedDistance(to: point)
         
-        XCTAssertEqual(result, 71.4142842854285)
+        #expect(result == 71.4142842854285)
     }
     
-    func testSignedDistanceTo_pointOffBounds_pastEdgeB() {
+    @Test
+    func signedDistanceTo_pointOffBounds_pastEdgeB() {
         let sut = Triangle(
             a: .init(x:   0, y:   0, z: 0),
             b: .init(x: 100, y:   0, z: 0),
@@ -686,10 +737,11 @@ extension Triangle3Tests {
         
         let result = sut.signedDistance(to: point)
         
-        XCTAssertEqual(result, 14.142135623730951)
+        #expect(result == 14.142135623730951)
     }
     
-    func testSignedDistanceTo_pointOffBounds_pastEdgeC() {
+    @Test
+    func signedDistanceTo_pointOffBounds_pastEdgeC() {
         let sut = Triangle(
             a: .init(x:   0, y:   0, z: 0),
             b: .init(x: 100, y:   0, z: 0),
@@ -699,6 +751,6 @@ extension Triangle3Tests {
         
         let result = sut.signedDistance(to: point)
         
-        XCTAssertEqual(result, 14.142135623730951)
+        #expect(result == 14.142135623730951)
     }
 }

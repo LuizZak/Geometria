@@ -1,16 +1,17 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class Cube3Tests: XCTestCase {
+struct Cube3Tests {
     typealias Cube = Cube3D
     
-    func testInitWithXYSideLength() {
+    @Test
+    func initWithXYSideLength() {
         let sut = Cube(x: 1, y: 2, z: 3, sideLength: 4)
         
-        XCTAssertEqual(sut.location.x, 1)
-        XCTAssertEqual(sut.location.y, 2)
-        XCTAssertEqual(sut.location.z, 3)
-        XCTAssertEqual(sut.sideLength, 4)
+        #expect(sut.location.x == 1)
+        #expect(sut.location.y == 2)
+        #expect(sut.location.z == 3)
+        #expect(sut.sideLength == 4)
     }
 }

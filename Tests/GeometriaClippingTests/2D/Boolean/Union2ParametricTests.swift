@@ -1,13 +1,14 @@
 import Geometria
 import TestCommons
-import XCTest
+import Testing
 
 @testable import GeometriaClipping
 
-class Union2ParametricTests: XCTestCase {
+struct Union2ParametricTests {
     let accuracy: Double = 1e-12
 
-    func testUnion_vennDiagram() {
+    @Test
+    func union_vennDiagram() {
         let lhs = Circle2Parametric.makeTestCircle(center: .init(x: -90, y: 0), radius: 200)
         let rhs = Circle2Parametric.makeTestCircle(center: .init(x:  90, y: 0), radius: 200)
         let sut = Union2Parametric(lhs, rhs, tolerance: accuracy)
@@ -24,7 +25,8 @@ class Union2ParametricTests: XCTestCase {
         }
     }
 
-    func testUnion_emptyContours() {
+    @Test
+    func union_emptyContours() {
         let contour1 = Parametric2Contour<Vector2D>(simplexes: [])
         let contour2 = Parametric2Contour<Vector2D>(simplexes: [])
         let sut = Union2Parametric(contours: [contour1, contour2], tolerance: accuracy)
@@ -39,7 +41,8 @@ class Union2ParametricTests: XCTestCase {
         }
     }
 
-    func testUnion_lhsContainsRhs() {
+    @Test
+    func union_lhsContainsRhs() {
         let lhs = Circle2Parametric.makeTestCircle(radius: 100.0)
         let rhs = Circle2Parametric.makeTestCircle(radius: 80.0)
         let sut = Union2Parametric(lhs, rhs, tolerance: accuracy)
@@ -53,7 +56,8 @@ class Union2ParametricTests: XCTestCase {
         }
     }
 
-    func testUnion_rhsContainsLhs() {
+    @Test
+    func union_rhsContainsLhs() {
         let lhs = Circle2Parametric.makeTestCircle(radius: 80.0)
         let rhs = Circle2Parametric.makeTestCircle(radius: 100.0)
         let sut = Union2Parametric(lhs, rhs, tolerance: accuracy)
@@ -67,7 +71,8 @@ class Union2ParametricTests: XCTestCase {
         }
     }
 
-    func testUnion_noIntersectionOrContainment() {
+    @Test
+    func union_noIntersectionOrContainment() {
         let lhs = Circle2Parametric.makeTestCircle(center: .init(x: -100, y: 0), radius: 50.0)
         let rhs = Circle2Parametric.makeTestCircle(center: .init(x: 100, y: 0), radius: 50.0)
         let sut = Union2Parametric(lhs, rhs, tolerance: accuracy)
@@ -81,7 +86,8 @@ class Union2ParametricTests: XCTestCase {
         }
     }
 
-    func testUnion_lines_lines() {
+    @Test
+    func union_lines_lines() {
         let lhs = LinePolygon2Parametric.makeStar()
         let rhs = LinePolygon2Parametric.makeHexagon(radius: 80.0)
         let sut = Union2Parametric(lhs, rhs, tolerance: accuracy)
@@ -95,7 +101,8 @@ class Union2ParametricTests: XCTestCase {
         }
     }
 
-    func testUnion_lines_arcs() {
+    @Test
+    func union_lines_arcs() {
         let lhs = LinePolygon2Parametric.makeHexagon()
         let rhs = Circle2Parametric.makeTestCircle(radius: 95)
 
@@ -110,7 +117,8 @@ class Union2ParametricTests: XCTestCase {
         }
     }
 
-    func testUnion_arcsArcs() {
+    @Test
+    func union_arcsArcs() {
         let lhs = Circle2Parametric.makeTestCircle(center: .init(x: -25.0, y: 5.0), radius: 115)
         let rhs = Circle2Parametric.makeTestCircle(center: .init(x: 25.0, y: -5.0), radius: 85)
 
@@ -125,7 +133,8 @@ class Union2ParametricTests: XCTestCase {
         }
     }
 
-    func testUnion_concaveShape() {
+    @Test
+    func union_concaveShape() {
         let lhs = LinePolygon2Parametric.makeCShape()
         let rhs = LinePolygon2Parametric.makeRectangle(width: 10, height: 120)
         let sut = Union2Parametric(lhs, rhs, tolerance: accuracy)
@@ -139,7 +148,8 @@ class Union2ParametricTests: XCTestCase {
         }
     }
 
-    func testUnion_intersectionOnStartPeriod() {
+    @Test
+    func union_intersectionOnStartPeriod() {
         let lhs = Circle2Parametric.makeTestCircle()
         let rhs = LinePolygon2Parametric.makeRectangle(
             width: 220,
@@ -157,7 +167,8 @@ class Union2ParametricTests: XCTestCase {
         }
     }
 
-    func testUnion_intersectionOnStartPeriod_2() {
+    @Test
+    func union_intersectionOnStartPeriod_2() {
         let lhs = Circle2Parametric.makeTestCircle()
         let rhs = LinePolygon2Parametric.makeRectangle(
             width: 220,
@@ -175,7 +186,8 @@ class Union2ParametricTests: XCTestCase {
         }
     }
 
-    func testUnion_intersectionOnStartPeriod_3() {
+    @Test
+    func union_intersectionOnStartPeriod_3() {
         let lhs = Circle2Parametric.makeTestCircle()
         let rhs = LinePolygon2Parametric.makeRectangle(
             width: 220,
@@ -193,7 +205,8 @@ class Union2ParametricTests: XCTestCase {
         }
     }
 
-    func testUnion_rhsOccludesLhsHole() {
+    @Test
+    func union_rhsOccludesLhsHole() {
         let radius: Double = 50.0
         let circles = [
             Circle2Parametric.makeTestCircle(center: .init(x: 0, y: 55), radius: radius),
@@ -218,7 +231,8 @@ class Union2ParametricTests: XCTestCase {
         }
     }
 
-    func testUnion_lhsOccludesRhsHole() {
+    @Test
+    func union_lhsOccludesRhsHole() {
         let lhs = Circle2Parametric.makeTestCircle(radius: 90.0)
         let rhs1 = Circle2Parametric.makeTestCircle(radius: 100.0)
         let rhs2 = Circle2Parametric.makeTestCircle(radius: 80.0)
@@ -234,7 +248,8 @@ class Union2ParametricTests: XCTestCase {
         }
     }
 
-    func testUnion_lhsIntersectsRhsHole() {
+    @Test
+    func union_lhsIntersectsRhsHole() {
         let lhs = Circle2Parametric.makeTestCircle(center: .init(x: -25, y: 30), radius: 90.0)
         let rhs1 = Circle2Parametric.makeTestCircle(radius: 100.0)
         let rhs2 = Circle2Parametric.makeTestCircle(radius: 80.0)
@@ -250,7 +265,8 @@ class Union2ParametricTests: XCTestCase {
         }
     }
 
-    func testUnion_rhsIntersectsLhsHole() {
+    @Test
+    func union_rhsIntersectsLhsHole() {
         let lhs1 = Circle2Parametric.makeTestCircle(radius: 100.0)
         let lhs2 = Circle2Parametric.makeTestCircle(radius: 80.0)
         let lhs = Compound2Parametric(contours: Subtraction2Parametric(lhs1, lhs2).allContours())
@@ -266,7 +282,8 @@ class Union2ParametricTests: XCTestCase {
         }
     }
 
-    func testUnion_interference_containment_edge_sameDirection() {
+    @Test
+    func union_interference_containment_edge_sameDirection() {
         // •>-----•
         // |      •---•
         // |  1   v 2 |
@@ -287,7 +304,8 @@ class Union2ParametricTests: XCTestCase {
         }
     }
 
-    func testUnion_interference_containment_edge_opposing() {
+    @Test
+    func union_interference_containment_edge_opposing() {
         // •>-----•
         // |      •>--•
         // |  1   | 2 |
@@ -306,7 +324,8 @@ class Union2ParametricTests: XCTestCase {
         }
     }
 
-    func testUnion_interference_containment_edge_opposing_multiple() {
+    @Test
+    func union_interference_containment_edge_opposing_multiple() {
         // •>-----•
         // |      •>--•
         // |  1   | 2 |
@@ -334,7 +353,8 @@ class Union2ParametricTests: XCTestCase {
         }
     }
 
-    func testUnion_interference_total() {
+    @Test
+    func union_interference_total() {
         let lhs = Circle2Parametric.makeTestCircle()
         let rhs = Circle2Parametric.makeTestCircle()
         let sut = Union2Parametric(lhs, rhs, tolerance: accuracy)
@@ -348,7 +368,8 @@ class Union2ParametricTests: XCTestCase {
         }
     }
 
-    func testUnion_capsuleSequence_short() {
+    @Test
+    func union_capsuleSequence_short() {
         let inputs = Capsule2Parametric.makeCapsuleSequence([
             (.init(x: -150, y: -10), 20.0),
             (.init(x:    0, y:  10), 17.5),
@@ -366,7 +387,8 @@ class Union2ParametricTests: XCTestCase {
         }
     }
 
-    func testUnion_capsuleSequence_short_2() {
+    @Test
+    func union_capsuleSequence_short_2() {
         let inputs = Capsule2Parametric.makeCapsuleSequence([
             (.init(x: -150, y: -10), 20.0),
             (.init(x: -100, y:  10), 10.0),
@@ -386,7 +408,8 @@ class Union2ParametricTests: XCTestCase {
         }
     }
 
-    func testUnion_capsuleSequence_short_3() {
+    @Test
+    func union_capsuleSequence_short_3() {
         let polys: [Capsule2Parametric<Vector2D>] = [
             .init(
                 start: .init(x: 840.9345087440722, y: 120.0420038990834),
@@ -419,7 +442,8 @@ class Union2ParametricTests: XCTestCase {
         }
     }
 
-    func testUnion_capsuleSequence_short_4() {
+    @Test
+    func union_capsuleSequence_short_4() {
         let polys: [Capsule2Parametric<Vector2D>] = [
             .init(
                 start: .init(x: 383.64632586005933, y: 479.1698027819917),
@@ -452,7 +476,8 @@ class Union2ParametricTests: XCTestCase {
         }
     }
 
-    func testUnion_capsuleSequence_long() {
+    @Test
+    func union_capsuleSequence_long() {
         let inputs = Capsule2Parametric.makeCapsuleSequence([
             (.init(x: -150, y: -10), 20.0),
             (.init(x: -100, y:  10), 10.0),
@@ -476,7 +501,8 @@ class Union2ParametricTests: XCTestCase {
         }
     }
 
-    func testUnion_capsuleSequence_long_2() {
+    @Test
+    func union_capsuleSequence_long_2() {
         let inputs: [Capsule2Parametric<Vector2D>] = [
             .init(start: .init(x: 831.0856706638862, y: 439.51739502930883), startRadius: 38.177972094185236, end: .init(x: 531.0283832704459, y: 641.1637056008453), endRadius: 28.087068559000635, startPeriod: 0.0, endPeriod: 1.0),
             .init(start: .init(x: 531.0283832704459, y: 641.1637056008453), startRadius: 28.087068559000635, end: .init(x: 828.9744951679345, y: 628.3752785619234), endRadius: 42.41916425894468, startPeriod: 0.0, endPeriod: 1.0),
@@ -499,7 +525,8 @@ class Union2ParametricTests: XCTestCase {
         }
     }
 
-    func testUnion_capsuleSequence_long_3() {
+    @Test
+    func union_capsuleSequence_long_3() {
         let inputs: [Capsule2Parametric<Vector2D>] = [Capsule2Parametric<Vector2<Double>>(start: Vector2<Double>(x: 110.9805095512569, y: 498.69591675104044), startRadius: 48.0317197264079, end: Vector2<Double>(x: 416.52708500302657, y: 233.8149454674293), endRadius: 36.588642093089966, startPeriod: 0.0, endPeriod: 1.0), Capsule2Parametric<Vector2<Double>>(start: Vector2<Double>(x: 416.52708500302657, y: 233.8149454674293), startRadius: 36.588642093089966, end: Vector2<Double>(x: 319.21714610719965, y: 338.621547076579), endRadius: 47.257943707318276, startPeriod: 0.0, endPeriod: 1.0), Capsule2Parametric<Vector2<Double>>(start: Vector2<Double>(x: 319.21714610719965, y: 338.621547076579), startRadius: 47.257943707318276, end: Vector2<Double>(x: 598.0389757446262, y: 414.0995939891976), endRadius: 48.88305781959036, startPeriod: 0.0, endPeriod: 1.0), Capsule2Parametric<Vector2<Double>>(start: Vector2<Double>(x: 598.0389757446262, y: 414.0995939891976), startRadius: 48.88305781959036, end: Vector2<Double>(x: 918.9250986336896, y: 115.50051959924077), endRadius: 33.94632559108497, startPeriod: 0.0, endPeriod: 1.0), Capsule2Parametric<Vector2<Double>>(start: Vector2<Double>(x: 918.9250986336896, y: 115.50051959924077), startRadius: 33.94632559108497, end: Vector2<Double>(x: 358.181382248346, y: 335.7497615451311), endRadius: 38.74178996766864, startPeriod: 0.0, endPeriod: 1.0), Capsule2Parametric<Vector2<Double>>(start: Vector2<Double>(x: 358.181382248346, y: 335.7497615451311), startRadius: 38.74178996766864, end: Vector2<Double>(x: 189.35176796497183, y: 331.4399380733415), endRadius: 29.50247300985871, startPeriod: 0.0, endPeriod: 1.0)]
 
         let sut = Union2Parametric(contours: inputs.flatMap({ $0.allContours() }), tolerance: 1e-5)
@@ -517,7 +544,8 @@ class Union2ParametricTests: XCTestCase {
 
     #if GEOMETRIA_PERFORMANCE_TESTS
 
-    func testPerformance_overlapping_circles() {
+    @Test
+    func performance_overlapping_circles() {
         let inputs = (0...10).map { offset in
             return Circle2Parametric.makeTestCircle(center: .init(x: Double(offset), y: 0.0), radius: 10.0)
         }

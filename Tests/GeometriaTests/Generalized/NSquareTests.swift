@@ -1,109 +1,100 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class NSquareTests: XCTestCase {
+struct NSquareTests {
     typealias Square = NSquare<Vector2D>
 
-    func testEquatable() {
-        XCTAssertEqual(
-            Square(location: .unitY, sideLength: 1),
-            Square(location: .unitY, sideLength: 1)
-        )
-        XCTAssertNotEqual(
-            Square(location: .unitY, sideLength: 1),
-            Square(location: .unitX, sideLength: 1)
-        )
-        XCTAssertNotEqual(
-            Square(location: .unitY, sideLength: 1),
-            Square(location: .unitY, sideLength: 2)
-        )
+    @Test
+    func equatable() {
+        #expect(Square(location: .unitY, sideLength: 1) == Square(location: .unitY, sideLength: 1))
+        #expect(Square(location: .unitY, sideLength: 1) != Square(location: .unitX, sideLength: 1))
+        #expect(Square(location: .unitY, sideLength: 1) != Square(location: .unitY, sideLength: 2))
     }
 
-    func testHashable() {
-        XCTAssertEqual(
-            Square(location: .unitY, sideLength: 1).hashValue,
-            Square(location: .unitY, sideLength: 1).hashValue
-        )
-        XCTAssertNotEqual(
-            Square(location: .unitY, sideLength: 1).hashValue,
-            Square(location: .unitX, sideLength: 1).hashValue
-        )
-        XCTAssertNotEqual(
-            Square(location: .unitY, sideLength: 1).hashValue,
-            Square(location: .unitY, sideLength: 2).hashValue
-        )
+    @Test
+    func hashable() {
+        #expect(Square(location: .unitY, sideLength: 1).hashValue == Square(location: .unitY, sideLength: 1).hashValue)
+        #expect(Square(location: .unitY, sideLength: 1).hashValue != Square(location: .unitX, sideLength: 1).hashValue)
+        #expect(Square(location: .unitY, sideLength: 1).hashValue != Square(location: .unitY, sideLength: 2).hashValue)
     }
 
-    func testAsRectangle() {
+    @Test
+    func asRectangle() {
         let sut = Square(location: .init(x: 2, y: 3), sideLength: 4)
 
         let result = sut.asRectangle
 
-        XCTAssertEqual(result.location, .init(x: 2, y: 3))
-        XCTAssertEqual(result.size, .init(x: 4, y: 4))
+        #expect(result.location == .init(x: 2, y: 3))
+        #expect(result.size == .init(x: 4, y: 4))
     }
 }
 
 // MARK: RectangleType & BoundableType Conformance
 
 extension NSquareTests {
-    func testSize() {
+    @Test
+    func size() {
         let sut = Square(location: .init(x: 1, y: 2), sideLength: 3)
 
-        XCTAssertEqual(sut.size, .init(x: 3, y: 3))
+        #expect(sut.size == .init(x: 3, y: 3))
     }
 
-    func testBounds() {
+    @Test
+    func bounds() {
         let sut = Square(location: .init(x: 2, y: 3), sideLength: 4)
 
         let result = sut.bounds
 
-        XCTAssertEqual(result.minimum, .init(x: 2, y: 3))
-        XCTAssertEqual(result.maximum, .init(x: 6, y: 7))
+        #expect(result.minimum == .init(x: 2, y: 3))
+        #expect(result.maximum == .init(x: 6, y: 7))
     }
 }
 
 // MARK: Vector: VectorAdditive & VectorComparable Conformance
 
 extension NSquareTests {
-    func testContainsVector_center() {
+    @Test
+    func containsVector_center() {
         let sut = Square(location: .init(x: 3, y: 2), sideLength: 1)
 
-        XCTAssertTrue(sut.contains(.init(x: 3.5, y: 2.5)))
+        #expect(sut.contains(.init(x: 3.5, y: 2.5)))
     }
 
-    func testContainsVector() {
+    @Test
+    func containsVector() {
         let sut = Square(location: .init(x: 2.5, y: 4.5), sideLength: 1)
 
-        XCTAssert(sut.contains(.init(x: 2.5, y: 4.5)))
-        XCTAssert(sut.contains(.init(x: 2.5, y: 5.5)))
-        XCTAssert(sut.contains(.init(x: 3.5, y: 5.5)))
-        XCTAssert(sut.contains(.init(x: 3.5, y: 4.5)))
-        XCTAssertFalse(sut.contains(.init(x: 0, y: 0)))
-        XCTAssertFalse(sut.contains(.init(x: 1, y: 2)))
-        XCTAssertFalse(sut.contains(.init(x: 5, y: 6)))
+        #expect(sut.contains(.init(x: 2.5, y: 4.5)))
+        #expect(sut.contains(.init(x: 2.5, y: 5.5)))
+        #expect(sut.contains(.init(x: 3.5, y: 5.5)))
+        #expect(sut.contains(.init(x: 3.5, y: 4.5)))
+        #expect(!sut.contains(.init(x: 0, y: 0)))
+        #expect(!sut.contains(.init(x: 1, y: 2)))
+        #expect(!sut.contains(.init(x: 5, y: 6)))
     }
 }
 
 // MARK: Vector: VectorMultiplicative Conformance
 
 extension NSquareTests {
-    func testUnit() {
+    @Test
+    func unit() {
         let sut = Square.unit
 
-        XCTAssertEqual(sut.location, .zero)
-        XCTAssertEqual(sut.sideLength, 1)
+        #expect(sut.location == .zero)
+        #expect(sut.sideLength == 1)
     }
 }
 
 // MARK: Vector: VectorDivisible Conformance
 
 extension NSquareTests {
-    func testCenter() {
+    @Test
+    func center() {
         let sut = Square(x: 2, y: 3, sideLength: 5)
 
-        XCTAssertEqual(sut.center, .init(x: 4.5, y: 5.5))
+        #expect(sut.center == .init(x: 4.5, y: 5.5))
     }
 }
 
@@ -112,128 +103,146 @@ extension NSquareTests {
 extension NSquareTests {
     // MARK: intersects(line:)
 
-    func testIntersectsLine_2d_line() {
+    @Test
+    func intersectsLine_2d_line() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = Line2D(x1: 2, y1: 9, x2: 15, y2: 5)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_line_alongEdge_returnsTrue() {
+    @Test
+    func intersectsLine_2d_line_alongEdge_returnsTrue() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = Line2D(x1: 0, y1: 3, x2: 1, y2: 3)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_line_outsideLineLimits_returnsTrue() {
+    @Test
+    func intersectsLine_2d_line_outsideLineLimits_returnsTrue() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = Line2D(x1: 0, y1: 9, x2: 1, y2: 8)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_line_noIntersection_bottom_returnsFalse() {
+    @Test
+    func intersectsLine_2d_line_noIntersection_bottom_returnsFalse() {
         let sut = Square(x: 2, y: 3, sideLength: 4)
         let line = Line2D(x1: 12, y1: 9, x2: 13, y2: 9)
 
-        XCTAssertFalse(sut.intersects(line: line))
+        #expect(!sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_line_noIntersection_returnsFalse() {
+    @Test
+    func intersectsLine_2d_line_noIntersection_returnsFalse() {
         let sut = Square(x: 2, y: 3, sideLength: 4)
         let line = Line2D(x1: 9, y1: 9, x2: 15, y2: 7)
 
-        XCTAssertFalse(sut.intersects(line: line))
+        #expect(!sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_lineSegment_outsideLineLimits_returnsFalse() {
+    @Test
+    func intersectsLine_2d_lineSegment_outsideLineLimits_returnsFalse() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = LineSegment2D(x1: 0, y1: 9, x2: 1, y2: 8)
 
-        XCTAssertFalse(sut.intersects(line: line))
+        #expect(!sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_lineSegment_alongEdge_returnsTrue() {
+    @Test
+    func intersectsLine_2d_lineSegment_alongEdge_returnsTrue() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = LineSegment2D(x1: 1, y1: 3, x2: 13, y2: 3)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_lineSegment_alongEdge_startsAfterEdge_returnsFalse() {
+    @Test
+    func intersectsLine_2d_lineSegment_alongEdge_startsAfterEdge_returnsFalse() {
         let sut = Square(x: 2, y: 3, sideLength: 4)
         let line = LineSegment2D(x1: 12, y1: 3, x2: 13, y2: 3)
 
-        XCTAssertFalse(sut.intersects(line: line))
+        #expect(!sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_ray() {
+    @Test
+    func intersectsLine_2d_ray() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = Ray2D(x1: 2, y1: 9, x2: 15, y2: 5)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_ray_intersectsBeforeRayStart_returnsFalse() {
+    @Test
+    func intersectsLine_2d_ray_intersectsBeforeRayStart_returnsFalse() {
         let sut = Square(x: 2, y: 3, sideLength: 4)
         let line = Ray2D(x1: 2, y1: 10, x2: 15, y2: 11)
 
-        XCTAssertFalse(sut.intersects(line: line))
+        #expect(!sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_ray_intersectsAfterRayStart_returnsTrue() {
+    @Test
+    func intersectsLine_2d_ray_intersectsAfterRayStart_returnsTrue() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = Ray2D(x1: 0, y1: 0, x2: 1, y2: 1)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_ray_startsWithinSquare_returnsTrue() {
+    @Test
+    func intersectsLine_2d_ray_startsWithinSquare_returnsTrue() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = Ray2D(x1: 3, y1: 4, x2: 4, y2: 5)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_ray_alongEdge_returnsTrue() {
+    @Test
+    func intersectsLine_2d_ray_alongEdge_returnsTrue() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = Ray2D(x1: 0, y1: 3, x2: 1, y2: 3)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_directionalRay_intersectsBeforeRayStart_returnsFalse() {
+    @Test
+    func intersectsLine_2d_directionalRay_intersectsBeforeRayStart_returnsFalse() {
         let sut = Square(x: 2, y: 3, sideLength: 4)
         let line = DirectionalRay2D(x1: 2, y1: 10, x2: 15, y2: 11)
 
-        XCTAssertFalse(sut.intersects(line: line))
+        #expect(!sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_directionalRay_intersectsAfterRayStart_returnsTrue() {
+    @Test
+    func intersectsLine_2d_directionalRay_intersectsAfterRayStart_returnsTrue() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = DirectionalRay2D(x1: 0, y1: 0, x2: 1, y2: 1)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_directionalRay_startsWithinSquare_returnsTrue() {
+    @Test
+    func intersectsLine_2d_directionalRay_startsWithinSquare_returnsTrue() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = DirectionalRay2D(x1: 3, y1: 4, x2: 4, y2: 5)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
-    func testIntersectsLine_2d_directionalRay_alongEdge_returnsTrue() {
+    @Test
+    func intersectsLine_2d_directionalRay_alongEdge_returnsTrue() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = Line2D(x1: 1, y1: 3, x2: 13, y2: 3)
 
-        XCTAssertTrue(sut.intersects(line: line))
+        #expect(sut.intersects(line: line))
     }
 
     // MARK: intersection(with:)
 
-    func testIntersectionWith_2d_line_across_horizontal() {
+    @Test
+    func intersectionWith_2d_line_across_horizontal() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = Line2D(x1: 0, y1: 5, x2: 12, y2: 5)
 
@@ -254,7 +263,8 @@ extension NSquareTests {
         )
     }
 
-    func testIntersectionWith_2d_line_contained_horizontal() {
+    @Test
+    func intersectionWith_2d_line_contained_horizontal() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = Line2D(x1: 3, y1: 5, x2: 7, y2: 5)
 
@@ -275,7 +285,8 @@ extension NSquareTests {
         )
     }
 
-    func testIntersectionWith_2d_line_fromTop_pointingDown() {
+    @Test
+    func intersectionWith_2d_line_fromTop_pointingDown() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = Line2D(x1: 5, y1: 0, x2: 5, y2: 1)
 
@@ -296,7 +307,8 @@ extension NSquareTests {
         )
     }
 
-    func testIntersectionWith_2d_line_fromTop_pointingUp() {
+    @Test
+    func intersectionWith_2d_line_fromTop_pointingUp() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = Line2D(x1: 5, y1: 1, x2: 5, y2: 0)
 
@@ -317,7 +329,8 @@ extension NSquareTests {
         )
     }
 
-    func testIntersectionWith_2d_line_fromLeft_pointingRight() {
+    @Test
+    func intersectionWith_2d_line_fromLeft_pointingRight() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = Line2D(x1: 0, y1: 5, x2: 1, y2: 5)
 
@@ -338,7 +351,8 @@ extension NSquareTests {
         )
     }
 
-    func testIntersectionWith_2d_line_fromLeft_pointingLeft() {
+    @Test
+    func intersectionWith_2d_line_fromLeft_pointingLeft() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = Line2D(x1: 1, y1: 5, x2: 0, y2: 5)
 
@@ -359,7 +373,8 @@ extension NSquareTests {
         )
     }
 
-    func testIntersectionWith_2d_line_fromRight_pointingLeft() {
+    @Test
+    func intersectionWith_2d_line_fromRight_pointingLeft() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = Line2D(x1: 13, y1: 5, x2: 12, y2: 5)
 
@@ -380,7 +395,8 @@ extension NSquareTests {
         )
     }
 
-    func testIntersectionWith_2d_line_fromRight_pointingRight() {
+    @Test
+    func intersectionWith_2d_line_fromRight_pointingRight() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = Line2D(x1: 12, y1: 5, x2: 13, y2: 5)
 
@@ -401,7 +417,8 @@ extension NSquareTests {
         )
     }
 
-    func testIntersectionWith_2d_line_fromBottom_pointingUp() {
+    @Test
+    func intersectionWith_2d_line_fromBottom_pointingUp() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = Line2D(x1: 5, y1: 9, x2: 5, y2: 8)
 
@@ -422,7 +439,8 @@ extension NSquareTests {
         )
     }
 
-    func testIntersectionWith_2d_line_fromBottom_pointingDown() {
+    @Test
+    func intersectionWith_2d_line_fromBottom_pointingDown() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = Line2D(x1: 5, y1: 8, x2: 5, y2: 9)
 
@@ -443,7 +461,8 @@ extension NSquareTests {
         )
     }
 
-    func testIntersectionWith_2d_line_outsideLineLimits() {
+    @Test
+    func intersectionWith_2d_line_outsideLineLimits() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = Line2D(x1: 0, y1: 8, x2: 1, y2: 7)
 
@@ -464,49 +483,56 @@ extension NSquareTests {
         )
     }
 
-    func testIntersectionWith_2d_line_noIntersection() {
+    @Test
+    func intersectionWith_2d_line_noIntersection() {
         let sut = Square(x: 2, y: 3, sideLength: 4)
         let line = Line2D(x1: 9, y1: 9, x2: 15, y2: 7)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_line_noIntersection_top_horizontal() {
+    @Test
+    func intersectionWith_2d_line_noIntersection_top_horizontal() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = Line2D(x1: 3, y1: 2, x2: 5, y2: 2)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_line_noIntersection_left_vertical() {
+    @Test
+    func intersectionWith_2d_line_noIntersection_left_vertical() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = Line2D(x1: 1, y1: 2, x2: 1, y2: 3)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_line_noIntersection_right_vertical() {
+    @Test
+    func intersectionWith_2d_line_noIntersection_right_vertical() {
         let sut = Square(x: 2, y: 3, sideLength: 4)
         let line = Line2D(x1: 12, y1: 2, x2: 12, y2: 3)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_line_noIntersection_bottom_horizontal() {
+    @Test
+    func intersectionWith_2d_line_noIntersection_bottom_horizontal() {
         let sut = Square(x: 2, y: 3, sideLength: 4)
         let line = Line2D(x1: 3, y1: 9, x2: 5, y2: 9)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_line_noIntersection_bottomRight_horizontal() {
+    @Test
+    func intersectionWith_2d_line_noIntersection_bottomRight_horizontal() {
         let sut = Square(x: 2, y: 3, sideLength: 4)
         let line = Line2D(x1: 12, y1: 9, x2: 13, y2: 9)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_line_alongEdge() {
+    @Test
+    func intersectionWith_2d_line_alongEdge() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = Line2D(x1: 1, y1: 3, x2: 13, y2: 3)
 
@@ -527,14 +553,16 @@ extension NSquareTests {
         )
     }
 
-    func testIntersectionWith_2d_lineSegment_outsideLineLimits() {
+    @Test
+    func intersectionWith_2d_lineSegment_outsideLineLimits() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = LineSegment2D(x1: 0, y1: 9, x2: 1, y2: 8)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_lineSegment_exitOnly() {
+    @Test
+    func intersectionWith_2d_lineSegment_exitOnly() {
         let sut = Square(x: 2, y: 3, sideLength: 8)
         let line = LineSegment2D(x1: 5, y1: 4, x2: 12, y2: 4)
 
@@ -550,7 +578,8 @@ extension NSquareTests {
         )
     }
 
-    func testIntersectionWith_2d_lineSegment_endsWithinSquare() {
+    @Test
+    func intersectionWith_2d_lineSegment_endsWithinSquare() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = LineSegment2D(x1: 2, y1: 4, x2: 5, y2: 4)
 
@@ -566,7 +595,8 @@ extension NSquareTests {
         )
     }
 
-    func testIntersectionWith_2d_lineSegment_alongEdge() {
+    @Test
+    func intersectionWith_2d_lineSegment_alongEdge() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = Line2D(x1: 1, y1: 3, x2: 13, y2: 3)
 
@@ -587,14 +617,16 @@ extension NSquareTests {
         )
     }
 
-    func testIntersectionWith_2d_line_contained() {
+    @Test
+    func intersectionWith_2d_line_contained() {
         let sut = Square(x: 0, y: 0, sideLength: 20)
         let line = LineSegment2D(start: .one, end: .init(x: 10, y: 10))
 
         assertEqual(sut.intersection(with: line), .contained)
     }
 
-    func testIntersectionWith_2d_ray() {
+    @Test
+    func intersectionWith_2d_ray() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = Ray2D(x1: 2, y1: 9, x2: 15, y2: 5)
 
@@ -615,14 +647,16 @@ extension NSquareTests {
         )
     }
 
-    func testIntersectionWith_2d_ray_intersectsBeforeRayStart() {
+    @Test
+    func intersectionWith_2d_ray_intersectsBeforeRayStart() {
         let sut = Square(x: 2, y: 3, sideLength: 4)
         let line = Ray2D(x1: 10, y1: 10, x2: 15, y2: 11)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_ray_intersectsAfterRayStart() {
+    @Test
+    func intersectionWith_2d_ray_intersectsAfterRayStart() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = Ray2D(x1: 0, y1: 0, x2: 1, y2: 1)
 
@@ -643,7 +677,8 @@ extension NSquareTests {
         )
     }
 
-    func testIntersectionWith_2d_ray_startsWithinSquare() {
+    @Test
+    func intersectionWith_2d_ray_startsWithinSquare() {
         let sut = Square(x: 2, y: 3, sideLength: 4)
         let line = Ray2D(x1: 3, y1: 4, x2: 4, y2: 5)
 
@@ -659,7 +694,8 @@ extension NSquareTests {
         )
     }
 
-    func testIntersectionWith_2d_ray_alongEdge() {
+    @Test
+    func intersectionWith_2d_ray_alongEdge() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = Ray2D(x1: 0, y1: 3, x2: 1, y2: 3)
 
@@ -680,14 +716,16 @@ extension NSquareTests {
         )
     }
 
-    func testIntersectionWith_2d_directionalRay_intersectsBeforeRayStart() {
+    @Test
+    func intersectionWith_2d_directionalRay_intersectsBeforeRayStart() {
         let sut = Square(x: 2, y: 3, sideLength: 4)
         let line = DirectionalRay2D(x1: 2, y1: 10, x2: 15, y2: 11)
 
         assertEqual(sut.intersection(with: line), .noIntersection)
     }
 
-    func testIntersectionWith_2d_directionalRay_intersectsAfterRayStart() {
+    @Test
+    func intersectionWith_2d_directionalRay_intersectsAfterRayStart() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = DirectionalRay2D(x1: 0, y1: 0, x2: 1, y2: 1)
 
@@ -708,7 +746,8 @@ extension NSquareTests {
         )
     }
 
-    func testIntersectionWith_2d_directionalRay_startsWithinSquare() {
+    @Test
+    func intersectionWith_2d_directionalRay_startsWithinSquare() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = DirectionalRay2D(x1: 3, y1: 4, x2: 4, y2: 5)
 
@@ -724,7 +763,8 @@ extension NSquareTests {
         )
     }
 
-    func testIntersectionWith_2d_directionalRay_alongEdge() {
+    @Test
+    func intersectionWith_2d_directionalRay_alongEdge() {
         let sut = Square(x: 2, y: 3, sideLength: 11)
         let line = DirectionalRay2D(x1: 0, y1: 3, x2: 1, y2: 3)
 
@@ -749,51 +789,59 @@ extension NSquareTests {
 // MARK: SignedDistanceMeasurableType Conformance
 
 extension NSquareTests {
-    func testSignedDistanceTo_center() {
+    @Test
+    func signedDistanceTo_center() {
         let sut = Square(location: .init(x: 1, y: 2), sideLength: 5)
 
-        XCTAssertEqual(sut.signedDistance(to: sut.center), -2.5)
+        #expect(sut.signedDistance(to: sut.center) == -2.5)
     }
 
-    func testSignedDistanceTo_onEdge_left() {
+    @Test
+    func signedDistanceTo_onEdge_left() {
         let sut = Square(location: .init(x: 1, y: 2), sideLength: 5)
 
-        XCTAssertEqual(sut.signedDistance(to: .init(x: 1, y: 5)), 0.0)
+        #expect(sut.signedDistance(to: .init(x: 1, y: 5)) == 0.0)
     }
 
-    func testSignedDistanceTo_onEdge_top() {
+    @Test
+    func signedDistanceTo_onEdge_top() {
         let sut = Square(location: .init(x: 1, y: 2), sideLength: 5)
 
-        XCTAssertEqual(sut.signedDistance(to: .init(x: 3, y: 7)), 0.0)
+        #expect(sut.signedDistance(to: .init(x: 3, y: 7)) == 0.0)
     }
 
-    func testSignedDistanceTo_onEdge_right() {
+    @Test
+    func signedDistanceTo_onEdge_right() {
         let sut = Square(location: .init(x: 1, y: 2), sideLength: 5)
 
-        XCTAssertEqual(sut.signedDistance(to: .init(x: 6, y: 5)), 0.0)
+        #expect(sut.signedDistance(to: .init(x: 6, y: 5)) == 0.0)
     }
 
-    func testSignedDistanceTo_onEdge_bottom() {
+    @Test
+    func signedDistanceTo_onEdge_bottom() {
         let sut = Square(location: .init(x: 1, y: 2), sideLength: 5)
 
-        XCTAssertEqual(sut.signedDistance(to: .init(x: 3, y: 2)), 0.0)
+        #expect(sut.signedDistance(to: .init(x: 3, y: 2)) == 0.0)
     }
 
-    func testSignedDistanceTo_outside_bottomEdge() {
+    @Test
+    func signedDistanceTo_outside_bottomEdge() {
         let sut = Square(location: .init(x: 1, y: 2), sideLength: 5)
 
-        XCTAssertEqual(sut.signedDistance(to: .init(x: 3, y: 0)), 2.0)
+        #expect(sut.signedDistance(to: .init(x: 3, y: 0)) == 2.0)
     }
 
-    func testSignedDistanceTo_outside_rightEdge() {
+    @Test
+    func signedDistanceTo_outside_rightEdge() {
         let sut = Square(location: .init(x: 1, y: 2), sideLength: 5)
 
-        XCTAssertEqual(sut.signedDistance(to: .init(x: 8, y: 5)), 2.0)
+        #expect(sut.signedDistance(to: .init(x: 8, y: 5)) == 2.0)
     }
 
-    func testSignedDistanceTo_outside_bottomLeftEdge() {
+    @Test
+    func signedDistanceTo_outside_bottomLeftEdge() {
         let sut = Square(location: .init(x: 1, y: 2), sideLength: 5)
 
-        XCTAssertEqual(sut.signedDistance(to: .init(x: 0, y: 0)), 2.23606797749979)
+        #expect(sut.signedDistance(to: .init(x: 0, y: 0)) == 2.23606797749979)
     }
 }

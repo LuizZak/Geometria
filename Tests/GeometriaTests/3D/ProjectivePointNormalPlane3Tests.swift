@@ -1,13 +1,14 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class ProjectivePointNormalPlane3Tests: XCTestCase {
+struct ProjectivePointNormalPlane3Tests {
     typealias Vector = Vector3D
     typealias Vector2 = Vector2D
     typealias Plane = ProjectivePointNormalPlane3D
     
-    func testPointOnPlane() {
+    @Test
+    func pointOnPlane() {
         let sut = Plane(
             point: .init(x: 13, y: 3, z: 17),
             normal: .unitY,
@@ -15,10 +16,11 @@ class ProjectivePointNormalPlane3Tests: XCTestCase {
             rightAxis: .unitX
         )
         
-        XCTAssertEqual(sut.pointOnPlane, .init(x: 13, y: 3, z: 17))
+        #expect(sut.pointOnPlane == .init(x: 13, y: 3, z: 17))
     }
     
-    func testChangePoint() {
+    @Test
+    func changePoint() {
         var sut = Plane(
             point: .init(x: 13, y: 3, z: 17),
             normal: .unitY,
@@ -28,13 +30,14 @@ class ProjectivePointNormalPlane3Tests: XCTestCase {
         
         sut.changePoint(.init(x: 1, y: 2, z: 3))
         
-        XCTAssertEqual(sut.point, .init(x: 1, y: 2, z: 3))
-        XCTAssertEqual(sut.normal, .unitY)
-        XCTAssertEqual(sut.upAxis, .unitZ)
-        XCTAssertEqual(sut.rightAxis, .unitX)
+        #expect(sut.point == .init(x: 1, y: 2, z: 3))
+        #expect(sut.normal == .unitY)
+        #expect(sut.upAxis == .unitZ)
+        #expect(sut.rightAxis == .unitX)
     }
     
-    func testChangingPoint() {
+    @Test
+    func changingPoint() {
         let sut = Plane(
             point: .init(x: 13, y: 3, z: 17),
             normal: .unitY,
@@ -44,13 +47,14 @@ class ProjectivePointNormalPlane3Tests: XCTestCase {
         
         let result = sut.changingPoint(.init(x: 1, y: 2, z: 3))
         
-        XCTAssertEqual(result.point, .init(x: 1, y: 2, z: 3))
-        XCTAssertEqual(result.normal, sut.normal)
-        XCTAssertEqual(result.upAxis, sut.upAxis)
-        XCTAssertEqual(result.rightAxis, sut.rightAxis)
+        #expect(result.point == .init(x: 1, y: 2, z: 3))
+        #expect(result.normal == sut.normal)
+        #expect(result.upAxis == sut.upAxis)
+        #expect(result.rightAxis == sut.rightAxis)
     }
     
-    func testChangeNormal() {
+    @Test
+    func changeNormal() {
         var sut = Plane(
             point: .init(x: 13, y: 3, z: 17),
             normal: .unitY,
@@ -60,13 +64,14 @@ class ProjectivePointNormalPlane3Tests: XCTestCase {
         
         sut.changeNormal(-.unitZ, upAxis: .unitY)
         
-        XCTAssertEqual(sut.point, .init(x: 13, y: 3, z: 17))
-        XCTAssertEqual(sut.normal, -.unitZ)
-        XCTAssertEqual(sut.upAxis, .unitY)
-        XCTAssertEqual(sut.rightAxis, .unitX)
+        #expect(sut.point == .init(x: 13, y: 3, z: 17))
+        #expect(sut.normal == -.unitZ)
+        #expect(sut.upAxis == .unitY)
+        #expect(sut.rightAxis == .unitX)
     }
     
-    func testChangeNormal_correctsUpAxis() {
+    @Test
+    func changeNormal_correctsUpAxis() {
         var sut = Plane(
             point: .init(x: 13, y: 3, z: 17),
             normal: .unitY,
@@ -76,13 +81,14 @@ class ProjectivePointNormalPlane3Tests: XCTestCase {
         
         sut.changeNormal(.init(x: 0, y: 1, z: -3), upAxis: .init(x: 0, y: 3, z: 1))
         
-        XCTAssertEqual(sut.point, .init(x: 13, y: 3, z: 17))
-        XCTAssertEqual(sut.normal, .init(x: 0, y: 0.316227766016838, z: -0.9486832980505139))
-        XCTAssertEqual(sut.upAxis, .init(x: 0, y: 0.9486832980505139, z: 0.31622776601683794))
-        XCTAssertEqual(sut.rightAxis, .unitX)
+        #expect(sut.point == .init(x: 13, y: 3, z: 17))
+        #expect(sut.normal == .init(x: 0, y: 0.316227766016838, z: -0.9486832980505139))
+        #expect(sut.upAxis == .init(x: 0, y: 0.9486832980505139, z: 0.31622776601683794))
+        #expect(sut.rightAxis == .unitX)
     }
     
-    func testChangeNormal_lookUpZAxis_correctsRightAxis() {
+    @Test
+    func changeNormal_lookUpZAxis_correctsRightAxis() {
         var sut = Plane(
             point: .init(x: 13, y: 3, z: 17),
             normal: .unitY,
@@ -92,13 +98,14 @@ class ProjectivePointNormalPlane3Tests: XCTestCase {
         
         sut.changeNormal(.unitZ, upAxis: .unitY)
         
-        XCTAssertEqual(sut.point, .init(x: 13, y: 3, z: 17))
-        XCTAssertEqual(sut.normal, .unitZ)
-        XCTAssertEqual(sut.upAxis, .unitY)
-        XCTAssertEqual(sut.rightAxis, -.unitX)
+        #expect(sut.point == .init(x: 13, y: 3, z: 17))
+        #expect(sut.normal == .unitZ)
+        #expect(sut.upAxis == .unitY)
+        #expect(sut.rightAxis == -.unitX)
     }
     
-    func testChangingNormal() {
+    @Test
+    func changingNormal() {
         let sut = Plane(
             point: .init(x: 13, y: 3, z: 17),
             normal: .unitY,
@@ -108,13 +115,14 @@ class ProjectivePointNormalPlane3Tests: XCTestCase {
         
         let result = sut.changingNormal(-.unitZ, upAxis: .unitY)
         
-        XCTAssertEqual(result.point, sut.point)
-        XCTAssertEqual(result.normal, -.unitZ)
-        XCTAssertEqual(result.upAxis, .unitY)
-        XCTAssertEqual(result.rightAxis, .unitX)
+        #expect(result.point == sut.point)
+        #expect(result.normal == -.unitZ)
+        #expect(result.upAxis == .unitY)
+        #expect(result.rightAxis == .unitX)
     }
     
-    func testChangingNormal_correctsUpAxis() {
+    @Test
+    func changingNormal_correctsUpAxis() {
         let sut = Plane(
             point: .init(x: 13, y: 3, z: 17),
             normal: .unitY,
@@ -124,13 +132,14 @@ class ProjectivePointNormalPlane3Tests: XCTestCase {
         
         let result = sut.changingNormal(.init(x: 0, y: 1, z: -3), upAxis: .init(x: 0, y: 3, z: 1))
         
-        XCTAssertEqual(result.point, sut.point)
-        XCTAssertEqual(result.normal, .init(x: 0, y: 0.316227766016838, z: -0.9486832980505139))
-        XCTAssertEqual(result.upAxis, .init(x: 0, y: 0.9486832980505139, z: 0.31622776601683794))
-        XCTAssertEqual(result.rightAxis, .unitX)
+        #expect(result.point == sut.point)
+        #expect(result.normal == .init(x: 0, y: 0.316227766016838, z: -0.9486832980505139))
+        #expect(result.upAxis == .init(x: 0, y: 0.9486832980505139, z: 0.31622776601683794))
+        #expect(result.rightAxis == .unitX)
     }
     
-    func testMakeCorrectedPlane_skewed_correctsUpAxis() {
+    @Test
+    func makeCorrectedPlane_skewed_correctsUpAxis() {
         let sut = Plane
             .makeCorrectedPlane(
                 point: .init(x: 13.0, y: 3.0, z: 17.0),
@@ -138,10 +147,11 @@ class ProjectivePointNormalPlane3Tests: XCTestCase {
                 upAxis: .unitZ
             )
         
-        XCTAssertEqual(sut.upAxis, .init(x: 0.0, y: 0.05989229072794671, z: 0.9982048454657786))
+        #expect(sut.upAxis == .init(x: 0.0, y: 0.05989229072794671, z: 0.9982048454657786))
     }
     
-    func testAsPointNormalPlane() {
+    @Test
+    func asPointNormalPlane() {
         let sut = Plane(
             point: .init(x: 13, y: 3, z: 17),
             normal: .unitY,
@@ -151,15 +161,16 @@ class ProjectivePointNormalPlane3Tests: XCTestCase {
         
         let result = sut.asPointNormalPlane
         
-        XCTAssertEqual(result.point, sut.point)
-        XCTAssertEqual(result.normal, sut.normal)
+        #expect(result.point == sut.point)
+        #expect(result.normal == sut.normal)
     }
 }
 
 // MARK: ProjectiveSpace Conformance
 
 extension ProjectivePointNormalPlane3Tests {
-    func testProjectLineIntersection_line() {
+    @Test
+    func projectLineIntersection_line() {
         let sut = Plane(
             point: .init(x: 13, y: 3, z: 17),
             normal: .unitY,
@@ -170,10 +181,11 @@ extension ProjectivePointNormalPlane3Tests {
         
         let result = sut.projectLineIntersection(line)
         
-        XCTAssertEqual(result, .init(x: -10.0, y: -14.0))
+        #expect(result == .init(x: -10.0, y: -14.0))
     }
     
-    func testProjectLineIntersection_line_parallelLine_returnsNil() {
+    @Test
+    func projectLineIntersection_line_parallelLine_returnsNil() {
         let sut = Plane(
             point: .init(x: 13, y: 3, z: 17),
             normal: .unitY,
@@ -184,10 +196,11 @@ extension ProjectivePointNormalPlane3Tests {
         
         let result = sut.projectLineIntersection(line)
         
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
     
-    func testProjectLineIntersection_ray_beforeStart_returnsNil() {
+    @Test
+    func projectLineIntersection_ray_beforeStart_returnsNil() {
         let sut = Plane(
             point: .init(x: 13, y: 3, z: 17),
             normal: .unitY,
@@ -198,10 +211,11 @@ extension ProjectivePointNormalPlane3Tests {
         
         let result = sut.projectLineIntersection(line)
         
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
     
-    func testProjectLineIntersection_lineSegment_afterEnd_returnsNil() {
+    @Test
+    func projectLineIntersection_lineSegment_afterEnd_returnsNil() {
         let sut = Plane(
             point: .init(x: 13, y: 3, z: 17),
             normal: .unitY,
@@ -212,10 +226,11 @@ extension ProjectivePointNormalPlane3Tests {
         
         let result = sut.projectLineIntersection(line)
         
-        XCTAssertNil(result)
+        #expect(result == nil)
     }
     
-    func testProject2D() {
+    @Test
+    func project2D() {
         let sut = Plane(
             point: .init(x: 13, y: 3, z: 17),
             normal: .unitY,
@@ -224,10 +239,11 @@ extension ProjectivePointNormalPlane3Tests {
         )
         let vec = Vector(x: 11, y: 12, z: 23)
         
-        XCTAssertEqual(sut.project2D(vec), .init(x: -2, y: 6.0))
+        #expect(sut.project2D(vec) == .init(x: -2, y: 6.0))
     }
     
-    func testProject2D_skewed() {
+    @Test
+    func project2D_skewed() {
         let sut = Plane
             .makeCorrectedPlane(
                 point: .init(x: 13.0, y: 3.0, z: 17.0),
@@ -236,10 +252,11 @@ extension ProjectivePointNormalPlane3Tests {
             )
         let vec = Vector(x: 11, y: 12, z: 23)
         
-        XCTAssertEqual(sut.project2D(vec), .init(x: -2, y: 6.528259689346192))
+        #expect(sut.project2D(vec) == .init(x: -2, y: 6.528259689346192))
     }
     
-    func testAttemptProject() {
+    @Test
+    func attemptProject() {
         let sut = Plane(
             point: .init(x: 13, y: 3, z: 17),
             normal: .unitY,
@@ -248,10 +265,11 @@ extension ProjectivePointNormalPlane3Tests {
         )
         let vec = Vector(x: 11, y: 12, z: 23)
         
-        XCTAssertEqual(sut.attemptProjection(vec), .init(x: -2, y: 6.0))
+        #expect(sut.attemptProjection(vec) == .init(x: -2, y: 6.0))
     }
     
-    func testAttemptProject_skewed() {
+    @Test
+    func attemptProject_skewed() {
         let sut = Plane
             .makeCorrectedPlane(
                 point: .init(x: 13.0, y: 3.0, z: 17.0),
@@ -260,10 +278,11 @@ extension ProjectivePointNormalPlane3Tests {
             )
         let vec = Vector(x: 11, y: 12, z: 23)
         
-        XCTAssertEqual(sut.attemptProjection(vec), .init(x: -2, y: 6.528259689346192))
+        #expect(sut.attemptProjection(vec) == .init(x: -2, y: 6.528259689346192))
     }
     
-    func testProjectOut() {
+    @Test
+    func projectOut() {
         let sut = Plane(
             point: .init(x: 13, y: 3, z: 17),
             normal: .unitY,
@@ -272,10 +291,11 @@ extension ProjectivePointNormalPlane3Tests {
         )
         let coord = Vector2(x: 2, y: 7)
         
-        XCTAssertEqual(sut.projectOut(coord), .init(x: 15, y: 3, z: 24))
+        #expect(sut.projectOut(coord) == .init(x: 15, y: 3, z: 24))
     }
     
-    func testProjectOut_skewed() {
+    @Test
+    func projectOut_skewed() {
         let sut = Plane
             .makeCorrectedPlane(
                 point: .init(x: 13.0, y: 3.0, z: 17.0),
@@ -284,6 +304,6 @@ extension ProjectivePointNormalPlane3Tests {
             )
         let coord = Vector2(x: 2, y: 7)
         
-        XCTAssertEqual(sut.projectOut(coord), .init(x: 15, y: 3.419246035095627, z: 23.98743391826045))
+        #expect(sut.projectOut(coord) == .init(x: 15, y: 3.419246035095627, z: 23.98743391826045))
     }
 }

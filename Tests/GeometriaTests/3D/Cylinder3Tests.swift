@@ -1,12 +1,13 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class Cylinder3Tests: XCTestCase {
+struct Cylinder3Tests {
     let accuracy: Double = 1e-14
     typealias Cylinder = Cylinder3<Vector3D>
 
-    func testAsLine() {
+    @Test
+    func asLine() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 3),
             end: .init(x: 5, y: 7, z: 11),
@@ -15,11 +16,12 @@ class Cylinder3Tests: XCTestCase {
 
         let result = sut.asLineSegment
 
-        XCTAssertEqual(result.start, .init(x: 1, y: 2, z: 3))
-        XCTAssertEqual(result.end, .init(x: 5, y: 7, z: 11))
+        #expect(result.start == .init(x: 1, y: 2, z: 3))
+        #expect(result.end == .init(x: 5, y: 7, z: 11))
     }
 
-    func testAsCapsule() {
+    @Test
+    func asCapsule() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 3),
             end: .init(x: 5, y: 7, z: 11),
@@ -28,56 +30,61 @@ class Cylinder3Tests: XCTestCase {
 
         let result = sut.asCapsule
 
-        XCTAssertEqual(result.start, sut.start)
-        XCTAssertEqual(result.end, sut.end)
-        XCTAssertEqual(result.radius, sut.radius)
+        #expect(result.start == sut.start)
+        #expect(result.end == sut.end)
+        #expect(result.radius == sut.radius)
     }
 
-    func testIsValid() {
+    @Test
+    func isValid() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 3),
             end: .init(x: 1, y: 2, z: 5),
             radius: 1
         )
 
-        XCTAssertTrue(sut.isValid)
+        #expect(sut.isValid)
     }
 
-    func testIsValid_zeroLengthCylinder_returnsFalse() {
+    @Test
+    func isValid_zeroLengthCylinder_returnsFalse() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 3),
             end: .init(x: 1, y: 2, z: 3),
             radius: 1
         )
 
-        XCTAssertFalse(sut.isValid)
+        #expect(!sut.isValid)
     }
 
-    func testIsValid_zeroRadiusCylinder_returnsFalse() {
+    @Test
+    func isValid_zeroRadiusCylinder_returnsFalse() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 3),
             end: .init(x: 1, y: 2, z: 5),
             radius: 0
         )
 
-        XCTAssertFalse(sut.isValid)
+        #expect(!sut.isValid)
     }
 
-    func testIsValid_negativeRadiusCylinder_returnsFalse() {
+    @Test
+    func isValid_negativeRadiusCylinder_returnsFalse() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 3),
             end: .init(x: 1, y: 2, z: 5),
             radius: -4
         )
 
-        XCTAssertFalse(sut.isValid)
+        #expect(!sut.isValid)
     }
 }
 
 // MARK: BoundableType Conformance
 
 extension Cylinder3Tests {
-    func testBounds_zeroHeightCylinder() {
+    @Test
+    func bounds_zeroHeightCylinder() {
         let sut = Cylinder(
             start: .unitY,
             end: .unitY,
@@ -86,11 +93,12 @@ extension Cylinder3Tests {
 
         let result = sut.bounds
 
-        XCTAssertEqual(result.minimum, .zero)
-        XCTAssertEqual(result.maximum, .zero)
+        #expect(result.minimum == .zero)
+        #expect(result.maximum == .zero)
     }
 
-    func testBounds_unitLengthCylinder() {
+    @Test
+    func bounds_unitLengthCylinder() {
         let sut = Cylinder(
             start: .zero,
             end: .unitZ,
@@ -99,11 +107,12 @@ extension Cylinder3Tests {
 
         let result = sut.bounds
 
-        XCTAssertEqual(result.minimum, .init(x: -1, y: -1, z: 0))
-        XCTAssertEqual(result.maximum, .init(x: 1, y: 1, z: 1))
+        #expect(result.minimum == .init(x: -1, y: -1, z: 0))
+        #expect(result.maximum == .init(x: 1, y: 1, z: 1))
     }
 
-    func testBounds_verticalCylinder() {
+    @Test
+    func bounds_verticalCylinder() {
         let sut = Cylinder(
             start: .zero,
             end: .unitZ * 20,
@@ -112,11 +121,12 @@ extension Cylinder3Tests {
 
         let result = sut.bounds
 
-        XCTAssertEqual(result.minimum, .init(x: -3, y: -3, z: 0))
-        XCTAssertEqual(result.maximum, .init(x: 3, y: 3, z: 20))
+        #expect(result.minimum == .init(x: -3, y: -3, z: 0))
+        #expect(result.maximum == .init(x: 3, y: 3, z: 20))
     }
 
-    func testBounds_skewedCylinder() {
+    @Test
+    func bounds_skewedCylinder() {
         let sut = Cylinder(
             start: .init(x: -2, y: 0, z: 0),
             end: .init(x: 3, y: 5, z: 40),
@@ -125,15 +135,16 @@ extension Cylinder3Tests {
 
         let result = sut.bounds
 
-        XCTAssertEqual(result.minimum, .init(x: -5.969581307590985, y: -3.9691115068546705, z: -0.4961389383568338))
-        XCTAssertEqual(result.maximum, .init(x: 6.969581307590985, y: 8.96911150685467, z: 40.496138938356836))
+        #expect(result.minimum == .init(x: -5.969581307590985, y: -3.9691115068546705, z: -0.4961389383568338))
+        #expect(result.maximum == .init(x: 6.969581307590985, y: 8.96911150685467, z: 40.496138938356836))
     }
 }
 
 // MARK: VolumetricType Conformance
 
 extension Cylinder3Tests {
-    func testStartAsDisk() {
+    @Test
+    func startAsDisk() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 3),
             end: .init(x: 29, y: 31, z: 37),
@@ -142,12 +153,13 @@ extension Cylinder3Tests {
 
         let result = sut.startAsDisk
 
-        XCTAssertEqual(result.center, .init(x: 1, y: 2, z: 3))
-        XCTAssertEqual(result.normal, .init(x: -0.530954782389336, y: -0.5499174531889551, z: -0.6447308071870509))
-        XCTAssertEqual(result.radius, 5)
+        #expect(result.center == .init(x: 1, y: 2, z: 3))
+        #expect(result.normal == .init(x: -0.530954782389336, y: -0.5499174531889551, z: -0.6447308071870509))
+        #expect(result.radius == 5)
     }
 
-    func testEndAsDisk() {
+    @Test
+    func endAsDisk() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 3),
             end: .init(x: 29, y: 31, z: 37),
@@ -156,51 +168,55 @@ extension Cylinder3Tests {
 
         let result = sut.endAsDisk
 
-        XCTAssertEqual(result.center, .init(x: 29, y: 31, z: 37))
-        XCTAssertEqual(result.normal, .init(x: 0.530954782389336, y: 0.5499174531889551, z: 0.6447308071870509))
-        XCTAssertEqual(result.radius, 5)
+        #expect(result.center == .init(x: 29, y: 31, z: 37))
+        #expect(result.normal == .init(x: 0.530954782389336, y: 0.5499174531889551, z: 0.6447308071870509))
+        #expect(result.radius == 5)
     }
 
-    func testContains_withinLineProjection_returnsTrue() {
+    @Test
+    func contains_withinLineProjection_returnsTrue() {
         let sut = Cylinder(
             start: .init(x: 13, y: 17, z: 5),
             end: .init(x: 13, y: 29, z: 5),
             radius: 3
         )
 
-        XCTAssertTrue(sut.contains(x: 12, y: 20, z: 5))
-        XCTAssertTrue(sut.contains(x: 14, y: 20, z: 5))
+        #expect(sut.contains(x: 12, y: 20, z: 5))
+        #expect(sut.contains(x: 14, y: 20, z: 5))
     }
 
-    func testContains_outOfBounds_returnsFalse() {
+    @Test
+    func contains_outOfBounds_returnsFalse() {
         let sut = Cylinder(
             start: .init(x: 13, y: 17, z: 5),
             end: .init(x: 13, y: 29, z: 5),
             radius: 3
         )
 
-        XCTAssertFalse(sut.contains(.init(x: 9, y: 20, z: 5)))
-        XCTAssertFalse(sut.contains(.init(x: 17, y: 20, z: 5)))
-        XCTAssertFalse(sut.contains(.init(x: 13, y: 13, z: 5)))
-        XCTAssertFalse(sut.contains(.init(x: 13, y: 33, z: 5)))
+        #expect(!sut.contains(.init(x: 9, y: 20, z: 5)))
+        #expect(!sut.contains(.init(x: 17, y: 20, z: 5)))
+        #expect(!sut.contains(.init(x: 13, y: 13, z: 5)))
+        #expect(!sut.contains(.init(x: 13, y: 33, z: 5)))
     }
 
-    func testContains_withinLineDistanceAtEnds_returnsFalse() {
+    @Test
+    func contains_withinLineDistanceAtEnds_returnsFalse() {
         let sut = Cylinder(
             start: .init(x: 13, y: 17, z: 5),
             end: .init(x: 13, y: 29, z: 5),
             radius: 3
         )
 
-        XCTAssertFalse(sut.contains(x: 12, y: 16, z: 5))
-        XCTAssertFalse(sut.contains(x: 14, y: 30, z: 5))
+        #expect(!sut.contains(x: 12, y: 16, z: 5))
+        #expect(!sut.contains(x: 14, y: 30, z: 5))
     }
 }
 
 // MARK: PointProjectableType Conformance
 
 extension Cylinder3Tests {
-    func testProject_pointOnTopOfStart_center() {
+    @Test
+    func project_pointOnTopOfStart_center() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 10),
             end: .init(x: 1, y: 2, z: 0),
@@ -210,10 +226,11 @@ extension Cylinder3Tests {
 
         let result = sut.project(point)
 
-        XCTAssertEqual(result, .init(x: 1, y: 2, z: 10))
+        #expect(result == .init(x: 1, y: 2, z: 10))
     }
 
-    func testProject_pointOnTopOfStart_offCenter() {
+    @Test
+    func project_pointOnTopOfStart_offCenter() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 10),
             end: .init(x: 1, y: 2, z: 0),
@@ -223,10 +240,11 @@ extension Cylinder3Tests {
 
         let result = sut.project(point)
 
-        XCTAssertEqual(result, .init(x: 0, y: -1, z: 10))
+        #expect(result == .init(x: 0, y: -1, z: 10))
     }
 
-    func testProject_pointOnTopOfStart_offRadius() {
+    @Test
+    func project_pointOnTopOfStart_offRadius() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 10),
             end: .init(x: 1, y: 2, z: 0),
@@ -236,10 +254,11 @@ extension Cylinder3Tests {
 
         let result = sut.project(point)
 
-        XCTAssertEqual(result, .init(x: -2.3786231425867315, y: -1.6857707010037073, z: 10.0))
+        #expect(result == .init(x: -2.3786231425867315, y: -1.6857707010037073, z: 10.0))
     }
 
-    func testProject_pointBelowEnd_center() {
+    @Test
+    func project_pointBelowEnd_center() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 10),
             end: .init(x: 1, y: 2, z: 0),
@@ -249,10 +268,11 @@ extension Cylinder3Tests {
 
         let result = sut.project(point)
 
-        XCTAssertEqual(result, .init(x: 1, y: 2, z: 0))
+        #expect(result == .init(x: 1, y: 2, z: 0))
     }
 
-    func testProject_pointBelowEnd_offCenter() {
+    @Test
+    func project_pointBelowEnd_offCenter() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 10),
             end: .init(x: 1, y: 2, z: 0),
@@ -262,10 +282,11 @@ extension Cylinder3Tests {
 
         let result = sut.project(point)
 
-        XCTAssertEqual(result, .init(x: 0, y: -1, z: 0))
+        #expect(result == .init(x: 0, y: -1, z: 0))
     }
 
-    func testProject_pointBelowEnd_offRadius() {
+    @Test
+    func project_pointBelowEnd_offRadius() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 10),
             end: .init(x: 1, y: 2, z: 0),
@@ -275,10 +296,11 @@ extension Cylinder3Tests {
 
         let result = sut.project(point)
 
-        XCTAssertEqual(result, .init(x: -2.3786231425867315, y: -1.6857707010037073, z: 0.0))
+        #expect(result == .init(x: -2.3786231425867315, y: -1.6857707010037073, z: 0.0))
     }
 
-    func testProject_betweenEnds() {
+    @Test
+    func project_betweenEnds() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 10),
             end: .init(x: 1, y: 2, z: 0),
@@ -288,10 +310,11 @@ extension Cylinder3Tests {
 
         let result = sut.project(point)
 
-        XCTAssertEqual(result, .init(x: -2.3786231425867315, y: -1.6857707010037073, z: 5.0))
+        #expect(result == .init(x: -2.3786231425867315, y: -1.6857707010037073, z: 5.0))
     }
 
-    func testProject_withinCylinder_closerToEdge() {
+    @Test
+    func project_withinCylinder_closerToEdge() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 10),
             end: .init(x: 1, y: 2, z: 0),
@@ -301,10 +324,11 @@ extension Cylinder3Tests {
 
         let result = sut.project(point)
 
-        XCTAssertEqual(result, .init(x: -1.2360679774997898, y: -2.4721359549995796, z: 5.0))
+        #expect(result == .init(x: -1.2360679774997898, y: -2.4721359549995796, z: 5.0))
     }
 
-    func testProjection_withinCylinder_closerToStartEdge() {
+    @Test
+    func projection_withinCylinder_closerToStartEdge() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 10),
             end: .init(x: 1, y: 2, z: 0),
@@ -314,10 +338,11 @@ extension Cylinder3Tests {
 
         let result = sut.project(point)
 
-        XCTAssertEqual(result, .init(x: 1, y: 1, z: 10.0))
+        #expect(result == .init(x: 1, y: 1, z: 10.0))
     }
 
-    func testProjection_withinCylinder_closerToEndEdge() {
+    @Test
+    func projection_withinCylinder_closerToEndEdge() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 10),
             end: .init(x: 1, y: 2, z: 0),
@@ -327,10 +352,11 @@ extension Cylinder3Tests {
 
         let result = sut.project(point)
 
-        XCTAssertEqual(result, .init(x: 1, y: 1, z: 0.0))
+        #expect(result == .init(x: 1, y: 1, z: 0.0))
     }
 
-    func testProject_withinCylinder_onLine() {
+    @Test
+    func project_withinCylinder_onLine() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 10),
             end: .init(x: 1, y: 2, z: 0),
@@ -340,14 +366,15 @@ extension Cylinder3Tests {
 
         let result = sut.project(point)
 
-        XCTAssertEqual(result, .init(x: 6.0, y: 2.0, z: 5.0))
+        #expect(result == .init(x: 6.0, y: 2.0, z: 5.0))
     }
 }
 
 // MARK: SignedDistanceMeasurableType Conformance
 
 extension Cylinder3Tests {
-    func testSignedDistanceTo_pointOnTopOfStart_center() {
+    @Test
+    func signedDistanceTo_pointOnTopOfStart_center() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 10),
             end: .init(x: 1, y: 2, z: 0),
@@ -357,11 +384,12 @@ extension Cylinder3Tests {
 
         let result = sut.signedDistance(to: point)
 
-        XCTAssertEqual(result, 10.0)
-        XCTAssertEqual(result, sut.project(point).distance(to: point), accuracy: accuracy)
+        #expect(result == 10.0)
+        #expect(abs(result - sut.project(point).distance(to: point)) <= accuracy)
     }
 
-    func testSignedDistanceTo_pointOnTopOfStart_offCenter() {
+    @Test
+    func signedDistanceTo_pointOnTopOfStart_offCenter() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 10),
             end: .init(x: 1, y: 2, z: 0),
@@ -371,11 +399,12 @@ extension Cylinder3Tests {
 
         let result = sut.signedDistance(to: point)
 
-        XCTAssertEqual(result, 10.0)
-        XCTAssertEqual(result, sut.project(point).distance(to: point), accuracy: accuracy)
+        #expect(result == 10.0)
+        #expect(abs(result - sut.project(point).distance(to: point)) <= accuracy)
     }
 
-    func testSignedDistanceTo_pointOnTopOfStart_offRadius() {
+    @Test
+    func signedDistanceTo_pointOnTopOfStart_offRadius() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 10),
             end: .init(x: 1, y: 2, z: 0),
@@ -385,11 +414,12 @@ extension Cylinder3Tests {
 
         let result = sut.signedDistance(to: point)
 
-        XCTAssertEqual(result, 15.073546166678991)
-        XCTAssertEqual(result, sut.project(point).distance(to: point), accuracy: accuracy)
+        #expect(result == 15.073546166678991)
+        #expect(abs(result - sut.project(point).distance(to: point)) <= accuracy)
     }
 
-    func testSignedDistanceTo_pointBelowEnd_center() {
+    @Test
+    func signedDistanceTo_pointBelowEnd_center() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 10),
             end: .init(x: 1, y: 2, z: 0),
@@ -399,11 +429,12 @@ extension Cylinder3Tests {
 
         let result = sut.signedDistance(to: point)
 
-        XCTAssertEqual(result, 10.0)
-        XCTAssertEqual(result, sut.project(point).distance(to: point), accuracy: accuracy)
+        #expect(result == 10.0)
+        #expect(abs(result - sut.project(point).distance(to: point)) <= accuracy)
     }
 
-    func testSignedDistanceTo_pointBelowEnd_offCenter() {
+    @Test
+    func signedDistanceTo_pointBelowEnd_offCenter() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 10),
             end: .init(x: 1, y: 2, z: 0),
@@ -413,11 +444,12 @@ extension Cylinder3Tests {
 
         let result = sut.signedDistance(to: point)
 
-        XCTAssertEqual(result, 10.0)
-        XCTAssertEqual(result, sut.project(point).distance(to: point), accuracy: accuracy)
+        #expect(result == 10.0)
+        #expect(abs(result - sut.project(point).distance(to: point)) <= accuracy)
     }
 
-    func testSignedDistanceTo_pointBelowEnd_offRadius() {
+    @Test
+    func signedDistanceTo_pointBelowEnd_offRadius() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 10),
             end: .init(x: 1, y: 2, z: 0),
@@ -427,11 +459,12 @@ extension Cylinder3Tests {
 
         let result = sut.signedDistance(to: point)
 
-        XCTAssertEqual(result, 15.073546166678991)
-        XCTAssertEqual(result, sut.project(point).distance(to: point), accuracy: accuracy)
+        #expect(result == 15.073546166678991)
+        #expect(abs(result - sut.project(point).distance(to: point)) <= accuracy)
     }
 
-    func testSignedDistanceTo_betweenEnds() {
+    @Test
+    func signedDistanceTo_betweenEnds() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 10),
             end: .init(x: 1, y: 2, z: 0),
@@ -441,11 +474,12 @@ extension Cylinder3Tests {
 
         let result = sut.signedDistance(to: point)
 
-        XCTAssertEqual(result, 11.278820596099706)
-        XCTAssertEqual(result, sut.project(point).distance(to: point), accuracy: accuracy)
+        #expect(result == 11.278820596099706)
+        #expect(abs(result - sut.project(point).distance(to: point)) <= accuracy)
     }
 
-    func testSignedDistanceTo_withinCylinder_closerToEdge() {
+    @Test
+    func signedDistanceTo_withinCylinder_closerToEdge() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 10),
             end: .init(x: 1, y: 2, z: 0),
@@ -455,11 +489,12 @@ extension Cylinder3Tests {
 
         let result = sut.signedDistance(to: point)
 
-        XCTAssertEqual(result, -0.5278640450004207)
-        XCTAssertEqual(result, -sut.project(point).distance(to: point), accuracy: accuracy)
+        #expect(result == -0.5278640450004207)
+        #expect(abs(result - -sut.project(point).distance(to: point)) <= accuracy)
     }
 
-    func testSignedDistanceTo_withinCylinder_closerToStart() {
+    @Test
+    func signedDistanceTo_withinCylinder_closerToStart() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 10),
             end: .init(x: 1, y: 2, z: 0),
@@ -469,11 +504,12 @@ extension Cylinder3Tests {
 
         let result = sut.signedDistance(to: point)
 
-        XCTAssertEqual(result, -1.0)
-        XCTAssertEqual(result, -sut.project(point).distance(to: point), accuracy: accuracy)
+        #expect(result == -1.0)
+        #expect(abs(result - -sut.project(point).distance(to: point)) <= accuracy)
     }
 
-    func testSignedDistanceTo_withinCylinder_closerToEnd() {
+    @Test
+    func signedDistanceTo_withinCylinder_closerToEnd() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 10),
             end: .init(x: 1, y: 2, z: 0),
@@ -483,11 +519,12 @@ extension Cylinder3Tests {
 
         let result = sut.signedDistance(to: point)
 
-        XCTAssertEqual(result, -1.0)
-        XCTAssertEqual(result, -sut.project(point).distance(to: point), accuracy: accuracy)
+        #expect(result == -1.0)
+        #expect(abs(result - -sut.project(point).distance(to: point)) <= accuracy)
     }
 
-    func testSignedDistanceTo_withinCylinder_onLine() {
+    @Test
+    func signedDistanceTo_withinCylinder_onLine() {
         let sut = Cylinder(
             start: .init(x: 1, y: 2, z: 10),
             end: .init(x: 1, y: 2, z: 0),
@@ -497,8 +534,8 @@ extension Cylinder3Tests {
 
         let result = sut.signedDistance(to: point)
 
-        XCTAssertEqual(result, -5.0)
-        XCTAssertEqual(result, -sut.project(point).distance(to: point), accuracy: accuracy)
+        #expect(result == -5.0)
+        #expect(abs(result - -sut.project(point).distance(to: point)) <= accuracy)
     }
 }
 
@@ -511,7 +548,8 @@ extension Cylinder3Tests {
 
     // MARK: Line
 
-    func testIntersectionWith_line_noIntersection() {
+    @Test
+    func intersectionWith_line_noIntersection() {
         let sut = Cylinder(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 10),
@@ -527,7 +565,8 @@ extension Cylinder3Tests {
         assertEqual(result, .noIntersection)
     }
 
-    func testIntersectionWith_line_slantedIntersection() {
+    @Test
+    func intersectionWith_line_slantedIntersection() {
         let sut = Cylinder(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 10),
@@ -557,7 +596,8 @@ extension Cylinder3Tests {
         )
     }
 
-    func testIntersectionWith_line_parallel_alongCenter() {
+    @Test
+    func intersectionWith_line_parallel_alongCenter() {
         let sut = Cylinder(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 10),
@@ -587,7 +627,8 @@ extension Cylinder3Tests {
         )
     }
 
-    func testIntersectionWith_line_parallel_offCenter() {
+    @Test
+    func intersectionWith_line_parallel_offCenter() {
         let sut = Cylinder(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 10),
@@ -617,7 +658,8 @@ extension Cylinder3Tests {
         )
     }
 
-    func testIntersectionWith_line_slanted_center() {
+    @Test
+    func intersectionWith_line_slanted_center() {
         let sut = Cylinder(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 20),
@@ -647,7 +689,8 @@ extension Cylinder3Tests {
         )
     }
 
-    func testIntersectionWith_line_exitOnEnd() {
+    @Test
+    func intersectionWith_line_exitOnEnd() {
         let sut = Cylinder(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 10),
@@ -677,7 +720,8 @@ extension Cylinder3Tests {
         )
     }
 
-    func testIntersectionWith_line_exitOnStart() {
+    @Test
+    func intersectionWith_line_exitOnStart() {
         let sut = Cylinder(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 10),
@@ -707,7 +751,8 @@ extension Cylinder3Tests {
         )
     }
 
-    func testIntersectionWith_line_acrossCylinderHeight() {
+    @Test
+    func intersectionWith_line_acrossCylinderHeight() {
         let sut = Cylinder(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 10),
@@ -737,7 +782,8 @@ extension Cylinder3Tests {
         )
     }
 
-    func testIntersectionWith_line_acrossCylinderHeight_offRadiusWithinBounds() {
+    @Test
+    func intersectionWith_line_acrossCylinderHeight_offRadiusWithinBounds() {
         let sut = Cylinder(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 10),
@@ -753,7 +799,8 @@ extension Cylinder3Tests {
         assertEqual(result, .noIntersection)
     }
 
-    func testIntersectionWith_line_acrossCylinderHeight_offRadiusOffBounds() {
+    @Test
+    func intersectionWith_line_acrossCylinderHeight_offRadiusOffBounds() {
         let sut = Cylinder(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 10),
@@ -771,7 +818,8 @@ extension Cylinder3Tests {
 
     // MARK: Line Segment
 
-    func testIntersectionWith_lineSegment_parallel_alongCenter_endsWithinCylinder() {
+    @Test
+    func intersectionWith_lineSegment_parallel_alongCenter_endsWithinCylinder() {
         let sut = Cylinder(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 10),
@@ -796,7 +844,8 @@ extension Cylinder3Tests {
         )
     }
 
-    func testIntersectionWith_lineSegment_parallel_alongCenter_startWithinCylinder() {
+    @Test
+    func intersectionWith_lineSegment_parallel_alongCenter_startWithinCylinder() {
         let sut = Cylinder(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 10),
@@ -821,7 +870,8 @@ extension Cylinder3Tests {
         )
     }
 
-    func testIntersectionWith_lineSegment_parallel_offCenter_endsWithinCylinder() {
+    @Test
+    func intersectionWith_lineSegment_parallel_offCenter_endsWithinCylinder() {
         let sut = Cylinder(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 10),
@@ -846,7 +896,8 @@ extension Cylinder3Tests {
         )
     }
 
-    func testIntersectionWith_lineSegment_parallel_offCenter_startsWithinCylinder() {
+    @Test
+    func intersectionWith_lineSegment_parallel_offCenter_startsWithinCylinder() {
         let sut = Cylinder(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 10),
@@ -871,7 +922,8 @@ extension Cylinder3Tests {
         )
     }
 
-    func testIntersectionWith_lineSegment_slanted_center_endsWithinCylinder() {
+    @Test
+    func intersectionWith_lineSegment_slanted_center_endsWithinCylinder() {
         let sut = Cylinder(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 20),
@@ -896,7 +948,8 @@ extension Cylinder3Tests {
         )
     }
 
-    func testIntersectionWith_lineSegment_slanted_center_startsWithinCylinder() {
+    @Test
+    func intersectionWith_lineSegment_slanted_center_startsWithinCylinder() {
         let sut = Cylinder(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 20),
@@ -921,7 +974,8 @@ extension Cylinder3Tests {
         )
     }
 
-    func testIntersectionWith_lineSegment_exitOnEnd_endsWithinCylinder() {
+    @Test
+    func intersectionWith_lineSegment_exitOnEnd_endsWithinCylinder() {
         let sut = Cylinder(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 10),
@@ -946,7 +1000,8 @@ extension Cylinder3Tests {
         )
     }
 
-    func testIntersectionWith_lineSegment_exitOnEnd_startsWithinCylinder() {
+    @Test
+    func intersectionWith_lineSegment_exitOnEnd_startsWithinCylinder() {
         let sut = Cylinder(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 10),
@@ -971,7 +1026,8 @@ extension Cylinder3Tests {
         )
     }
 
-    func testIntersectionWith_line_exitOnStart_endsWithinCylinder() {
+    @Test
+    func intersectionWith_line_exitOnStart_endsWithinCylinder() {
         let sut = Cylinder(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 10),
@@ -996,7 +1052,8 @@ extension Cylinder3Tests {
         )
     }
 
-    func testIntersectionWith_line_acrossCylinderHeight_startsWithinCylinder() {
+    @Test
+    func intersectionWith_line_acrossCylinderHeight_startsWithinCylinder() {
         let sut = Cylinder(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 10),
@@ -1021,7 +1078,8 @@ extension Cylinder3Tests {
         )
     }
 
-    func testIntersectionWith_line_acrossCylinderHeight_endsWithinCylinder() {
+    @Test
+    func intersectionWith_line_acrossCylinderHeight_endsWithinCylinder() {
         let sut = Cylinder(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 10),
@@ -1046,7 +1104,8 @@ extension Cylinder3Tests {
         )
     }
 
-    func testIntersectionWith_line_contained() {
+    @Test
+    func intersectionWith_line_contained() {
         let sut = Cylinder(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 10),
@@ -1063,7 +1122,8 @@ extension Cylinder3Tests {
     }
 
     // Ray
-    func testIntersectionWith_ray_parallel_alongCenter_endsBeforeCylinder() {
+    @Test
+    func intersectionWith_ray_parallel_alongCenter_endsBeforeCylinder() {
         let sut = Cylinder(
             start: .init(x: 0, y: 0, z: 0),
             end: .init(x: 0, y: 0, z: 10),

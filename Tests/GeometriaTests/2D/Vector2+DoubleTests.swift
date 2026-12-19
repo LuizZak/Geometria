@@ -1,14 +1,15 @@
 #if ENABLE_SIMD
 #if canImport(simd)
 
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class Vector2_DoubleTests: XCTestCase {
+struct Vector2_DoubleTests {
     let accuracy: Double = 1.0e-15
     
-    func testSimdMatrix_identity() {
+    @Test
+    func simdMatrix_identity() {
         let matrix = Vector2D.simdMatrix()
         
         assertEqual(matrix.columns.0, [1.0, 0.0, 0.0], accuracy: accuracy)
@@ -16,7 +17,8 @@ class Vector2_DoubleTests: XCTestCase {
         assertEqual(matrix.columns.2, [0.0, 0.0, 1.0], accuracy: accuracy)
     }
     
-    func testSimdMatrix_translate() {
+    @Test
+    func simdMatrix_translate() {
         let matrix = Vector2D.simdMatrix(translate: Vector2D(x: 10, y: -20))
         
         assertEqual(matrix.columns.0, [1.0, 0.0, 10.0], accuracy: accuracy)
@@ -24,7 +26,8 @@ class Vector2_DoubleTests: XCTestCase {
         assertEqual(matrix.columns.2, [0.0, 0.0, 1.0], accuracy: accuracy)
     }
     
-    func testSimdMatrix_scale() {
+    @Test
+    func simdMatrix_scale() {
         let matrix = Vector2D.simdMatrix(scale: Vector2D(x: 10, y: -20))
         
         assertEqual(matrix.columns.0, [10.0, 0.0, 0.0], accuracy: accuracy)
@@ -32,7 +35,8 @@ class Vector2_DoubleTests: XCTestCase {
         assertEqual(matrix.columns.2, [0.0, 0.0, 1.0], accuracy: accuracy)
     }
     
-    func testSimdMatrix_rotate() {
+    @Test
+    func simdMatrix_rotate() {
         let matrix = Vector2D.simdMatrix(rotate: .pi)
         
         assertEqual(matrix.columns.0, [-1.0, 0.0, 0.0], accuracy: accuracy)
@@ -40,7 +44,8 @@ class Vector2_DoubleTests: XCTestCase {
         assertEqual(matrix.columns.2, [0.0, 0.0, 1.0], accuracy: accuracy)
     }
     
-    func testSimdMatrix_scalePrecedesRotation() {
+    @Test
+    func simdMatrix_scalePrecedesRotation() {
         let matrix = Vector2D
             .simdMatrix(
                 scale: Vector2D(x: 0.5, y: 0.75),
@@ -52,7 +57,8 @@ class Vector2_DoubleTests: XCTestCase {
         assertEqual(matrix.columns.2, [0.0, 0.0, 1.0], accuracy: accuracy)
     }
     
-    func testSimdMatrix_rotationPrecedesTranslation() {
+    @Test
+    func simdMatrix_rotationPrecedesTranslation() {
         let matrix = Vector2D
             .simdMatrix(
                 rotate: .pi,
@@ -64,7 +70,8 @@ class Vector2_DoubleTests: XCTestCase {
         assertEqual(matrix.columns.2, [0.0, 0.0, 1.0], accuracy: accuracy)
     }
     
-    func testSimdMatrix_scaleRotateTranslate() {
+    @Test
+    func simdMatrix_scaleRotateTranslate() {
         let matrix = Vector2D
             .simdMatrix(
                 scale: Vector2D(x: 0.5, y: 0.75),
@@ -77,7 +84,8 @@ class Vector2_DoubleTests: XCTestCase {
         assertEqual(matrix.columns.2, [0.0, 0.0, 1.0], accuracy: accuracy)
     }
     
-    func testSimdMatrixMultiply() {
+    @Test
+    func simdMatrixMultiply() {
         let matrix = Vector2D
             .simdMatrix(
                 scale: Vector2D(x: 0.5, y: 0.75),

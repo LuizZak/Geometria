@@ -1,14 +1,15 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class Line2Real_Tests: XCTestCase {
+struct Line2Real_Tests {
     typealias Vector = Vector2D
     typealias Line = Line2<Vector>
     
-    func testAngle() {
+    @Test
+    func angle() {
         let sut = Line(a: .init(x: 1, y: 2), b: .init(x: 3, y: 5))
         
-        XCTAssertEqual(sut.angle, 0.982793723247329, accuracy: 1e-13)
+        #expect(abs(sut.angle - 0.982793723247329) <= 1e-13)
     }
 }

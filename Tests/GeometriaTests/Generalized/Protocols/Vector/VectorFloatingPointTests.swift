@@ -1,24 +1,27 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class VectorFloatingPointTests: XCTestCase {
-    func testRound() {
+struct VectorFloatingPointTests {
+    @Test
+    func round() {
         let vec = Vector2D(x: 0.5, y: 1.6)
-        
-        XCTAssertEqual(round(vec), Vector2D(x: 1, y: 2))
+
+        #expect(Geometria.round(vec) == Vector2D(x: 1, y: 2))
     }
-    
-    func testFloor() {
+
+    @Test
+    func floor() {
         let vec = Vector2D(x: 0.5, y: 1.6)
-        
-        XCTAssertEqual(floor(vec), Vector2D(x: 0, y: 1))
+
+        #expect(Geometria.floor(vec) == Vector2D(x: 0, y: 1))
     }
-    
-    func testCeil() {
+
+    @Test
+    func ceil() {
         let vec = Vector2D(x: 0.5, y: 1.6)
-        
-        XCTAssertEqual(vec.ceil(), Vector2D(x: 1, y: 2))
-        XCTAssertEqual(ceil(vec), Vector2D(x: 1, y: 2))
+
+        #expect(vec.ceil() == Vector2D(x: 1, y: 2))
+        #expect(Geometria.ceil(vec) == Vector2D(x: 1, y: 2))
     }
 }

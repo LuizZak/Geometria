@@ -1,281 +1,230 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class Torus3Tests: XCTestCase {
+struct Torus3Tests {
     let accuracy = 1e-13
     typealias Vector = Vector3D
     typealias Torus = Torus3<Vector>
 
-    func testEquatable() {
+    @Test
+    func equatable() {
         let diff = 9.0
 
-        XCTAssertEqual(
-            Torus(
+        #expect(Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            ),
-            Torus(
+            ) == Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            )
-        )
+            ))
 
-        XCTAssertNotEqual(
-            Torus(
+        #expect(Torus(
                 center: .init(x: diff, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            ),
-            Torus(
+            ) != Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            )
-        )
-        XCTAssertNotEqual(
-            Torus(
+            ))
+        #expect(Torus(
                 center: .init(x: 1, y: diff, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            ),
-            Torus(
+            ) != Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            )
-        )
-        XCTAssertNotEqual(
-            Torus(
+            ))
+        #expect(Torus(
                 center: .init(x: 1, y: 2, z: diff),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            ),
-            Torus(
+            ) != Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            )
-        )
-        XCTAssertNotEqual(
-            Torus(
+            ))
+        #expect(Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: diff, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            ),
-            Torus(
+            ) != Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            )
-        )
-        XCTAssertNotEqual(
-            Torus(
+            ))
+        #expect(Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: diff, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            ),
-            Torus(
+            ) != Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            )
-        )
-        XCTAssertNotEqual(
-            Torus(
+            ))
+        #expect(Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: diff),
                 majorRadius: 7,
                 minorRadius: 8
-            ),
-            Torus(
+            ) != Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            )
-        )
-        XCTAssertNotEqual(
-            Torus(
+            ))
+        #expect(Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: diff,
                 minorRadius: 8
-            ),
-            Torus(
+            ) != Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            )
-        )
-        XCTAssertNotEqual(
-            Torus(
+            ))
+        #expect(Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: diff
-            ),
-            Torus(
+            ) != Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            )
-        )
+            ))
     }
     
-    func testHashable() {
+    @Test
+    func hashable() {
         let diff = 9.0
 
-        XCTAssertEqual(
-            Torus(
+        #expect(Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            ).hashValue,
-            Torus(
+            ).hashValue == Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            ).hashValue
-        )
+            ).hashValue)
 
-        XCTAssertNotEqual(
-            Torus(
+        #expect(Torus(
                 center: .init(x: diff, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            ).hashValue,
-            Torus(
+            ).hashValue != Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            ).hashValue
-        )
-        XCTAssertNotEqual(
-            Torus(
+            ).hashValue)
+        #expect(Torus(
                 center: .init(x: 1, y: diff, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            ).hashValue,
-            Torus(
+            ).hashValue != Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            ).hashValue
-        )
-        XCTAssertNotEqual(
-            Torus(
+            ).hashValue)
+        #expect(Torus(
                 center: .init(x: 1, y: 2, z: diff),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            ).hashValue,
-            Torus(
+            ).hashValue != Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            ).hashValue
-        )
-        XCTAssertNotEqual(
-            Torus(
+            ).hashValue)
+        #expect(Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: diff, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            ).hashValue,
-            Torus(
+            ).hashValue != Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            ).hashValue
-        )
-        XCTAssertNotEqual(
-            Torus(
+            ).hashValue)
+        #expect(Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: diff, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            ).hashValue,
-            Torus(
+            ).hashValue != Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            ).hashValue
-        )
-        XCTAssertNotEqual(
-            Torus(
+            ).hashValue)
+        #expect(Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: diff),
                 majorRadius: 7,
                 minorRadius: 8
-            ).hashValue,
-            Torus(
+            ).hashValue != Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            ).hashValue
-        )
-        XCTAssertNotEqual(
-            Torus(
+            ).hashValue)
+        #expect(Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: diff,
                 minorRadius: 8
-            ).hashValue,
-            Torus(
+            ).hashValue != Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            ).hashValue
-        )
-        XCTAssertNotEqual(
-            Torus(
+            ).hashValue)
+        #expect(Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: diff
-            ).hashValue,
-            Torus(
+            ).hashValue != Torus(
                 center: .init(x: 1, y: 2, z: 3),
                 axis: .init(x: 4, y: 5, z: 6),
                 majorRadius: 7,
                 minorRadius: 8
-            ).hashValue
-        )
+            ).hashValue)
     }
 }
 
 // MARK: BoundableType Conformance
 
 extension Torus3Tests {
-    func testBounds_xyAxisAlignedTorus() {
+    @Test
+    func bounds_xyAxisAlignedTorus() {
         let sut = Torus(
             center: .zero,
             axis: .unitZ,
@@ -285,16 +234,14 @@ extension Torus3Tests {
 
         let result = sut.bounds
 
-        XCTAssertEqual(
-            result,
-            AABB(
+        #expect(result == AABB(
                 minimum: .init(x: -25, y: -25, z: -5),
                 maximum: .init(x: 25, y: 25, z: 5)
-            )
-        )
+            ))
     }
 
-    func testBounds_xyAxisAlignedTorus_offCenter() {
+    @Test
+    func bounds_xyAxisAlignedTorus_offCenter() {
         let sut = Torus(
             center: .init(x: 1, y: 2, z: 3),
             axis: .unitZ,
@@ -304,16 +251,14 @@ extension Torus3Tests {
 
         let result = sut.bounds
 
-        XCTAssertEqual(
-            result,
-            AABB(
+        #expect(result == AABB(
                 minimum: .init(x: -24, y: -23, z: -2),
                 maximum: .init(x: 26, y: 27, z: 8)
-            )
-        )
+            ))
     }
     
-    func testBounds_tiltedTorus() {
+    @Test
+    func bounds_tiltedTorus() {
         let sut = Torus(
             center: .zero,
             axis: .one,
@@ -323,16 +268,14 @@ extension Torus3Tests {
 
         let result = sut.bounds
 
-        XCTAssertEqual(
-            result,
-            AABB(
+        #expect(result == AABB(
                 minimum: .init(x: -23.299165869141277, y: -20.564420875611816, z: -20.564420875611816),
                 maximum: .init(x: 23.299165869141277, y: 20.564420875611816, z: 20.564420875611816)
-            )
-        )
+            ))
     }
 
-    func testBounds_majorRadiusZero() {
+    @Test
+    func bounds_majorRadiusZero() {
         let sut = Torus(
             center: .zero,
             axis: .unitZ,
@@ -342,16 +285,14 @@ extension Torus3Tests {
 
         let result = sut.bounds
 
-        XCTAssertEqual(
-            result,
-            AABB(
+        #expect(result == AABB(
                 minimum: .init(x: -10, y: -10, z: -10),
                 maximum: .init(x: 10, y: 10, z: 10)
-            )
-        )
+            ))
     }
 
-    func testBounds_minorRadiusZero() {
+    @Test
+    func bounds_minorRadiusZero() {
         let sut = Torus(
             center: .zero,
             axis: .unitZ,
@@ -361,20 +302,18 @@ extension Torus3Tests {
 
         let result = sut.bounds
 
-        XCTAssertEqual(
-            result,
-            AABB(
+        #expect(result == AABB(
                 minimum: .init(x: -10, y: -10, z: 0),
                 maximum: .init(x: 10, y: 10, z: 0)
-            )
-        )
+            ))
     }
 }
 
 // MARK: VolumetricType Conformance
 
 extension Torus3Tests {
-    func testContains_pointOnTubeCenter() {
+    @Test
+    func contains_pointOnTubeCenter() {
         let sut = Torus(
             center: .zero,
             axis: .unitZ,
@@ -383,10 +322,11 @@ extension Torus3Tests {
         )
         let point = Vector(x: 20, y: 0, z: 0)
 
-        XCTAssertTrue(sut.contains(point))
+        #expect(sut.contains(point))
     }
 
-    func testContains_pointOnCenter_degenerateTorus() {
+    @Test
+    func contains_pointOnCenter_degenerateTorus() {
         let sut = Torus(
             center: .zero,
             axis: .unitZ,
@@ -395,10 +335,11 @@ extension Torus3Tests {
         )
         let point = Vector(x: 0, y: 0, z: 0)
 
-        XCTAssertTrue(sut.contains(point))
+        #expect(sut.contains(point))
     }
 
-    func testContains_pointOnCenter_majorRadiusLessThanMinorRadius() {
+    @Test
+    func contains_pointOnCenter_majorRadiusLessThanMinorRadius() {
         let sut = Torus(
             center: .zero,
             axis: .unitZ,
@@ -407,10 +348,11 @@ extension Torus3Tests {
         )
         let point = Vector(x: 0, y: 0, z: 0)
 
-        XCTAssertTrue(sut.contains(point))
+        #expect(sut.contains(point))
     }
 
-    func testContains_tiltedTorus_pointInTube() {
+    @Test
+    func contains_tiltedTorus_pointInTube() {
         let sut = Torus(
             center: .init(x: 10, y: 20, z: 30),
             axis: .one,
@@ -419,10 +361,11 @@ extension Torus3Tests {
         )
         let point = Vector(x: 5, y: 9.22, z: 43.4)
 
-        XCTAssertTrue(sut.contains(point))
+        #expect(sut.contains(point))
     }
 
-    func testContains_tiltedTorus_pointOutsideTube() {
+    @Test
+    func contains_tiltedTorus_pointOutsideTube() {
         let sut = Torus(
             center: .init(x: 10, y: 20, z: 30),
             axis: .one,
@@ -431,10 +374,11 @@ extension Torus3Tests {
         )
         let point = Vector(x: 5, y: 17, z: 43)
 
-        XCTAssertFalse(sut.contains(point))
+        #expect(!sut.contains(point))
     }
 
-    func testContains_pointOutsideOfBounds() {
+    @Test
+    func contains_pointOutsideOfBounds() {
         let sut = Torus(
             center: .zero,
             axis: .unitZ,
@@ -443,10 +387,11 @@ extension Torus3Tests {
         )
         let point = Vector(x: 30, y: 30, z: 15)
 
-        XCTAssertFalse(sut.contains(point))
+        #expect(!sut.contains(point))
     }
 
-    func testContains_pointOnCenter() {
+    @Test
+    func contains_pointOnCenter() {
         let sut = Torus(
             center: .zero,
             axis: .unitZ,
@@ -455,14 +400,15 @@ extension Torus3Tests {
         )
         let point = Vector(x: 0, y: 0, z: 0)
 
-        XCTAssertFalse(sut.contains(point))
+        #expect(!sut.contains(point))
     }
 }
 
 // MARK: PointProjectableType Conformance
 
 extension Torus3Tests {
-    func testProject_pointOutsideTorus() {
+    @Test
+    func project_pointOutsideTorus() {
         let sut = Torus(
             center: .zero,
             axis: .unitZ,
@@ -480,7 +426,8 @@ extension Torus3Tests {
         )
     }
 
-    func testProject_pointInTube() {
+    @Test
+    func project_pointInTube() {
         let sut = Torus(
             center: .zero,
             axis: .unitZ,
@@ -498,7 +445,8 @@ extension Torus3Tests {
         )
     }
 
-    func testProject_pointInsideMajorRadius() {
+    @Test
+    func project_pointInsideMajorRadius() {
         let sut = Torus(
             center: .zero,
             axis: .unitZ,
@@ -516,7 +464,8 @@ extension Torus3Tests {
         )
     }
 
-    func testProject_pointOnTubeCenter() {
+    @Test
+    func project_pointOnTubeCenter() {
         let sut = Torus(
             center: .zero,
             axis: .unitZ,
@@ -534,7 +483,8 @@ extension Torus3Tests {
         )
     }
 
-    func testProject_pointOnCenter() {
+    @Test
+    func project_pointOnCenter() {
         let sut = Torus(
             center: .zero,
             axis: .unitZ,
@@ -552,7 +502,8 @@ extension Torus3Tests {
         )
     }
 
-    func testProject_tiltedTorus() {
+    @Test
+    func project_tiltedTorus() {
         let sut = Torus(
             center: .init(x: 10, y: 20, z: 30),
             axis: .one,
@@ -570,7 +521,8 @@ extension Torus3Tests {
         )
     }
 
-    func testProject_tiltedTorus_pointInTube() {
+    @Test
+    func project_tiltedTorus_pointInTube() {
         let sut = Torus(
             center: .init(x: 10, y: 20, z: 30),
             axis: .one,
@@ -592,7 +544,8 @@ extension Torus3Tests {
 // MARK: SignedDistanceMeasurableType Conformance
 
 extension Torus3Tests {
-    func testSignedDistance_pointOutsideTorus() {
+    @Test
+    func signedDistance_pointOutsideTorus() {
         let sut = Torus(
             center: .zero,
             axis: .unitZ,
@@ -603,10 +556,11 @@ extension Torus3Tests {
 
         let result = sut.signedDistance(to: point)
 
-        XCTAssertEqual(result, 17.977026029325163, accuracy: accuracy)
+        #expect(abs(result - 17.977026029325163) <= accuracy)
     }
 
-    func testSignedDistance_pointInTube() {
+    @Test
+    func signedDistance_pointInTube() {
         let sut = Torus(
             center: .zero,
             axis: .unitZ,
@@ -617,10 +571,11 @@ extension Torus3Tests {
 
         let result = sut.signedDistance(to: point)
 
-        XCTAssertEqual(result, -1.8377223398316205, accuracy: accuracy)
+        #expect(abs(result - -1.8377223398316205) <= accuracy)
     }
 
-    func testSignedDistance_pointInsideMajorRadius() {
+    @Test
+    func signedDistance_pointInsideMajorRadius() {
         let sut = Torus(
             center: .zero,
             axis: .unitZ,
@@ -631,10 +586,11 @@ extension Torus3Tests {
 
         let result = sut.signedDistance(to: point)
 
-        XCTAssertEqual(result, 10.811388300841896, accuracy: accuracy)
+        #expect(abs(result - 10.811388300841896) <= accuracy)
     }
 
-    func testSignedDistance_pointOnTubeCenter() {
+    @Test
+    func signedDistance_pointOnTubeCenter() {
         let sut = Torus(
             center: .zero,
             axis: .unitZ,
@@ -645,10 +601,11 @@ extension Torus3Tests {
 
         let result = sut.signedDistance(to: point)
 
-        XCTAssertEqual(result, -5.0, accuracy: accuracy)
+        #expect(abs(result - -5.0) <= accuracy)
     }
 
-    func testSignedDistance_pointOnCenter() {
+    @Test
+    func signedDistance_pointOnCenter() {
         let sut = Torus(
             center: .zero,
             axis: .unitZ,
@@ -659,10 +616,11 @@ extension Torus3Tests {
 
         let result = sut.signedDistance(to: point)
 
-        XCTAssertEqual(result, 15.0, accuracy: accuracy)
+        #expect(abs(result - 15.0) <= accuracy)
     }
 
-    func testSignedDistance_offCenterTorus_pointInTube() {
+    @Test
+    func signedDistance_offCenterTorus_pointInTube() {
         let sut = Torus(
             center: .init(x: 10, y: 20, z: 30),
             axis: .unitZ,
@@ -673,10 +631,11 @@ extension Torus3Tests {
 
         let result = sut.signedDistance(to: point)
 
-        XCTAssertEqual(result, -5.0, accuracy: accuracy)
+        #expect(abs(result - -5.0) <= accuracy)
     }
 
-    func testSignedDistance_offCenterTorus_pointOnCenter() {
+    @Test
+    func signedDistance_offCenterTorus_pointOnCenter() {
         let sut = Torus(
             center: .init(x: 10, y: 20, z: 30),
             axis: .unitZ,
@@ -687,10 +646,11 @@ extension Torus3Tests {
 
         let result = sut.signedDistance(to: point)
 
-        XCTAssertEqual(result, 15.0, accuracy: accuracy)
+        #expect(abs(result - 15.0) <= accuracy)
     }
 
-    func testSignedDistance_tiltedTorus_pointInTube() {
+    @Test
+    func signedDistance_tiltedTorus_pointInTube() {
         let sut = Torus(
             center: .init(x: 10, y: 20, z: 30),
             axis: .one,
@@ -701,10 +661,11 @@ extension Torus3Tests {
 
         let result = sut.signedDistance(to: point)
 
-        XCTAssertEqual(result, -2.4544854750067215, accuracy: accuracy)
+        #expect(abs(result - -2.4544854750067215) <= accuracy)
     }
 
-    func testSignedDistance_tiltedTorus_pointOnCenter() {
+    @Test
+    func signedDistance_tiltedTorus_pointOnCenter() {
         let sut = Torus(
             center: .init(x: 10, y: 20, z: 30),
             axis: .one,
@@ -715,6 +676,6 @@ extension Torus3Tests {
 
         let result = sut.signedDistance(to: point)
 
-        XCTAssertEqual(result, 15.0, accuracy: accuracy)
+        #expect(abs(result - 15.0) <= accuracy)
     }
 }

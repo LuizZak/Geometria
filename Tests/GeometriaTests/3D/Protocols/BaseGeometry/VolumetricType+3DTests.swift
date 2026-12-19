@@ -1,14 +1,15 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class VolumetricType_3DTests: XCTestCase {
-    func testContainsXYZ() {
+struct VolumetricType_3DTests {
+    @Test
+    func containsXYZ() {
         let sut = TestVolumetricType<Vector3D>()
         
-        XCTAssertTrue(sut.contains(x: 1, y: 2, z: 3))
+        #expect(sut.contains(x: 1, y: 2, z: 3))
         
-        XCTAssertEqual(sut.queriedPoint, .init(x: 1, y: 2, z: 3))
+        #expect(sut.queriedPoint == .init(x: 1, y: 2, z: 3))
     }
 }
 

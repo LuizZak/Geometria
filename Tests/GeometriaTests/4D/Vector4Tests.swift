@@ -1,583 +1,634 @@
-import XCTest
+import Foundation
+import Testing
 import Geometria
 import TestCommons
 
-class Vector4Tests: XCTestCase {
+struct Vector4Tests {
     typealias Vector = Vector4D
-    
-    func testCodable() throws {
+
+    @Test
+    func codable() throws {
         let sut = Vector(x: 0, y: 1, z: 2, w: 3)
         let encoder = JSONEncoder()
         let decoder = JSONDecoder()
-        
+
         let data = try encoder.encode(sut)
         let result = try decoder.decode(Vector.self, from: data)
-        
-        XCTAssertEqual(sut, result)
+
+        #expect(sut == result)
     }
-    
-    func testInitXYZW() {
+
+    @Test
+    func initXYZW() {
         let sut = Vector(x: 1, y: 2, z: 3, w: 4)
-        
-        XCTAssertEqual(sut.x, 1)
-        XCTAssertEqual(sut.y, 2)
-        XCTAssertEqual(sut.z, 3)
-        XCTAssertEqual(sut.w, 4)
+
+        #expect(sut.x == 1)
+        #expect(sut.y == 2)
+        #expect(sut.z == 3)
+        #expect(sut.w == 4)
     }
-    
-    func testInitRepeating() {
+
+    @Test
+    func initRepeating() {
         let sut = Vector(repeating: 1)
-        
-        XCTAssertEqual(sut.x, 1)
-        XCTAssertEqual(sut.y, 1)
-        XCTAssertEqual(sut.z, 1)
-        XCTAssertEqual(sut.w, 1)
+
+        #expect(sut.x == 1)
+        #expect(sut.y == 1)
+        #expect(sut.z == 1)
+        #expect(sut.w == 1)
     }
-    
-    func testInitWithTuple() {
+
+    @Test
+    func initWithTuple() {
         let sut = Vector((1, 2, 3, 4))
-        
-        XCTAssertEqual(sut.x, 1)
-        XCTAssertEqual(sut.y, 2)
-        XCTAssertEqual(sut.z, 3)
-        XCTAssertEqual(sut.w, 4)
+
+        #expect(sut.x == 1)
+        #expect(sut.y == 2)
+        #expect(sut.z == 3)
+        #expect(sut.w == 4)
     }
-    
-    func testDescription() {
+
+    @Test
+    func description() {
         let sut = Vector(x: 1, y: 2, z: 3, w: 4)
-        
-        XCTAssertEqual(sut.description, "Vector4<Double>(x: 1.0, y: 2.0, z: 3.0, w: 4.0)")
+
+        #expect(sut.description == "Vector4<Double>(x: 1.0, y: 2.0, z: 3.0, w: 4.0)")
     }
 }
 
 // MARK: VectorComparable Conformance
 
 extension Vector4Tests {
-    func testPointwiseMin() {
+    @Test
+    func pointwiseMin() {
         let vec1 = Vector(x: 2, y: -3, z: 5, w: 1)
         let vec2 = Vector(x: -1, y: 4, z: -6, w: 0)
-        
-        XCTAssertEqual(Vector.pointwiseMin(vec1, vec2), Vector(x: -1, y: -3, z: -6, w: 0))
+
+        #expect(Vector.pointwiseMin(vec1, vec2) == Vector(x: -1, y: -3, z: -6, w: 0))
     }
-    
-    func testPointwiseMax() {
+
+    @Test
+    func pointwiseMax() {
         let vec1 = Vector(x: 2, y: -3, z: 5, w: 1)
         let vec2 = Vector(x: -1, y: 4, z: -6, w: 0)
-        
-        XCTAssertEqual(Vector.pointwiseMax(vec1, vec2), Vector(x: 2, y: 4, z: 5, w: 1))
+
+        #expect(Vector.pointwiseMax(vec1, vec2) == Vector(x: 2, y: 4, z: 5, w: 1))
     }
-    
-    func testGreaterThan() {
-        XCTAssertTrue(Vector(x: 1, y: 1, z: 1, w: 1) > Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertFalse(Vector(x: 0, y: 1, z: 0, w: 0) > Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertFalse(Vector(x: 1, y: 0, z: 0, w: 0) > Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertFalse(Vector(x: 1, y: 1, z: 0, w: 0) > Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertFalse(Vector(x: 0, y: 0, z: 0, w: 0) > Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertFalse(Vector(x: -1, y: 0, z: 0, w: 0) > Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertFalse(Vector(x: 0, y: -1, z: 0, w: -1) > Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertFalse(Vector(x: 0, y: 0, z: -1, w: 0) > Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertFalse(Vector(x: -1, y: -1, z: -1, w: -1) > Vector(x: 0, y: 0, z: 0, w: 0))
+
+    @Test
+    func greaterThan() {
+        #expect(Vector(x: 1, y: 1, z: 1, w: 1) > Vector(x: 0, y: 0, z: 0, w: 0))
+        #expect(!(Vector(x: 0, y: 1, z: 0, w: 0) > Vector(x: 0, y: 0, z: 0, w: 0)))
+        #expect(!(Vector(x: 1, y: 0, z: 0, w: 0) > Vector(x: 0, y: 0, z: 0, w: 0)))
+        #expect(!(Vector(x: 1, y: 1, z: 0, w: 0) > Vector(x: 0, y: 0, z: 0, w: 0)))
+        #expect(!(Vector(x: 0, y: 0, z: 0, w: 0) > Vector(x: 0, y: 0, z: 0, w: 0)))
+        #expect(!(Vector(x: -1, y: 0, z: 0, w: 0) > Vector(x: 0, y: 0, z: 0, w: 0)))
+        #expect(!(Vector(x: 0, y: -1, z: 0, w: -1) > Vector(x: 0, y: 0, z: 0, w: 0)))
+        #expect(!(Vector(x: 0, y: 0, z: -1, w: 0) > Vector(x: 0, y: 0, z: 0, w: 0)))
+        #expect(!(Vector(x: -1, y: -1, z: -1, w: -1) > Vector(x: 0, y: 0, z: 0, w: 0)))
     }
-    
-    func testGreaterThanOrEqualTo() {
-        XCTAssertTrue(Vector(x: 1, y: 1, z: 1, w: 1) >= Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertTrue(Vector(x: 0, y: 1, z: 0, w: 0) >= Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertTrue(Vector(x: 1, y: 0, z: 0, w: 0) >= Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertTrue(Vector(x: 1, y: 1, z: 0, w: 1) >= Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertTrue(Vector(x: 0, y: 0, z: 0, w: 0) >= Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertFalse(Vector(x: -1, y: 0, z: 0, w: 0) >= Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertFalse(Vector(x: 0, y: -1, z: 0, w: -1) >= Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertFalse(Vector(x: 0, y: 0, z: -1, w: 0) >= Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertFalse(Vector(x: -1, y: -1, z: -1, w: -1) >= Vector(x: 0, y: 0, z: 0, w: 0))
+
+    @Test
+    func greaterThanOrEqualTo() {
+        #expect(Vector(x: 1, y: 1, z: 1, w: 1) >= Vector(x: 0, y: 0, z: 0, w: 0))
+        #expect(Vector(x: 0, y: 1, z: 0, w: 0) >= Vector(x: 0, y: 0, z: 0, w: 0))
+        #expect(Vector(x: 1, y: 0, z: 0, w: 0) >= Vector(x: 0, y: 0, z: 0, w: 0))
+        #expect(Vector(x: 1, y: 1, z: 0, w: 1) >= Vector(x: 0, y: 0, z: 0, w: 0))
+        #expect(Vector(x: 0, y: 0, z: 0, w: 0) >= Vector(x: 0, y: 0, z: 0, w: 0))
+        #expect(!(Vector(x: -1, y: 0, z: 0, w: 0) >= Vector(x: 0, y: 0, z: 0, w: 0)))
+        #expect(!(Vector(x: 0, y: -1, z: 0, w: -1) >= Vector(x: 0, y: 0, z: 0, w: 0)))
+        #expect(!(Vector(x: 0, y: 0, z: -1, w: 0) >= Vector(x: 0, y: 0, z: 0, w: 0)))
+        #expect(!(Vector(x: -1, y: -1, z: -1, w: -1) >= Vector(x: 0, y: 0, z: 0, w: 0)))
     }
-    
-    func testLessThan() {
-        XCTAssertFalse(Vector(x: 1, y: 1, z: 1, w: 1) < Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertFalse(Vector(x: 0, y: 1, z: 0, w: 0) < Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertFalse(Vector(x: 1, y: 0, z: 0, w: 0) < Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertFalse(Vector(x: 1, y: 1, z: 0, w: 1) < Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertFalse(Vector(x: 0, y: 0, z: 0, w: 0) < Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertFalse(Vector(x: -1, y: 0, z: 0, w: 0) < Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertFalse(Vector(x: 0, y: -1, z: 0, w: -1) < Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertFalse(Vector(x: 0, y: 0, z: -1, w: 0) < Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertTrue(Vector(x: -1, y: -1, z: -1, w: -1) < Vector(x: 0, y: 0, z: 0, w: 0))
+
+    @Test
+    func lessThan() {
+        #expect(!(Vector(x: 1, y: 1, z: 1, w: 1) < Vector(x: 0, y: 0, z: 0, w: 0)))
+        #expect(!(Vector(x: 0, y: 1, z: 0, w: 0) < Vector(x: 0, y: 0, z: 0, w: 0)))
+        #expect(!(Vector(x: 1, y: 0, z: 0, w: 0) < Vector(x: 0, y: 0, z: 0, w: 0)))
+        #expect(!(Vector(x: 1, y: 1, z: 0, w: 1) < Vector(x: 0, y: 0, z: 0, w: 0)))
+        #expect(!(Vector(x: 0, y: 0, z: 0, w: 0) < Vector(x: 0, y: 0, z: 0, w: 0)))
+        #expect(!(Vector(x: -1, y: 0, z: 0, w: 0) < Vector(x: 0, y: 0, z: 0, w: 0)))
+        #expect(!(Vector(x: 0, y: -1, z: 0, w: -1) < Vector(x: 0, y: 0, z: 0, w: 0)))
+        #expect(!(Vector(x: 0, y: 0, z: -1, w: 0) < Vector(x: 0, y: 0, z: 0, w: 0)))
+        #expect(Vector(x: -1, y: -1, z: -1, w: -1) < Vector(x: 0, y: 0, z: 0, w: 0))
     }
-    
-    func testLessThanOrEqualTo() {
-        XCTAssertFalse(Vector(x: 1, y: 1, z: 1, w: 1) <= Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertFalse(Vector(x: 0, y: 1, z: 0, w: 0) <= Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertFalse(Vector(x: 1, y: 0, z: 0, w: 0) <= Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertFalse(Vector(x: 1, y: 1, z: 0, w: 1) <= Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertTrue(Vector(x: 0, y: 0, z: 0, w: 0) <= Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertTrue(Vector(x: -1, y: 0, z: 0, w: 0) <= Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertTrue(Vector(x: 0, y: -1, z: 0, w: -1) <= Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertTrue(Vector(x: 0, y: 0, z: -1, w: 0) <= Vector(x: 0, y: 0, z: 0, w: 0))
-        XCTAssertTrue(Vector(x: -1, y: -1, z: -1, w: 0) <= Vector(x: 0, y: 0, z: 0, w: 0))
+
+    @Test
+    func lessThanOrEqualTo() {
+        #expect(!(Vector(x: 1, y: 1, z: 1, w: 1) <= Vector(x: 0, y: 0, z: 0, w: 0)))
+        #expect(!(Vector(x: 0, y: 1, z: 0, w: 0) <= Vector(x: 0, y: 0, z: 0, w: 0)))
+        #expect(!(Vector(x: 1, y: 0, z: 0, w: 0) <= Vector(x: 0, y: 0, z: 0, w: 0)))
+        #expect(!(Vector(x: 1, y: 1, z: 0, w: 1) <= Vector(x: 0, y: 0, z: 0, w: 0)))
+        #expect(Vector(x: 0, y: 0, z: 0, w: 0) <= Vector(x: 0, y: 0, z: 0, w: 0))
+        #expect(Vector(x: -1, y: 0, z: 0, w: 0) <= Vector(x: 0, y: 0, z: 0, w: 0))
+        #expect(Vector(x: 0, y: -1, z: 0, w: -1) <= Vector(x: 0, y: 0, z: 0, w: 0))
+        #expect(Vector(x: 0, y: 0, z: -1, w: 0) <= Vector(x: 0, y: 0, z: 0, w: 0))
+        #expect(Vector(x: -1, y: -1, z: -1, w: 0) <= Vector(x: 0, y: 0, z: 0, w: 0))
     }
 }
 
 // MARK: AdditiveArithmetic Conformance
 
 extension Vector4Tests {
-    func testZero() {
+    @Test
+    func zero() {
         let result = Vector.zero
-        
-        XCTAssertEqual(result.x, 0)
-        XCTAssertEqual(result.y, 0)
-        XCTAssertEqual(result.z, 0)
-        XCTAssertEqual(result.w, 0)
+
+        #expect(result.x == 0)
+        #expect(result.y == 0)
+        #expect(result.z == 0)
+        #expect(result.w == 0)
     }
 }
 
 // MARK: VectorAdditive Conformance
 
 extension Vector4Tests {
-    func testNonZeroScalarCount() {
+    @Test
+    func nonZeroScalarCount() {
         let vec0 = Vector(x:  0, y:  0, z:  0, w: 0)
         let vec1 = Vector(x:  1, y:  0, z:  0, w: 0)
         let vec2 = Vector(x:  1, y: -1, z:  0, w: 0)
         let vec3 = Vector(x: -1, y:  0, z:  1, w: 1)
         let vec4 = Vector(x: -1, y:  1, z: -1, w: 1)
 
-        XCTAssertEqual(vec0.nonZeroScalarCount, 0)
-        XCTAssertEqual(vec1.nonZeroScalarCount, 1)
-        XCTAssertEqual(vec2.nonZeroScalarCount, 2)
-        XCTAssertEqual(vec3.nonZeroScalarCount, 3)
-        XCTAssertEqual(vec4.nonZeroScalarCount, 4)
+        #expect(vec0.nonZeroScalarCount == 0)
+        #expect(vec1.nonZeroScalarCount == 1)
+        #expect(vec2.nonZeroScalarCount == 2)
+        #expect(vec3.nonZeroScalarCount == 3)
+        #expect(vec4.nonZeroScalarCount == 4)
     }
-    
-    func testAddition() {
+
+    @Test
+    func addition() {
         let vec1 = Vector(x: 1, y: 2, z: 3, w: 4)
         let vec2 = Vector(x: 5, y: 6, z: 7, w: 8)
-        
+
         let result = vec1 + vec2
-        
-        XCTAssertEqual(result.x, 6)
-        XCTAssertEqual(result.y, 8)
-        XCTAssertEqual(result.z, 10)
-        XCTAssertEqual(result.w, 12)
+
+        #expect(result.x == 6)
+        #expect(result.y == 8)
+        #expect(result.z == 10)
+        #expect(result.w == 12)
     }
-    
-    func testAddition_isCommutative() {
+
+    @Test
+    func addition_isCommutative() {
         let vec1 = Vector(x: 1, y: 2, z: 3, w: 4)
         let vec2 = Vector(x: 5, y: 6, z: 7, w: 8)
-        
-        XCTAssertEqual(vec1 + vec2, vec2 + vec1)
+
+        #expect(vec1 + vec2 == vec2 + vec1)
     }
-    
-    func testAddition_withScalar() {
+
+    @Test
+    func addition_withScalar() {
         let vec1 = Vector(x: 1, y: 2, z: 3, w: 4)
         let num = 5.0
-        
+
         let result = vec1 + num
-        
-        XCTAssertEqual(result.x, 6)
-        XCTAssertEqual(result.y, 7)
-        XCTAssertEqual(result.z, 8)
-        XCTAssertEqual(result.w, 9)
+
+        #expect(result.x == 6)
+        #expect(result.y == 7)
+        #expect(result.z == 8)
+        #expect(result.w == 9)
     }
-    
-    func testSubtraction() {
+
+    @Test
+    func subtraction() {
         let vec1 = Vector(x: 1, y: 2, z: 3, w: 4)
         let vec2 = Vector(x: 7, y: 11, z: 13, w: 17)
-        
+
         let result = vec1 - vec2
-        
-        XCTAssertEqual(result.x, -6)
-        XCTAssertEqual(result.y, -9)
-        XCTAssertEqual(result.z, -10)
-        XCTAssertEqual(result.w, -13)
+
+        #expect(result.x == -6)
+        #expect(result.y == -9)
+        #expect(result.z == -10)
+        #expect(result.w == -13)
     }
-    
-    func testSubtraction_withScalar() {
+
+    @Test
+    func subtraction_withScalar() {
         let vec1 = Vector(x: 1, y: 2, z: 3, w: 4)
         let num = 5.0
-        
+
         let result = vec1 - num
-        
-        XCTAssertEqual(result.x, -4)
-        XCTAssertEqual(result.y, -3)
-        XCTAssertEqual(result.z, -2)
-        XCTAssertEqual(result.w, -1)
+
+        #expect(result.x == -4)
+        #expect(result.y == -3)
+        #expect(result.z == -2)
+        #expect(result.w == -1)
     }
 }
 
 // MARK: VectorMultiplicative Conformance
 
 extension Vector4Tests {
-    func testOne() {
+    @Test
+    func one() {
         let result = Vector.one
-        
-        XCTAssertEqual(result.x, 1)
-        XCTAssertEqual(result.y, 1)
-        XCTAssertEqual(result.z, 1)
-        XCTAssertEqual(result.w, 1)
+
+        #expect(result.x == 1)
+        #expect(result.y == 1)
+        #expect(result.z == 1)
+        #expect(result.w == 1)
     }
-    
-    func testDot() {
+
+    @Test
+    func dot() {
         let vec1 = Vector(x: 1, y: 2, z: 3, w: -5)
         let vec2 = Vector(x: -7, y: 11, z: 13, w: 17)
-        
+
         let result = vec1.dot(vec2)
-        
-        XCTAssertEqual(result, -31)
+
+        #expect(result == -31)
     }
-    
-    func testMultiplication() {
+
+    @Test
+    func multiplication() {
         let vec1 = Vector(x: -1, y: 2, z: 3, w: 4)
         let vec2 = Vector(x: 5, y: 6, z: -7, w: 8)
-        
+
         let result = vec1 * vec2
-        
-        XCTAssertEqual(result.x, -5)
-        XCTAssertEqual(result.y, 12)
-        XCTAssertEqual(result.z, -21)
-        XCTAssertEqual(result.w, 32)
+
+        #expect(result.x == -5)
+        #expect(result.y == 12)
+        #expect(result.z == -21)
+        #expect(result.w == 32)
     }
-    
-    func testMultiplication_isCommutative() {
+
+    @Test
+    func multiplication_isCommutative() {
         let vec1 = Vector(x: -1, y: 2, z: 3, w: 4)
         let vec2 = Vector(x: 5, y: 6, z: -7, w: 8)
-        
-        XCTAssertEqual(vec1 * vec2, vec2 * vec1)
+
+        #expect(vec1 * vec2 == vec2 * vec1)
     }
-    
-    func testMultiplication_withScalar() {
+
+    @Test
+    func multiplication_withScalar() {
         let vec1 = Vector(x: 1, y: 2, z: 3, w: 4)
         let num = 5.0
-        
+
         let result = vec1 * num
-        
-        XCTAssertEqual(result.x, 5)
-        XCTAssertEqual(result.y, 10)
-        XCTAssertEqual(result.z, 15)
-        XCTAssertEqual(result.w, 20)
+
+        #expect(result.x == 5)
+        #expect(result.y == 10)
+        #expect(result.z == 15)
+        #expect(result.w == 20)
     }
-    
-    func testMultiplication_withScalar_isCommutative() {
+
+    @Test
+    func multiplication_withScalar_isCommutative() {
         let vec1 = Vector(x: 1, y: 2, z: 3, w: 4)
         let num = 5.0
-        
-        XCTAssertEqual(vec1 * num, num * vec1)
+
+        #expect(vec1 * num == num * vec1)
     }
 }
 
 // MARK: VectorSigned Conformance
 
 extension Vector4Tests {
-    func testAbsolute() {
+    @Test
+    func absolute() {
         let sut = Vector(x: 0, y: -1, z: 2, w: -3)
-        
+
         let result = sut.absolute
-        
-        XCTAssertEqual(result.x, 0)
-        XCTAssertEqual(result.y, 1)
-        XCTAssertEqual(result.z, 2)
-        XCTAssertEqual(result.w, 3)
+
+        #expect(result.x == 0)
+        #expect(result.y == 1)
+        #expect(result.z == 2)
+        #expect(result.w == 3)
     }
-    
-    func testSign_mixedSigns() {
+
+    @Test
+    func sign_mixedSigns() {
         let sut = Vector(x: 0, y: -1, z: 2, w: -3)
-        
+
         let result = sut.sign
-        
-        XCTAssertEqual(result.x, 0)
-        XCTAssertEqual(result.y, -1)
-        XCTAssertEqual(result.z, 1)
-        XCTAssertEqual(result.w, -1)
+
+        #expect(result.x == 0)
+        #expect(result.y == -1)
+        #expect(result.z == 1)
+        #expect(result.w == -1)
     }
-    
-    func testSign_allZeros() {
+
+    @Test
+    func sign_allZeros() {
         let sut = Vector(x: 0, y: 0, z: 0, w: 0)
-        
+
         let result = sut.sign
-        
-        XCTAssertEqual(result.x, 0)
-        XCTAssertEqual(result.y, 0)
-        XCTAssertEqual(result.z, 0)
-        XCTAssertEqual(result.w, 0)
+
+        #expect(result.x == 0)
+        #expect(result.y == 0)
+        #expect(result.z == 0)
+        #expect(result.w == 0)
     }
-    
-    func testSign_allPositives() {
+
+    @Test
+    func sign_allPositives() {
         let sut = Vector(x: 1, y: 1, z: 1, w: 1)
-        
+
         let result = sut.sign
-        
-        XCTAssertEqual(result.x, 1)
-        XCTAssertEqual(result.y, 1)
-        XCTAssertEqual(result.z, 1)
-        XCTAssertEqual(result.w, 1)
+
+        #expect(result.x == 1)
+        #expect(result.y == 1)
+        #expect(result.z == 1)
+        #expect(result.w == 1)
     }
-    
-    func testSign_allNegatives() {
+
+    @Test
+    func sign_allNegatives() {
         let sut = Vector(x: -1, y: -2, z: -3, w: -4)
-        
+
         let result = sut.sign
-        
-        XCTAssertEqual(result.x, -1)
-        XCTAssertEqual(result.y, -1)
-        XCTAssertEqual(result.z, -1)
-        XCTAssertEqual(result.w, -1)
+
+        #expect(result.x == -1)
+        #expect(result.y == -1)
+        #expect(result.z == -1)
+        #expect(result.w == -1)
     }
-    
-    func testNegate() {
+
+    @Test
+    func negate() {
         let sut = Vector(x: 0, y: -1, z: 2, w: -3)
-        
+
         let result = -sut
-        
-        XCTAssertEqual(result.x, 0)
-        XCTAssertEqual(result.y, 1)
-        XCTAssertEqual(result.z, -2)
-        XCTAssertEqual(result.w, 3)
+
+        #expect(result.x == 0)
+        #expect(result.y == 1)
+        #expect(result.z == -2)
+        #expect(result.w == 3)
     }
 }
 
 // MARK: VectorDivisible Conformance
 extension Vector4Tests {
-    func testDivide() {
+    @Test
+    func divide() {
         let vec1 = Vector(x: 0, y: 1, z: -2, w: 3)
         let vec2 = Vector(x: 1, y: 2, z: 3, w: -4)
-        
+
         let result = vec1 / vec2
-        
-        XCTAssertEqual(result.x, 0.0)
-        XCTAssertEqual(result.y, 0.5)
-        XCTAssertEqual(result.z, -0.6666666666666666)
-        XCTAssertEqual(result.w, -0.75)
+
+        #expect(result.x == 0.0)
+        #expect(result.y == 0.5)
+        #expect(result.z == -0.6666666666666666)
+        #expect(result.w == -0.75)
     }
-    
-    func testDivide_withScalarOnRHS() {
+
+    @Test
+    func divide_withScalarOnRHS() {
         let vec1 = Vector(x: 0, y: 1, z: -2, w: 3)
         let num = 5.0
-        
+
         let result = vec1 / num
-        
-        XCTAssertEqual(result.x, 0.0)
-        XCTAssertEqual(result.y, 0.2)
-        XCTAssertEqual(result.z, -0.4)
-        XCTAssertEqual(result.w, 0.6)
+
+        #expect(result.x == 0.0)
+        #expect(result.y == 0.2)
+        #expect(result.z == -0.4)
+        #expect(result.w == 0.6)
     }
-    
-    func testDivide_withScalarOnLHS() {
+
+    @Test
+    func divide_withScalarOnLHS() {
         let num = 5.0
         let vec1 = Vector(x: 1, y: 2, z: -3, w: 4.5)
-        
+
         let result = num / vec1
-        
-        XCTAssertEqual(result.x, 5.0)
-        XCTAssertEqual(result.y, 2.5)
-        XCTAssertEqual(result.z, -1.6666666666666667)
-        XCTAssertEqual(result.w, 1.1111111111111112)
+
+        #expect(result.x == 5.0)
+        #expect(result.y == 2.5)
+        #expect(result.z == -1.6666666666666667)
+        #expect(result.w == 1.1111111111111112)
     }
 }
 
 // MARK: VectorFloatingPoint Conformance
 
 extension Vector4Tests {
-    func testAddingProduct_vectorVector() {
+    @Test
+    func addingProduct_vectorVector() {
         let vec1 = Vector(x: -1, y: 2, z: 3, w: 4)
         let vec2 = Vector(x: 5, y: 6, z: -7, w: 8)
         let vec3 = Vector(x: 13, y: -9, z: 2, w: 5)
-        
+
         let result = vec1.addingProduct(vec2, vec3)
-        
-        XCTAssertEqual(result.x, 64)
-        XCTAssertEqual(result.y, -52)
-        XCTAssertEqual(result.z, -11)
-        XCTAssertEqual(result.w, 44)
+
+        #expect(result.x == 64)
+        #expect(result.y == -52)
+        #expect(result.z == -11)
+        #expect(result.w == 44)
     }
-    
-    func testAddingProduct_vectorScalar() {
+
+    @Test
+    func addingProduct_vectorScalar() {
         let vec1 = Vector(x: -1, y: 2, z: 3, w: 4)
         let vec2 = Vector(x: 5, y: 6, z: -7, w: 8)
         let num = 5.0
-        
+
         let result = vec1.addingProduct(vec2, num)
-        
-        XCTAssertEqual(result.x, 24)
-        XCTAssertEqual(result.y, 32)
-        XCTAssertEqual(result.z, -32)
-        XCTAssertEqual(result.w, 44)
+
+        #expect(result.x == 24)
+        #expect(result.y == 32)
+        #expect(result.z == -32)
+        #expect(result.w == 44)
     }
-    
-    func testAddingProduct_scalarVector() {
+
+    @Test
+    func addingProduct_scalarVector() {
         let vec1 = Vector(x: -1, y: 2, z: 3, w: 4)
         let num = 5.0
         let vec2 = Vector(x: 5, y: 6, z: -7, w: 8)
-        
+
         let result = vec1.addingProduct(num, vec2)
-        
-        XCTAssertEqual(result.x, 24)
-        XCTAssertEqual(result.y, 32)
-        XCTAssertEqual(result.z, -32)
-        XCTAssertEqual(result.w, 44)
+
+        #expect(result.x == 24)
+        #expect(result.y == 32)
+        #expect(result.z == -32)
+        #expect(result.w == 44)
     }
-    
-    func testRounded_withRoundingRule() {
+
+    @Test
+    func rounded_withRoundingRule() {
         let sut = Vector(x: 0, y: 1.2, z: -2.5, w: 3.6)
-        
+
         let result = sut.rounded(.toNearestOrEven)
-        
-        XCTAssertEqual(result.x, 0.0)
-        XCTAssertEqual(result.y, 1.0)
-        XCTAssertEqual(result.z, -2.0)
-        XCTAssertEqual(result.w, 4.0)
+
+        #expect(result.x == 0.0)
+        #expect(result.y == 1.0)
+        #expect(result.z == -2.0)
+        #expect(result.w == 4.0)
     }
-    
-    func testRounded() {
+
+    @Test
+    func rounded() {
         let sut = Vector(x: 0, y: 1.2, z: -2.5, w: 3.6)
-        
+
         let result = sut.rounded()
-        
-        XCTAssertEqual(result.x, 0.0)
-        XCTAssertEqual(result.y, 1.0)
-        XCTAssertEqual(result.z, -3.0)
-        XCTAssertEqual(result.w, 4.0)
+
+        #expect(result.x == 0.0)
+        #expect(result.y == 1.0)
+        #expect(result.z == -3.0)
+        #expect(result.w == 4.0)
     }
-    
-    func testCeil() {
+
+    @Test
+    func ceil() {
         let sut = Vector(x: 0, y: 1.2, z: -2.5, w: 3.6)
-        
+
         let result = sut.ceil()
-        
-        XCTAssertEqual(result.x, 0.0)
-        XCTAssertEqual(result.y, 2.0)
-        XCTAssertEqual(result.z, -2.0)
-        XCTAssertEqual(result.w, 4.0)
+
+        #expect(result.x == 0.0)
+        #expect(result.y == 2.0)
+        #expect(result.z == -2.0)
+        #expect(result.w == 4.0)
     }
-    
-    func testFloor() {
+
+    @Test
+    func floor() {
         let sut = Vector(x: 0, y: 1.2, z: -2.5, w: 3.6)
-        
+
         let result = sut.floor()
-        
-        XCTAssertEqual(result.x, 0.0)
-        XCTAssertEqual(result.y, 1.0)
-        XCTAssertEqual(result.z, -3.0)
-        XCTAssertEqual(result.w, 3.0)
+
+        #expect(result.x == 0.0)
+        #expect(result.y == 1.0)
+        #expect(result.z == -3.0)
+        #expect(result.w == 3.0)
     }
-    
-    func testModulo() {
+
+    @Test
+    func modulo() {
         let vec1 = Vector(x: -1, y: 2, z: 3, w: 4)
         let vec2 = Vector(x: 5, y: 6, z: -7, w: 8)
-        
+
         let result = vec1 % vec2
-        
-        XCTAssertEqual(result.x, -1)
-        XCTAssertEqual(result.y, 2.0)
-        XCTAssertEqual(result.z, 3.0)
-        XCTAssertEqual(result.w, 4.0)
+
+        #expect(result.x == -1)
+        #expect(result.y == 2.0)
+        #expect(result.z == 3.0)
+        #expect(result.w == 4.0)
     }
-    
-    func testModulo_withScalar() {
+
+    @Test
+    func modulo_withScalar() {
         let vec1 = Vector(x: -1, y: 2, z: 3, w: 4)
         let num = 3.0
-        
+
         let result = vec1 % num
-        
-        XCTAssertEqual(result.x, -1)
-        XCTAssertEqual(result.y, 2.0)
-        XCTAssertEqual(result.z, 0.0)
-        XCTAssertEqual(result.w, 1.0)
+
+        #expect(result.x == -1)
+        #expect(result.y == 2.0)
+        #expect(result.z == 0.0)
+        #expect(result.w == 1.0)
     }
 }
 
 // MARK: Vector4FloatingPoint Conformance
 
 extension Vector4Tests {
-    func testInitWithBinaryInteger() {
+    @Test
+    func initWithBinaryInteger() {
         let vec = Vector4i(x: 1, y: 2, z: 3, w: 4)
-        
+
         let result = Vector(vec)
-        
-        XCTAssertEqual(result.x, 1.0)
-        XCTAssertEqual(result.y, 2.0)
-        XCTAssertEqual(result.z, 3.0)
-        XCTAssertEqual(result.w, 4.0)
+
+        #expect(result.x == 1.0)
+        #expect(result.y == 2.0)
+        #expect(result.z == 3.0)
+        #expect(result.w == 4.0)
     }
 }
 
 // MARK: SignedDistanceMeasurableType Conformance
 
 extension Vector4Tests {
-    func testSignedDistanceTo() {
+    @Test
+    func signedDistanceTo() {
         let vec1 = Vector(x: 1, y: 2, z: 3, w: 4)
         let vec2 = Vector(x: 17, y: 19, z: 23, w: 27)
-        
+
         let result = vec1.signedDistance(to: vec2)
-        
-        XCTAssertEqual(result, 38.39270764090493)
+
+        #expect(result == 38.39270764090493)
     }
 }
 
 // MARK: VectorReal Conformance
 
 extension Vector4Tests {
-    func testPowFactor_double() {
+    @Test
+    func powFactor_double() {
         let vec = Vector(x: 2, y: 3, z: 5, w: 7)
-        
+
         let result = Vector.pow(vec, 6.0)
-        
-        XCTAssertEqual(result.x, 64.0)
-        XCTAssertEqual(result.y, 729.0)
-        XCTAssertEqual(result.z, 15625.0)
-        XCTAssertEqual(result.w, 117649.0)
+
+        #expect(result.x == 64.0)
+        #expect(result.y == 729.0)
+        #expect(result.z == 15625.0)
+        #expect(result.w == 117649.0)
     }
-    
-    func testPowFactor_double_negativeBase() {
+
+    @Test
+    func powFactor_double_negativeBase() {
         let vec = Vector(x: -2, y: -3, z: -5, w: -7)
-        
+
         let result = Vector.pow(vec, 6.0)
-        
-        XCTAssertTrue(result.x.isNaN)
-        XCTAssertTrue(result.y.isNaN)
-        XCTAssertTrue(result.z.isNaN)
-        XCTAssertTrue(result.w.isNaN)
+
+        #expect(result.x.isNaN)
+        #expect(result.y.isNaN)
+        #expect(result.z.isNaN)
+        #expect(result.w.isNaN)
     }
-    
-    func testPowFactor_integer() {
+
+    @Test
+    func powFactor_integer() {
         let vec = Vector(x: 2, y: 3, z: 5, w: 7)
-        
+
         let result = Vector.pow(vec, 6)
-        
-        XCTAssertEqual(result.x, 64.0)
-        XCTAssertEqual(result.y, 729.0)
-        XCTAssertEqual(result.z, 15625.0)
-        XCTAssertEqual(result.w, 117649.0)
+
+        #expect(result.x == 64.0)
+        #expect(result.y == 729.0)
+        #expect(result.z == 15625.0)
+        #expect(result.w == 117649.0)
     }
-    
-    func testPowFactor_integer_negativeBase() {
+
+    @Test
+    func powFactor_integer_negativeBase() {
         let vec = Vector(x: -2, y: -3, z: -5, w: -7)
-        
+
         let result = Vector.pow(vec, 6)
-        
-        XCTAssertEqual(result.x, 64.0)
-        XCTAssertEqual(result.y, 729.0)
-        XCTAssertEqual(result.z, 15625.0)
-        XCTAssertEqual(result.w, 117649.0)
+
+        #expect(result.x == 64.0)
+        #expect(result.y == 729.0)
+        #expect(result.z == 15625.0)
+        #expect(result.w == 117649.0)
     }
-    
-    func testPowVector() {
+
+    @Test
+    func powVector() {
         let vec = Vector(x: 2, y: 3, z: 5, w: 6)
         let power = Vector(x: 7, y: 8, z: 9, w: 10)
-        
+
         let result = Vector.pow(vec, power)
-        
-        XCTAssertEqual(result.x, 128.0)
-        XCTAssertEqual(result.y, 6561.0)
-        XCTAssertEqual(result.z, 1953125.0)
-        XCTAssertEqual(result.w, 60466176.0)
+
+        #expect(result.x == 128.0)
+        #expect(result.y == 6561.0)
+        #expect(result.z == 1953125.0)
+        #expect(result.w == 60466176.0)
     }
-    
-    func testPowVector_negativeBase() {
+
+    @Test
+    func powVector_negativeBase() {
         let vec = Vector(x: -2, y: -3, z: -5, w: -6)
         let power = Vector(x: 7, y: 8, z: 9, w: 10)
-        
+
         let result = Vector.pow(vec, power)
-        
-        XCTAssertTrue(result.x.isNaN)
-        XCTAssertTrue(result.y.isNaN)
-        XCTAssertTrue(result.z.isNaN)
-        XCTAssertTrue(result.w.isNaN)
+
+        #expect(result.x.isNaN)
+        #expect(result.y.isNaN)
+        #expect(result.z.isNaN)
+        #expect(result.w.isNaN)
     }
 }

@@ -1,13 +1,14 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
 @testable import GeometriaClipping
 
-class Compound2ParametricTests: XCTestCase {
+struct Compound2ParametricTests {
     typealias Sut = Compound2Parametric<Vector2D>
 
-    func testContains_onSimplexVertex() {
+    @Test
+    func contains_onSimplexVertex() {
         let sut = makeSut(lines: [
             .init(x1: -150, y1: -150, x2: 150, y2: 0),
             .init(x1: 150, y1: 0, x2: -150, y2: 150),

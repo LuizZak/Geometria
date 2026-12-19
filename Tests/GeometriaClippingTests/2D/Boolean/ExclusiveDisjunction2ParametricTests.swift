@@ -1,13 +1,14 @@
 import Geometria
 import TestCommons
-import XCTest
+import Testing
 
 @testable import GeometriaClipping
 
-class ExclusiveDisjunction2ParametricTests: XCTestCase {
+struct ExclusiveDisjunction2ParametricTests {
     let accuracy: Double = 1e-12
 
-    func testExclusiveDisjunction_vennDiagram() {
+    @Test
+    func exclusiveDisjunction_vennDiagram() {
         let lhs = Circle2Parametric.makeTestCircle(center: .init(x: -90, y: 0), radius: 200)
         let rhs = Circle2Parametric.makeTestCircle(center: .init(x:  90, y: 0), radius: 200)
         let sut = ExclusiveDisjunction2Parametric(lhs, rhs, tolerance: accuracy)
@@ -24,7 +25,8 @@ class ExclusiveDisjunction2ParametricTests: XCTestCase {
         }
     }
 
-    func testExclusiveDisjunction_lhsContainsRhs() {
+    @Test
+    func exclusiveDisjunction_lhsContainsRhs() {
         let lhs = Circle2Parametric.makeTestCircle(radius: 100.0)
         let rhs = Circle2Parametric.makeTestCircle(radius: 80.0)
         let sut = ExclusiveDisjunction2Parametric(lhs, rhs, tolerance: accuracy)
@@ -38,7 +40,8 @@ class ExclusiveDisjunction2ParametricTests: XCTestCase {
         }
     }
 
-    func testExclusiveDisjunction_rhsContainsLhs() {
+    @Test
+    func exclusiveDisjunction_rhsContainsLhs() {
         let lhs = Circle2Parametric.makeTestCircle(radius: 80.0)
         let rhs = Circle2Parametric.makeTestCircle(radius: 100.0)
         let sut = ExclusiveDisjunction2Parametric(lhs, rhs, tolerance: accuracy)
@@ -52,7 +55,8 @@ class ExclusiveDisjunction2ParametricTests: XCTestCase {
         }
     }
 
-    func testExclusiveDisjunction_noExclusiveDisjunctionOrContainment() {
+    @Test
+    func exclusiveDisjunction_noExclusiveDisjunctionOrContainment() {
         let lhs = Circle2Parametric.makeTestCircle(center: .init(x: -100, y: 0), radius: 50.0)
         let rhs = Circle2Parametric.makeTestCircle(center: .init(x: 100, y: 0), radius: 50.0)
         let sut = ExclusiveDisjunction2Parametric(lhs, rhs, tolerance: accuracy)
@@ -66,7 +70,8 @@ class ExclusiveDisjunction2ParametricTests: XCTestCase {
         }
     }
 
-    func testExclusiveDisjunction_lines_lines() {
+    @Test
+    func exclusiveDisjunction_lines_lines() {
         let lhs = LinePolygon2Parametric.makeStar()
         let rhs = LinePolygon2Parametric.makeHexagon(radius: 80.0)
         let sut = ExclusiveDisjunction2Parametric(lhs, rhs, tolerance: accuracy)
@@ -80,7 +85,8 @@ class ExclusiveDisjunction2ParametricTests: XCTestCase {
         }
     }
 
-    func testExclusiveDisjunction_lines_arcs() {
+    @Test
+    func exclusiveDisjunction_lines_arcs() {
         let lhs = LinePolygon2Parametric.makeHexagon()
         let rhs = Circle2Parametric.makeTestCircle(radius: 95)
 
@@ -95,7 +101,8 @@ class ExclusiveDisjunction2ParametricTests: XCTestCase {
         }
     }
 
-    func testExclusiveDisjunction_concaveShape() {
+    @Test
+    func exclusiveDisjunction_concaveShape() {
         let lhs = LinePolygon2Parametric.makeCShape()
         let rhs = LinePolygon2Parametric.makeRectangle(width: 10, height: 120)
         let sut = ExclusiveDisjunction2Parametric(lhs, rhs, tolerance: accuracy)
@@ -109,7 +116,8 @@ class ExclusiveDisjunction2ParametricTests: XCTestCase {
         }
     }
 
-    func testExclusiveDisjunction_rhsOccludesLhsHole() {
+    @Test
+    func exclusiveDisjunction_rhsOccludesLhsHole() {
         let radius: Double = 50.0
         let circles = [
             Circle2Parametric.makeTestCircle(center: .init(x: 110, y: 95), radius: radius),
@@ -132,7 +140,8 @@ class ExclusiveDisjunction2ParametricTests: XCTestCase {
         }
     }
 
-    func testExclusiveDisjunction_lhsOccludesRhsHole() {
+    @Test
+    func exclusiveDisjunction_lhsOccludesRhsHole() {
         let lhs = Circle2Parametric.makeTestCircle(radius: 90.0)
         let rhs1 = Circle2Parametric.makeTestCircle(radius: 100.0)
         let rhs2 = Circle2Parametric.makeTestCircle(radius: 80.0)
@@ -148,7 +157,8 @@ class ExclusiveDisjunction2ParametricTests: XCTestCase {
         }
     }
 
-    func testExclusiveDisjunction_lhsIntersectsRhsHole() {
+    @Test
+    func exclusiveDisjunction_lhsIntersectsRhsHole() {
         let lhs = Circle2Parametric.makeTestCircle(center: .init(x: -25, y: 30), radius: 90.0)
         let rhs1 = Circle2Parametric.makeTestCircle(radius: 100.0)
         let rhs2 = Circle2Parametric.makeTestCircle(radius: 80.0)
@@ -166,7 +176,8 @@ class ExclusiveDisjunction2ParametricTests: XCTestCase {
 
     #if GEOMETRIA_PERFORMANCE_TESTS
 
-    func testPerformance_overlapping_circles() {
+    @Test
+    func performance_overlapping_circles() {
         let inputs = (0...10).map { offset in
             return Circle2Parametric.makeTestCircle(center: .init(x: Double(offset), y: 0.0), radius: 10.0)
         }

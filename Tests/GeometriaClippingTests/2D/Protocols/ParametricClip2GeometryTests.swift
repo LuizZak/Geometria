@@ -1,13 +1,14 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
 @testable import GeometriaClipping
 
-class ParametricClip2GeometryTests: XCTestCase {
+struct ParametricClip2GeometryTests {
     let accuracy: Double = 1e-12
 
-    func testClampedSimplexes_lines() {
+    @Test
+    func clampedSimplexes_lines() {
         let sut = LinePolygon2Parametric.makeStar()
 
         let result = sut.allContours().flatMap { $0.clampedSimplexes(in: 0.3..<0.73) }
@@ -74,7 +75,8 @@ class ParametricClip2GeometryTests: XCTestCase {
         }
     }
 
-    func testAllIntersectionPeriods_line_arc_arcBase() {
+    @Test
+    func allIntersectionPeriods_line_arc_arcBase() {
         let sut = Circle2Parametric.makeTestCircle(center: .zero, radius: 50)
         let box = LinePolygon2Parametric.makeRectangle(width: 100, height: 500, center: .init(x: 0, y: 250))
 
@@ -87,7 +89,8 @@ class ParametricClip2GeometryTests: XCTestCase {
         }
     }
 
-    func testAllIntersectionPeriods_line_line_onIntersection() {
+    @Test
+    func allIntersectionPeriods_line_line_onIntersection() {
         let sut = LinePolygon2Parametric.makePentagon()
         let box = LinePolygon2Parametric.makeRectangle(width: 500, height: 500, center: .init(x: 0, y: 250))
 
@@ -99,7 +102,8 @@ class ParametricClip2GeometryTests: XCTestCase {
         }
     }
 
-    func testAllIntersectionPeriods_lines_lines() {
+    @Test
+    func allIntersectionPeriods_lines_lines() {
         let lhs = LinePolygon2Parametric.makeStar()
         let rhs = LinePolygon2Parametric.makeHexagon()
 
@@ -131,7 +135,8 @@ class ParametricClip2GeometryTests: XCTestCase {
         }
     }
 
-    func testAllIntersectionPeriods_lines_arcs() {
+    @Test
+    func allIntersectionPeriods_lines_arcs() {
         let lhs = LinePolygon2Parametric.makeStar()
         let rhs = Circle2Parametric.makeTestCircle(radius: 80.0)
 
@@ -166,7 +171,8 @@ class ParametricClip2GeometryTests: XCTestCase {
         }
     }
 
-    func testAllIntersectionPeriods_lines_arcs_vertexIntersections() {
+    @Test
+    func allIntersectionPeriods_lines_arcs_vertexIntersections() {
         let lhs = LinePolygon2Parametric.makeStar()
         let rhs = Circle2Parametric.makeTestCircle()
 
@@ -193,7 +199,8 @@ class ParametricClip2GeometryTests: XCTestCase {
         }
     }
 
-    func testAllIntersectionPeriods_lines_arcs_vertexIntersections_withTolerance() {
+    @Test
+    func allIntersectionPeriods_lines_arcs_vertexIntersections_withTolerance() {
         let lhs = LinePolygon2Parametric.makeStar()
         let rhs = Circle2Parametric.makeTestCircle()
 
@@ -221,7 +228,8 @@ class ParametricClip2GeometryTests: XCTestCase {
         }
     }
 
-    func testAllIntersectionPeriods_lines_arcs_vertexIntersections_infiniteTolerance() {
+    @Test
+    func allIntersectionPeriods_lines_arcs_vertexIntersections_infiniteTolerance() {
         let lhs = LinePolygon2Parametric.makeStar()
         let rhs = Circle2Parametric.makeTestCircle()
 

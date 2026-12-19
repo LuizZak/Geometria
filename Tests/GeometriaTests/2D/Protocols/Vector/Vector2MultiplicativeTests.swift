@@ -1,26 +1,30 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class Vector2MultiplicativeTests: XCTestCase {
+struct Vector2MultiplicativeTests {
     typealias Vector = Vector2D
 
-    func testUnitX() {
-        XCTAssertEqual(Vector.unitX, .init(x: 1, y: 0))
+    @Test
+    func unitX() {
+        #expect(Vector.unitX == .init(x: 1, y: 0))
     }
 
-    func testUnitY() {
-        XCTAssertEqual(Vector.unitY, .init(x: 0, y: 1))
+    @Test
+    func unitY() {
+        #expect(Vector.unitY == .init(x: 0, y: 1))
     }
 
-    func testCross() {
+    @Test
+    func cross() {
         let v1 = Vector(x: 10, y: 20)
         let v2 = Vector(x: 30, y: 40)
 
-        XCTAssertEqual(v1.cross(v2), -200)
+        #expect(v1.cross(v2) == -200)
     }
 
-    func testTripleProduct() {
+    @Test
+    func tripleProduct() {
         let a = Vector(x: 20, y: 3)
         let b = Vector(x: -5, y: 15)
         let c = Vector.zero
@@ -42,7 +46,8 @@ class Vector2MultiplicativeTests: XCTestCase {
         )
     }
 
-    func testTripleProduct_flippedOnOrigin() {
+    @Test
+    func tripleProduct_flippedOnOrigin() {
         let a = Vector(x: 5, y: -15)
         let b = Vector(x: -20, y: -3)
         let c = Vector.zero
@@ -64,51 +69,57 @@ class Vector2MultiplicativeTests: XCTestCase {
         )
     }
 
-    func testAreClockwise_clockwise() {
+    @Test
+    func areClockwise_clockwise() {
         let v0 = Vector(x: 3, y: 0)
         let v1 = Vector(x: 3, y: 3)
         let v2 = Vector(x: 0, y: 0)
 
-        XCTAssertTrue(Vector.areClockwise(v0, v1, v2))
+        #expect(Vector.areClockwise(v0, v1, v2))
     }
 
-    func testAreClockwise_counterClockwise() {
+    @Test
+    func areClockwise_counterClockwise() {
         let v0 = Vector(x: 0, y: 0)
         let v1 = Vector(x: 3, y: 3)
         let v2 = Vector(x: 3, y: 0)
 
-        XCTAssertFalse(Vector.areClockwise(v0, v1, v2))
+        #expect(!Vector.areClockwise(v0, v1, v2))
     }
 
-    func testAreClockwise_colinear() {
+    @Test
+    func areClockwise_colinear() {
         let v0 = Vector(x: 0, y: 0)
         let v1 = Vector(x: 2, y: 2)
         let v2 = Vector(x: 3, y: 3)
 
-        XCTAssertFalse(Vector.areClockwise(v0, v1, v2))
+        #expect(!Vector.areClockwise(v0, v1, v2))
     }
 
-    func testWinding_clockwise() {
+    @Test
+    func winding_clockwise() {
         let v0 = Vector(x: 3, y: 0)
         let v1 = Vector(x: 3, y: 3)
         let v2 = Vector(x: 0, y: 0)
 
-        XCTAssertEqual(Vector.winding(v0, v1, v2), 9)
+        #expect(Vector.winding(v0, v1, v2) == 9)
     }
 
-    func testWinding_counterClockwise() {
+    @Test
+    func winding_counterClockwise() {
         let v0 = Vector(x: 0, y: 0)
         let v1 = Vector(x: 3, y: 3)
         let v2 = Vector(x: 3, y: 0)
 
-        XCTAssertEqual(Vector.winding(v0, v1, v2), -9)
+        #expect(Vector.winding(v0, v1, v2) == -9)
     }
 
-    func testWinding_colinear() {
+    @Test
+    func winding_colinear() {
         let v0 = Vector(x: 0, y: 0)
         let v1 = Vector(x: 2, y: 2)
         let v2 = Vector(x: 3, y: 3)
 
-        XCTAssertEqual(Vector.winding(v0, v1, v2), 0.0)
+        #expect(Vector.winding(v0, v1, v2) == 0.0)
     }
 }

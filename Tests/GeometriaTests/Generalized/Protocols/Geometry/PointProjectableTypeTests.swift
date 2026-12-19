@@ -1,18 +1,20 @@
-import XCTest
+import Testing
 import Geometria
 import TestCommons
 
-class PointProjectableTypeTests: XCTestCase {
-    func testDistanceSquaredTo() {
+struct PointProjectableTypeTests {
+    @Test
+    func distanceSquaredTo() {
         let sut = TestPointProjective()
         
-        XCTAssertEqual(sut.distanceSquared(to: .init(x: 3, y: 4)), 25)
+        #expect(sut.distanceSquared(to: .init(x: 3, y: 4)) == 25)
     }
     
-    func testDistanceTo() {
+    @Test
+    func distanceTo() {
         let sut = TestPointProjective()
         
-        XCTAssertEqual(sut.distance(to: .init(x: 3, y: 4)), 5)
+        #expect(sut.distance(to: .init(x: 3, y: 4)) == 5)
     }
 }
 
